@@ -169,6 +169,13 @@ if ($("#productDetail")) {
       <p class="price">${money(h.price)}</p>
       <h2>Inside the box</h2>
       <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}</ul>
+      ${(window.__PACKSHOTS&&window.__PACKSHOTS[h.id]&&window.__PACKSHOTS[h.id].length)?`
+      <h3 class="strip-title">What's inside</h3>
+      <div class="pack-strip" role="list" aria-label="Products inside this hamper">
+        ${window.__PACKSHOTS[h.id].map(p=>`<figure class="pack-item" role="listitem">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
+          <figcaption>${p.name}</figcaption></figure>`).join("")}
+      </div>`:""}
       <p class="note">Sage presentation box, cream tissue and gift card included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
