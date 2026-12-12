@@ -175,7 +175,7 @@ if ($("#productDetail")) {
       <label for="giftMsg">Gift message (free, on the card inside)</label>
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
       <p class="note">You'll choose your delivery date at checkout.</p>
-      <p style="margin-top:1rem"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
+      <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <p class="note"><a href="delivery-returns.html">Delivery &amp; returns</a> · <a href="faq.html">FAQ</a></p>
     </div>
    </div>`;
@@ -228,6 +228,8 @@ function renderSearch(q){
   const hits = q ? HAMPERS.filter(h =>
     (h.name + " " + h.blurb + " " + h.occasions.join(" ") + " " + h.contents.join(" "))
       .toLowerCase().includes(q)) : HAMPERS;
+  const count = $("#searchCount");
+  if (count) count.textContent = q ? hits.length + (hits.length===1?" hamper":" hampers") + " found" : "Browse the whole collection";
   box.innerHTML = hits.length
     ? hits.map(h => `<a class="search-hit" href="product.html?id=${h.id}">
         <img src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="" width="72" height="48">
@@ -235,9 +237,10 @@ function renderSearch(q){
     : `<p class="note">No hampers match “${escapeHtml(q)}” yet. <a href="shop.html">Browse all</a>.</p>`;
 }
 if ($("#searchBtn") && searchOverlay) {
-  $("#searchBtn").onclick = () => { searchOverlay.hidden = false; renderSearch(""); $("#searchInput").focus(); };
-  document.querySelector("[data-close-search]").onclick = () => searchOverlay.hidden = true;
-  searchOverlay.addEventListener("click", e => { if (e.target === searchOverlay) searchOverlay.hidden = true; });
+  $("#searchBtn").onclick = () => { searchOverlay.hidden = false; document.body.classList.add("no-scroll"); renderSearch(""); $("#searchInput").focus(); };
+  const closeSearch = () => { searchOverlay.hidden = true; document.body.classList.remove("no-scroll"); $("#searchBtn").focus(); };
+  document.querySelector("[data-close-search]").onclick = closeSearch;
+  searchOverlay.addEventListener("click", e => { if (e.target === searchOverlay) closeSearch(); });
   $("#searchInput").addEventListener("input", e => renderSearch(e.target.value));
 }
 
@@ -249,6 +252,8 @@ function renderBasket(){
   if (!$("#basketCount")) return;
   $("#basketCount").textContent = basket.length;
   $("#basketEmpty").hidden = basket.length > 0;
+  const foot = document.querySelector(".basket-foot");
+  if (foot) foot.hidden = basket.length === 0;
   $("#basketItems").innerHTML = basket.map((item,i)=>`
     <div class="basket-item">
       <h4>${item.name} — ${money(lineTotal(item))}</h4>
@@ -321,19 +326,22 @@ if ($("#delDateBtn")) {
     if (!$("#calPop").hidden && !e.target.closest("#checkoutDetails")) closeCalendar();
   });
 }
-function openBasket(){ $("#basketOverlay").hidden = false; $("#checkoutMsg").textContent=""; }
+function openBasket(){ $("#basketOverlay").hidden = false; $("#checkoutMsg").textContent=""; document.body.classList.add("no-scroll");
+  const c = document.querySelector("[data-close-basket]"); if (c) c.focus(); }
+function closeBasket(){ $("#basketOverlay").hidden = true; document.body.classList.remove("no-scroll");
+  const b = $("#basketBtn"); if (b) b.focus(); }
 if ($("#basketBtn")) {
   $("#basketBtn").onclick = openBasket;
-  document.querySelector("[data-close-basket]").onclick = () => $("#basketOverlay").hidden = true;
+  document.querySelector("[data-close-basket]").onclick = closeBasket;
   $("#basketOverlay").addEventListener("click", e => {
-    if (e.target.id === "basketOverlay") e.target.hidden = true;
+    if (e.target.id === "basketOverlay") closeBasket();
   });
 }
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if ($("#calPop") && !$("#calPop").hidden) { closeCalendar(); $("#delDateBtn").focus(); return; }
-    if ($("#basketOverlay")) $("#basketOverlay").hidden = true;
-    if (searchOverlay) searchOverlay.hidden = true;
+    if ($("#basketOverlay") && !$("#basketOverlay").hidden) closeBasket();
+    if (searchOverlay && !searchOverlay.hidden) { searchOverlay.hidden = true; document.body.classList.remove("no-scroll"); }
     if (mobileNav && !mobileNav.hidden) menuBtn.click();
   }
 });

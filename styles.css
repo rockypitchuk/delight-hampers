@@ -1,7 +1,7 @@
 :root{
   --sage:#46584c;--sage-dark:#2f4036;--sage-pale:#e6ebe4;
   --beige:#e9dcc4;--cream:#faf6ec;--ink:#2c2a26;--muted:#6d675c;
-  --gold:#b08d57;--radius:14px;--shadow:0 10px 30px rgba(67,84,74,.16);
+  --gold:#856637;--radius:14px;--shadow:0 10px 30px rgba(47,64,54,.18);
   --serif:'Cormorant Garamond','Playfair Display',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
@@ -236,4 +236,68 @@ html,body{overflow-x:hidden}
     display:inline-flex;align-items:center;justify-content:center;padding:0 .3em;
     font-size:.72rem;line-height:1;background:var(--gold);color:#fff;
     border:2px solid var(--cream);border-radius:999px}
+}
+
+/* Final polish pass 2026-12-12 */
+body{font-size:1.02rem}
+main section{scroll-margin-top:130px}
+.eyebrow{font-weight:bold}
+.lede{line-height:1.6}
+.btn{transition:background .18s,color .18s,border-color .18s;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--sage-dark);color:var(--sage-dark);background:var(--sage-pale)}
+.btn.primary:hover{background:var(--sage-dark);color:#fff}
+.chip,.occ-tile{min-height:42px;display:inline-flex;align-items:center}
+.card{transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(47,64,54,.14)}
+.card .price,.price{color:var(--sage-dark);font-weight:bold}
+.card-body p{margin:0}
+.center-cta{text-align:center;margin-top:1.4rem}
+.form-actions{margin-top:1rem}
+.field-label{display:block;margin:.9rem 0 .3rem;font-size:.95rem;color:var(--sage-dark)}
+.empty-state{text-align:center;padding:1.6rem 1rem;border:1px dashed #cbbfa3;
+  border-radius:12px;background:#fff;margin:1rem 0}
+.empty-state p{margin:0 0 1rem;color:var(--muted)}
+.basket-foot[hidden]{display:none}
+.close{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.close:hover{background:var(--sage-pale)}
+.remove{min-height:36px;padding:.3rem .2rem}
+.cal-day{min-height:40px}
+input,textarea{transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{outline:none;border-color:var(--sage);
+  box-shadow:0 0 0 3px var(--sage-pale)}
+.addon:hover{border-color:var(--sage)}
+.addon:has(input:checked){border-color:var(--sage);background:var(--sage-pale)}
+.faq summary{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.faq summary::marker{color:var(--gold)}
+.faq p{margin:.5rem 0 .2rem;line-height:1.6}
+.site-footer a{display:inline-block;padding:.18rem 0}
+.footer-grid p{overflow-wrap:anywhere;line-height:1.6}
+.hero-img img{aspect-ratio:3/2;object-fit:cover}
+.p-grid img{aspect-ratio:3/2;object-fit:cover;box-shadow:var(--shadow)}
+.p-grid .eyebrow{text-transform:uppercase}
+.contents li{margin:.25rem 0}
+.search-results{margin-top:.4rem}
+#searchCount{margin:.6rem 0 0}
+.search-hit:hover{background:var(--sage-pale);border-radius:8px}
+body.no-scroll{overflow:hidden}
+@media(max-width:640px){
+  .topbar{font-size:.68rem;letter-spacing:.09em;padding:.4rem .5rem}
+  main{padding:.8rem .9rem 2.4rem}
+  .panel{padding:1.15rem;margin:1.5rem 0}
+  .hero{padding:.8rem 0 1.1rem;gap:1.1rem}
+  .hero-cta .btn{flex:1 1 42%}
+  .grid{grid-template-columns:1fr;gap:1rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.3rem 1rem}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .sheet{padding:1rem}
+  .drawer{padding:1rem}
+  .trust{gap:.5rem 1rem}
+}
+@media(min-width:641px) and (max-width:899px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.btn,input,textarea{transition:none}
+  .card:hover{transform:none}
 }

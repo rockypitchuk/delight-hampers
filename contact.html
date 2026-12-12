@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Delight Hampers</title>
 <meta name="description" content="Contact Delight Hampers about hampers, corporate orders and delivery.">
-<meta name="theme-color" content="#5f7263">
+<meta name="theme-color" content="#2f4036">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2346584c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f4ecdd' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Delight Hampers">
 <meta property="og:title" content="Contact — Delight Hampers">
 <meta property="og:description" content="Contact Delight Hampers about hampers, corporate orders and delivery.">
-<meta property="og:image" content="assets/signature-delight.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <!-- Canonical/absolute OG URLs: set once delighthampers.co.uk DNS is live -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,12 +70,12 @@
 <p class="lede">Questions about a hamper, a corporate order, or a delivery date? We'd love to hear from you.</p>
 <div class="panel"><h2>Contact details</h2>
 <p>Email: hello@delighthampers.co.uk <em>(to be confirmed)</em><br>Phone: to be confirmed<br>Address: to be confirmed</p></div>
-<form id="contactForm" class="panel" novalidate>
+<form id="contactForm" class="panel">
 <h2>Send a message</h2>
-<label for="cName">Your name</label><input type="text" id="cName" autocomplete="name">
-<label for="cEmail">Email</label><input type="email" id="cEmail" autocomplete="email">
-<label for="cMsg">Message</label><textarea id="cMsg" rows="5"></textarea>
-<p style="margin-top:1rem"><button class="btn primary" type="submit">Send</button></p>
+<label for="cName">Your name</label><input type="text" id="cName" autocomplete="name" required>
+<label for="cEmail">Email</label><input type="email" id="cEmail" autocomplete="email" required>
+<label for="cMsg">Message</label><textarea id="cMsg" rows="5" required></textarea>
+<p class="form-actions"><button class="btn primary" type="submit">Send</button></p>
 <p id="contactMsg" class="checkout-msg" role="status" aria-live="polite"></p>
 </form></section>
 </main>
@@ -109,7 +108,7 @@
     <h2 id="searchTitle">Search hampers</h2>
     <label for="searchInput">Try “chocolate”, “birthday” or “tea”</label>
     <input type="search" id="searchInput" placeholder="Search the collection…" autocomplete="off">
-    <div id="searchResults" class="search-results"></div>
+    <p id="searchCount" class="note" role="status" aria-live="polite"></p><div id="searchResults" class="search-results"></div>
   </div>
 </div>
 <div id="basketOverlay" class="overlay" hidden>
@@ -117,13 +116,13 @@
     <button class="close" data-close-basket aria-label="Close basket">×</button>
     <h2 id="basketTitle">Your basket</h2>
     <div id="basketItems"></div>
-    <p id="basketEmpty" class="note">Your basket is empty.</p>
-    <div class="basket-total"><span>Subtotal</span><strong id="basketTotal">£0</strong></div>
+    <div id="basketEmpty" class="empty-state"><p>Your basket is empty.</p><a class="btn" href="shop.html">Browse hampers</a></div>
+    <div class="basket-foot"><div class="basket-total"><span>Subtotal</span><strong id="basketTotal">£0</strong></div>
     <p class="note">Delivery calculated at checkout. Your gift message travels with each hamper.</p>
     <section class="checkout-details" id="checkoutDetails" aria-labelledby="deliveryDetailsTitle">
       <h3 id="deliveryDetailsTitle">Delivery details</h3>
-      <label for="delDateBtn">Delivery date</label>
-      <button type="button" id="delDateBtn" class="date-field" aria-haspopup="dialog" aria-expanded="false" aria-controls="calPop">
+      <span class="field-label" id="delDateLbl">Delivery date</span>
+      <button type="button" id="delDateBtn" class="date-field" aria-labelledby="delDateLbl delDateLabel" aria-haspopup="dialog" aria-expanded="false" aria-controls="calPop">
         <span id="delDateLabel">Choose a delivery date</span>
         <svg class="date-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
@@ -142,7 +141,7 @@
       <p class="delivery-summary" id="deliverySummary" hidden></p>
     </section>
     <button id="checkoutBtn" class="btn primary wide">Checkout</button>
-    <p id="checkoutMsg" class="checkout-msg" role="status" aria-live="polite"></p>
+    <p id="checkoutMsg" class="checkout-msg" role="status" aria-live="polite"></p></div>
   </aside>
 </div>
 <script src="assets-data.js"></script>
