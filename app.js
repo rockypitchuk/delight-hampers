@@ -64,6 +64,14 @@ const params = new URLSearchParams(location.search);
 let activeOccasion = "All";
 let basket = [];
 try { basket = JSON.parse(localStorage.getItem("dh-basket") || "[]"); } catch(e) { basket = []; }
+/* Delivery date lives at checkout (basket), not per product. Migrate any
+   date saved by the old per-product field, then drop it from items. */
+let deliveryDate = localStorage.getItem("dh-delivery-date") || "";
+if (!deliveryDate) {
+  const legacy = basket.find(i => i.deliveryDate);
+  if (legacy) deliveryDate = legacy.deliveryDate;
+}
+basket.forEach(i => delete i.deliveryDate);
 
 function escapeHtml(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
 function saveBasket(){ localStorage.setItem("dh-basket", JSON.stringify(basket)); renderBasket(); }
@@ -135,10 +143,15 @@ if ($("#collectionGrid")) {
 }
 
 /* Product page */
-function minDate(){
-  const d = new Date(); d.setDate(d.getDate()+2);
-  return d.toISOString().slice(0,10);
-}
+/* Delivery-date rules: earliest +2 days, no Sundays, up to 90 days ahead. */
+function startOfDay(d){ const x=new Date(d); x.setHours(0,0,0,0); return x; }
+function minDeliveryDate(){ const d=startOfDay(new Date()); d.setDate(d.getDate()+2); return d; }
+function maxDeliveryDate(){ const d=startOfDay(new Date()); d.setDate(d.getDate()+90); return d; }
+function isoDate(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function parseIso(s){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? new Date(+m[1],+m[2]-1,+m[3]) : null; }
+function isDeliverable(d){ return d && d>=minDeliveryDate() && d<=maxDeliveryDate() && d.getDay()!==0; }
+function prettyDate(s){ const d=parseIso(s); return d ? d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : ""; }
+if (deliveryDate && !isDeliverable(parseIso(deliveryDate))) deliveryDate = "";
 if ($("#productDetail")) {
   const h = HAMPERS.find(x => x.id === params.get("id")) || HAMPERS[0];
   document.title = h.name + " — Delight Hampers";
@@ -161,8 +174,7 @@ if ($("#productDetail")) {
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)} <small>(indicative)</small></span></label>`).join("")}
       <label for="giftMsg">Gift message (free, on the card inside)</label>
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
-      <label for="delDate">Delivery date</label>
-      <input type="date" id="delDate" min="${minDate()}">
+      <p class="note">You'll choose your delivery date at checkout.</p>
       <p style="margin-top:1rem"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <p class="note"><a href="delivery-returns.html">Delivery &amp; returns</a> · <a href="faq.html">FAQ</a></p>
     </div>
@@ -177,8 +189,7 @@ if ($("#productDetail")) {
   $("#addBtn").onclick = () => {
     const addons = [...document.querySelectorAll("[data-addon]:checked")].map(i=>i.dataset.addon);
     basket.push({ id:h.id, name:h.name, price:h.price, addons,
-      giftMessage: $("#giftMsg").value.trim(),
-      deliveryDate: $("#delDate").value || "" });
+      giftMessage: $("#giftMsg").value.trim() });
     saveBasket(); openBasket();
   };
   if ($("#relatedGrid")) {
@@ -243,12 +254,71 @@ function renderBasket(){
       <h4>${item.name} — ${money(lineTotal(item))}</h4>
       ${item.addons.map(a=>`<p class="meta">+ ${ADDONS[a].label.replace("Add a ","")} (${money(ADDONS[a].price)})</p>`).join("")}
       <p class="meta">Gift message: ${item.giftMessage ? "“"+escapeHtml(item.giftMessage)+"”" : "— none —"}</p>
-      <p class="meta">Delivery date: ${item.deliveryDate || "— choose at checkout —"}</p>
       <button class="remove" data-remove="${i}">Remove</button>
     </div>`).join("");
   $("#basketTotal").textContent = money(basket.reduce((s,i)=>s+lineTotal(i),0));
+  if ($("#checkoutDetails")) $("#checkoutDetails").hidden = basket.length === 0;
+  renderDeliveryDate();
   document.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
     basket.splice(+b.dataset.remove,1); saveBasket();
+  });
+}
+/* Checkout delivery-date calendar (custom, sage/beige — no native blue picker) */
+let calView = null; /* Date at first of displayed month */
+function renderDeliveryDate(){
+  const label = $("#delDateLabel"); if (!label) return;
+  label.textContent = deliveryDate ? prettyDate(deliveryDate) : "Choose a delivery date";
+  $("#delDateBtn").classList.toggle("chosen", !!deliveryDate);
+  $("#delDateHint").textContent = "Earliest " + prettyDate(isoDate(minDeliveryDate())) + " · No Sunday delivery";
+  const sum = $("#deliverySummary");
+  sum.hidden = !deliveryDate;
+  sum.textContent = deliveryDate ? "Delivering on " + prettyDate(deliveryDate) : "";
+  if (deliveryDate) $("#delDateError").hidden = true;
+}
+function renderCalendar(){
+  const grid = $("#calGrid"); if (!grid) return;
+  if (!calView) {
+    const base = parseIso(deliveryDate) || minDeliveryDate();
+    calView = new Date(base.getFullYear(), base.getMonth(), 1);
+  }
+  const y = calView.getFullYear(), m = calView.getMonth();
+  $("#calTitle").textContent = calView.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  const min = minDeliveryDate(), max = maxDeliveryDate(), today = startOfDay(new Date());
+  $("#calPrev").disabled = new Date(y,m,1) <= new Date(min.getFullYear(),min.getMonth(),1);
+  $("#calNext").disabled = new Date(y,m,1) >= new Date(max.getFullYear(),max.getMonth(),1);
+  const firstDow = (new Date(y,m,1).getDay() + 6) % 7; /* Monday-first */
+  const daysInMonth = new Date(y,m+1,0).getDate();
+  let html = "";
+  for (let i=0;i<firstDow;i++) html += `<span class="cal-blank"></span>`;
+  for (let day=1; day<=daysInMonth; day++) {
+    const d = new Date(y,m,day), iso = isoDate(d), ok = isDeliverable(d);
+    const cls = ["cal-day", iso===deliveryDate?"selected":"", +d===+today?"today":""].join(" ").trim();
+    html += `<button type="button" class="${cls}" data-cal-date="${iso}" ${ok?"":"disabled"}
+      aria-label="${prettyDate(iso)}${ok?"":" (unavailable)"}" aria-pressed="${iso===deliveryDate}">${day}</button>`;
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-cal-date]").forEach(b => b.onclick = () => {
+    deliveryDate = b.dataset.calDate;
+    localStorage.setItem("dh-delivery-date", deliveryDate);
+    closeCalendar(); renderDeliveryDate();
+    $("#delDateBtn").focus();
+  });
+}
+function openCalendar(){
+  calView = null; renderCalendar();
+  $("#calPop").hidden = false;
+  $("#delDateBtn").setAttribute("aria-expanded","true");
+}
+function closeCalendar(){
+  if ($("#calPop")) $("#calPop").hidden = true;
+  if ($("#delDateBtn")) $("#delDateBtn").setAttribute("aria-expanded","false");
+}
+if ($("#delDateBtn")) {
+  $("#delDateBtn").onclick = () => $("#calPop").hidden ? openCalendar() : closeCalendar();
+  $("#calPrev").onclick = () => { calView.setMonth(calView.getMonth()-1); renderCalendar(); };
+  $("#calNext").onclick = () => { calView.setMonth(calView.getMonth()+1); renderCalendar(); };
+  document.addEventListener("click", e => {
+    if (!$("#calPop").hidden && !e.target.closest("#checkoutDetails")) closeCalendar();
   });
 }
 function openBasket(){ $("#basketOverlay").hidden = false; $("#checkoutMsg").textContent=""; }
@@ -261,23 +331,37 @@ if ($("#basketBtn")) {
 }
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
+    if ($("#calPop") && !$("#calPop").hidden) { closeCalendar(); $("#delDateBtn").focus(); return; }
     if ($("#basketOverlay")) $("#basketOverlay").hidden = true;
     if (searchOverlay) searchOverlay.hidden = true;
     if (mobileNav && !mobileNav.hidden) menuBtn.click();
   }
 });
-if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async () => {
+if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
+  e.stopPropagation(); /* keep the calendar this click opens from closing */
   const msg = $("#checkoutMsg");
   if (!basket.length) { msg.textContent = "Your basket is empty — add a hamper first."; return; }
+  if (!deliveryDate || !isDeliverable(parseIso(deliveryDate))) {
+    deliveryDate = ""; localStorage.removeItem("dh-delivery-date"); renderDeliveryDate();
+    $("#delDateError").hidden = false;
+    msg.textContent = "";
+    openCalendar();
+    $("#checkoutDetails").scrollIntoView({block:"nearest"});
+    return;
+  }
+  /* Cart attributes for Shopify checkout (gift messages ride per line item
+     as line attributes; delivery date is one cart attribute). */
+  const cartAttributes = [{key:"Delivery date", value: deliveryDate}];
   const cfg = window.SHOPIFY_CONFIG || {};
   if (!cfg.storeDomain || !cfg.storefrontAccessToken) {
-    msg.textContent = "Shopify not connected yet — this prototype keeps your basket, gift messages and delivery dates ready. Add the store domain and Storefront API token in config.js to enable checkout.";
+    msg.textContent = "Shopify not connected yet — this prototype keeps your basket, gift messages and delivery date (" + prettyDate(cartAttributes[0].value) + ") ready. Add the store domain and Storefront API token in config.js to enable checkout.";
     return;
   }
   msg.textContent = "Connecting to Shopify checkout…";
   try {
     /* Future wiring: create a Shopify cart via Storefront API with line items
-       matched by product handle, gift message + delivery date as cart attributes,
+       matched by product handle, gift message as line attribute and
+       cartAttributes (delivery date) as cart attributes,
        then redirect to cart.checkoutUrl. Product handles must match hamper ids. */
     const res = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
       method:"POST",

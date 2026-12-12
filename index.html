@@ -49,7 +49,7 @@
       <button id="searchBtn" class="icon-btn" aria-haspopup="dialog" aria-controls="searchOverlay" aria-label="Search hampers">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
-      <button id="basketBtn" class="basket-btn" aria-haspopup="dialog" aria-controls="basketDrawer">Basket <span id="basketCount" class="count" aria-label="items in basket">0</span></button>
+      <button id="basketBtn" class="basket-btn" aria-haspopup="dialog" aria-controls="basketDrawer" aria-label="Open basket"><svg class="basket-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.4 9.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9l3.2-5M16 9l-3.2-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="basket-label">Basket</span> <span id="basketCount" class="count" aria-label="items in basket">0</span></button>
     </div>
   </div>
   <nav class="main-nav" aria-label="Main">
@@ -145,7 +145,28 @@
     <div id="basketItems"></div>
     <p id="basketEmpty" class="note">Your basket is empty.</p>
     <div class="basket-total"><span>Subtotal (indicative)</span><strong id="basketTotal">£0</strong></div>
-    <p class="note">Delivery calculated at checkout. Gift message and delivery date travel with each hamper.</p>
+    <p class="note">Delivery calculated at checkout. Your gift message travels with each hamper.</p>
+    <section class="checkout-details" id="checkoutDetails" aria-labelledby="deliveryDetailsTitle">
+      <h3 id="deliveryDetailsTitle">Delivery details</h3>
+      <label for="delDateBtn">Delivery date</label>
+      <button type="button" id="delDateBtn" class="date-field" aria-haspopup="dialog" aria-expanded="false" aria-controls="calPop">
+        <span id="delDateLabel">Choose a delivery date</span>
+        <svg class="date-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="note" id="delDateHint"></p>
+      <div id="calPop" class="cal-pop" hidden role="dialog" aria-label="Choose a delivery date">
+        <div class="cal-head">
+          <button type="button" id="calPrev" class="cal-nav" aria-label="Previous month">‹</button>
+          <strong id="calTitle"></strong>
+          <button type="button" id="calNext" class="cal-nav" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div id="calGrid" class="cal-grid"></div>
+        <p class="cal-note">No Sunday delivery.</p>
+      </div>
+      <p id="delDateError" class="date-error" role="alert" hidden>Please choose a delivery date to continue.</p>
+      <p class="delivery-summary" id="deliverySummary" hidden></p>
+    </section>
     <button id="checkoutBtn" class="btn primary wide">Checkout</button>
     <p id="checkoutMsg" class="checkout-msg" role="status" aria-live="polite"></p>
   </aside>
