@@ -82,7 +82,7 @@ function card(h){
       <h3 class="card-title"><a href="product.html?id=${h.id}">${h.name}</a></h3>
       <p class="occ">${h.occasions.join(" · ")}</p>
       <p>${h.blurb}</p>
-      <p class="price">${money(h.price)} <small>indicative — TBC</small></p>
+      <p class="price">${money(h.price)}</p>
       <a class="btn" href="product.html?id=${h.id}">View &amp; personalise</a>
     </div></article>`;
 }
@@ -160,18 +160,18 @@ if ($("#productDetail")) {
    <div class="p-grid">
     <div>
       <img src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
-      <p class="note">Concept photography — final product shots coming soon.</p>
+      <p class="note">A preview of this hamper — final photography coming soon.</p>
     </div>
     <div>
       <p class="eyebrow">${h.tier} · ${h.occasions.join(" · ")}</p>
       <h1 id="pTitle">${h.name}</h1>
       <p>${h.blurb}</p>
-      <p class="price">${money(h.price)} <small>indicative — TBC</small></p>
+      <p class="price">${money(h.price)}</p>
       <h2>Inside the box</h2>
       <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}</ul>
       <p class="note">Sage presentation box, cream tissue and gift card included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
-        <span>${ADDONS[a].label} — ${money(ADDONS[a].price)} <small>(indicative)</small></span></label>`).join("")}
+        <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
       <label for="giftMsg">Gift message (free, on the card inside)</label>
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
       <p class="note">You'll choose your delivery date at checkout.</p>
@@ -231,7 +231,7 @@ function renderSearch(q){
   box.innerHTML = hits.length
     ? hits.map(h => `<a class="search-hit" href="product.html?id=${h.id}">
         <img src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="" width="72" height="48">
-        <span><strong>${h.name}</strong><br><small>${h.occasions.join(" · ")} — ${money(h.price)} indicative</small></span></a>`).join("")
+        <span><strong>${h.name}</strong><br><small>${h.occasions.join(" · ")} — ${money(h.price)}</small></span></a>`).join("")
     : `<p class="note">No hampers match “${escapeHtml(q)}” yet. <a href="shop.html">Browse all</a>.</p>`;
 }
 if ($("#searchBtn") && searchOverlay) {
@@ -354,7 +354,7 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
   const cartAttributes = [{key:"Delivery date", value: deliveryDate}];
   const cfg = window.SHOPIFY_CONFIG || {};
   if (!cfg.storeDomain || !cfg.storefrontAccessToken) {
-    msg.textContent = "Shopify not connected yet — this prototype keeps your basket, gift messages and delivery date (" + prettyDate(cartAttributes[0].value) + ") ready. Add the store domain and Storefront API token in config.js to enable checkout.";
+    msg.textContent = "Online checkout is opening soon — your basket, gift message and delivery date (" + prettyDate(cartAttributes[0].value) + ") are saved here ready.";
     return;
   }
   msg.textContent = "Connecting to Shopify checkout…";
@@ -376,7 +376,7 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
 };
 if ($("#contactForm")) $("#contactForm").onsubmit = e => {
   e.preventDefault();
-  $("#contactMsg").textContent = "Thank you — message noted. (Prototype: contact form connects at launch; details TBC.)";
+  $("#contactMsg").textContent = "Thank you — we'll be in touch soon.";
   e.target.reset();
 };
 renderBasket();

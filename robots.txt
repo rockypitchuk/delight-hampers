@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Agent-readable catalogue: /llms.txt and /agents.md
 Sitemap: https://delighthampers.co.uk/sitemap.xml

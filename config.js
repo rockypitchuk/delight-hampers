@@ -14,18 +14,10 @@
   4. Fill in the two values below. Checkout will then create a Shopify
      cart/checkout with gift message + delivery date as cart attributes
      and redirect to Shopify's hosted checkout for payment.
-  Until then, checkout shows "Shopify not connected yet" gracefully.
+  Until then, checkout shows a graceful "opening soon" message.
 */
 window.SHOPIFY_CONFIG = {
   storeDomain: "",          // e.g. "delight-hampers.myshopify.com"
   storefrontAccessToken: "", // public Storefront API token
   apiVersion: "2025-01"
-};
-/*
-  Future consumer agent API (see openapi.yaml / agents.md):
-  hosted on Azure, holds the SECRET Shopify Admin token server-side.
-  Only its public base URL belongs here — never any secret.
-*/
-window.AGENT_API_CONFIG = {
-  baseUrl: ""  // e.g. "https://api.delighthampers.co.uk/v1" (planned, Azure)
 };
