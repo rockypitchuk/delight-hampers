@@ -416,18 +416,19 @@ if ($("#contactForm")) $("#contactForm").onsubmit = e => {
   e.target.reset();
 };
 /* Hero carousel (home): 3 slides, ~6s auto-advance, pause on
-   hover/focus/touch, arrows + dots + swipe + keyboard,
+   hover/focus/drag, arrows + dots + touch/pointer swipe + keyboard,
    prefers-reduced-motion disables auto-advance and sliding. */
 (function initCarousel(){
   const root = $("#heroCarousel");
   if (!root) return;
+  const viewport = root.querySelector(".carousel-viewport");
   const track = $("#carouselTrack");
   const slides = [...root.querySelectorAll(".slide")];
   const dots = [...root.querySelectorAll(".dot")];
   const pauseBtn = $("#carouselPause");
   const reduced = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
   let index = 0, timer = null, hoverPause = false, focusPause = false,
-      touchPause = false, userPause = false, startX = null;
+      dragPause = false, userPause = false;
   function show(n){
     index = ((n % slides.length) + slides.length) % slides.length;
     track.style.transform = "translateX(-" + (index * 100) + "%)";
@@ -444,7 +445,7 @@ if ($("#contactForm")) $("#contactForm").onsubmit = e => {
     });
     root.dataset.index = String(index);
   }
-  function canPlay(){ return !reduced.matches && !hoverPause && !focusPause && !touchPause && !userPause && !document.hidden; }
+  function canPlay(){ return !reduced.matches && !hoverPause && !focusPause && !dragPause && !userPause && !document.hidden; }
   function stop(){ if (timer) { clearInterval(timer); timer = null; } }
   function play(){
     stop();
@@ -467,18 +468,82 @@ if ($("#contactForm")) $("#contactForm").onsubmit = e => {
   root.addEventListener("focusout", e => {
     if (!root.contains(e.relatedTarget)) { focusPause = false; play(); }
   });
-  root.addEventListener("touchstart", e => {
-    touchPause = true; startX = e.changedTouches[0].clientX; play();
-  }, {passive: true});
-  root.addEventListener("touchend", e => {
-    touchPause = false;
-    if (startX !== null) {
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-      startX = null;
+  /* Unified swipe for touch, pen and mouse. Pointer Events cover all
+     three; touch-action:pan-y (CSS) leaves vertical scrolling to the
+     browser, which then fires pointercancel instead of fighting us.
+     A mostly-vertical drag is abandoned for the same reason. The track
+     follows a horizontal drag, then snaps on release past 40px. */
+  const SWIPE_THRESHOLD = 40;
+  let drag = null;          // {id, startX, startY, dx, locked}
+  let suppressClickUntil = 0;
+  function dragTransform(dx){
+    track.style.transform = "translateX(calc(" + (-index * 100) + "% + " + dx + "px))";
+  }
+  function endDrag(commit){
+    if (!drag) return;
+    const dx = drag.dx, locked = drag.locked;
+    drag = null;
+    dragPause = false;
+    viewport.classList.remove("is-dragging");
+    track.classList.remove("is-dragging");
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", onPointerUp);
+    window.removeEventListener("pointercancel", onPointerCancel);
+    if (commit && locked && Math.abs(dx) > SWIPE_THRESHOLD) {
+      /* The release click would otherwise follow a slide link or hit an
+         arrow the pointer happens to end over. */
+      suppressClickUntil = Date.now() + 400;
+      go(index + (dx < 0 ? 1 : -1));
+    } else {
+      show(index); /* snap back */
+      play();
     }
+  }
+  function onPointerMove(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (!drag.locked) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { endDrag(false); return; }
+      if (Math.abs(dx) <= 8) return;
+      drag.locked = true;
+      viewport.classList.add("is-dragging");
+      track.classList.add("is-dragging");
+    }
+    drag.dx = dx;
+    e.preventDefault(); /* no text selection / image drag mid-swipe */
+    dragTransform(dx);
+  }
+  function onPointerUp(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.locked) drag.dx = e.clientX - drag.startX;
+    endDrag(true);
+  }
+  function onPointerCancel(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    endDrag(false);
+  }
+  viewport.addEventListener("pointerdown", e => {
+    if (drag || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (e.target.closest(".carousel-btn")) return; /* arrows stay clicks */
+    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, dx: 0, locked: false };
+    dragPause = true;
     play();
-  }, {passive: true});
+    window.addEventListener("pointermove", onPointerMove, {passive: false});
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerCancel);
+  });
+  /* Belt and braces against native image dragging / selection starting
+     before the horizontal lock engages. */
+  viewport.addEventListener("dragstart", e => e.preventDefault());
+  root.querySelectorAll(".slide img").forEach(img => { img.draggable = false; });
+  root.addEventListener("click", e => {
+    if (Date.now() < suppressClickUntil) {
+      suppressClickUntil = 0;
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
   root.addEventListener("keydown", e => {
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
