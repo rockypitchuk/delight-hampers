@@ -156,3 +156,26 @@ textarea,input[type="date"],input[type="search"],input[type="text"],input[type="
 .checkout-msg{color:var(--sage-dark);background:var(--sage-pale);border-radius:8px;padding:.6rem .8rem}
 .checkout-msg:empty{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-btn span{transition:none}}
+/* Mobile header: keep menu, logo, search and basket inside the viewport.
+   The desktop-sized wordmark made the row 449px wide, cutting the basket
+   off on phones. Scale the brand down and tighten spacing under 900px. */
+@media(max-width:899px){
+  .header-row{gap:.35rem;padding:.5rem .6rem}
+  .brand{gap:.4rem;min-width:0}
+  .brand-mark{width:24px;height:24px}
+  .brand-name{font-size:1.42rem;letter-spacing:.16em;padding-left:.16em;white-space:nowrap}
+  .brand-sub{font-size:.66rem;letter-spacing:.5em;padding-left:.5em}
+  .header-actions{gap:.25rem;flex:none}
+  .icon-btn{padding:.4rem}
+  .menu-btn{width:38px;height:38px;flex:none}
+  .basket-btn{padding:.48rem .7rem;font-size:.95rem}
+}
+@media(max-width:400px){
+  .header-row{gap:.25rem;padding:.5rem .45rem}
+  .brand-mark{width:21px;height:21px}
+  .brand-name{font-size:1.22rem;letter-spacing:.13em;padding-left:.13em}
+  .brand-sub{font-size:.6rem;letter-spacing:.44em;padding-left:.44em}
+  .basket-btn{padding:.45rem .6rem;font-size:.9rem}
+  .icon-btn{padding:.35rem}
+}
+html,body{overflow-x:hidden}

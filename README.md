@@ -42,7 +42,7 @@ python3 -m http.server 8000
 
 ## Notes
 - Prices indicative (entry £45 / core £75 / signature £125, teddy £15, candle £12) — TBC.
-- No organic claims anywhere (certificate rule). Alcohol-free messaging throughout.
+- No organic claims anywhere (certificate rule). Positioning: quality products + experience, for every occasion.
 - Checkout currently verifies the Shopify connection; cart creation with gift
   message + delivery date as cart attributes is the next wiring step once the
   store exists and product handles match hamper ids.

@@ -4,7 +4,7 @@ info:
   version: 0.1.0-planned
   description: >
     Planned API for shopping agents acting for human customers.
-    Alcohol-free luxury gift hampers, UK delivery only.
+    Luxury gift hampers — gourmet and chocolate gifts for every occasion, UK delivery only.
     Agents never collect or transmit card details: order creation returns a
     secure payment link which the human opens to pay.
     Prices are indicative (TBC) until launch. No invoice is placed in the hamper.
@@ -121,7 +121,6 @@ components:
             properties:
               id: { type: string, enum: [teddy, candle] }
               priceIndicativeGbp: { type: number }
-        alcoholFree: { type: boolean, example: true }
         available: { type: boolean }
     OrderRequest:
       type: object

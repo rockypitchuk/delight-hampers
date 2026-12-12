@@ -1,6 +1,6 @@
 # Delight Hampers — Agent Guide
 
-Alcohol-free luxury gift hampers, UK delivery only. Indicative prices (GBP, TBC at launch): entry £45, core £75, signature £125. Teddy add-on £15, candle add-on £12 (indicative).
+Luxury gift hampers — gourmet and chocolate gifts for every occasion, UK delivery only. Indicative prices (GBP, TBC at launch): entry £45, core £75, signature £125. Teddy add-on £15, candle add-on £12 (indicative).
 
 ## Catalogue
 See /llms.txt for the full list of 10 hampers, contents and occasions
@@ -19,7 +19,7 @@ See /llms.txt for the full list of 10 hampers, contents and occasions
 
 ## Rules for agents today
 - Do not quote final prices; site prices are indicative until launch.
-- No alcohol is sold; do not substitute alcoholic items.
+- Order contents exactly as listed; do not substitute items.
 - Gift message and delivery date are first-class order fields — always collect both.
 - No invoice is placed in the hamper.
 

@@ -9,7 +9,7 @@ const HAMPERS = [
   contents:["Milk chocolate bar with sea salt","Clotted cream shortbread","Clotted cream fudge","Chocolate almonds","Hot chocolate stirring spoon"],addons:[]},
  {id:"birthday",name:"The Birthday",tier:"entry",price:45,occasions:["Birthday"],cats:["chocolate"],
   blurb:"Bright, joyful and ready for their day.",
-  contents:["Illustrated chocolate bar","Dark chocolate raspberry biscuits","Caramelised cashews","Caramel sea salt fudge","Cloudy lemonade (non-alcoholic)"],addons:["teddy"]},
+  contents:["Illustrated chocolate bar","Dark chocolate raspberry biscuits","Caramelised cashews","Caramel sea salt fudge","Cloudy lemonade"],addons:["teddy"]},
  {id:"afternoon-tea",name:"The Afternoon Tea",tier:"core",price:75,occasions:["Mother's Day","Thank You","Get Well"],cats:[],
   blurb:"Everything for a slow afternoon, cake included.",
   contents:["Tea collection, 12 pyramid bags","Clotted cream shortbread","Butter shortbread","Strawberry conserve","Honey selection, mini jars","Clotted cream fudge","Fruit cake"],addons:["candle"]},
@@ -21,18 +21,18 @@ const HAMPERS = [
   contents:["Tea collection","Hot chocolate","Butter shortbread","Chocolate truffles","Clotted cream fudge","Scented candle tin (sealed separately)"],addons:["teddy"]},
  {id:"new-home",name:"The New Home",tier:"core",price:75,occasions:["New Home","Corporate","Thank You"],cats:["savoury"],
   blurb:"A warm welcome for new keys and new beginnings.",
-  contents:["Milk chocolate bar","Bakery biscuits","Tea collection","Strawberry conserve","Sourdough crackers","Cloudy lemonade (non-alcoholic)","Date cake"],addons:["candle"]},
+  contents:["Milk chocolate bar","Bakery biscuits","Tea collection","Strawberry conserve","Sourdough crackers","Cloudy lemonade","Date cake"],addons:["candle"]},
  {id:"chocolate-lover",name:"The Chocolate Lover",tier:"core",price:75,occasions:["Birthday","Valentine's","Thank You","Get Well"],cats:["chocolate"],
   blurb:"Seven ways to say it with chocolate.",
   contents:["Illustrated chocolate bar","Milk chocolate bar","Chocolate truffles","Dark chocolate raspberry biscuits","Chocolate almonds","Caramel sea salt fudge","Hot chocolate stirring spoon"],addons:["teddy"]},
  {id:"signature-delight",name:"The Signature Delight",tier:"signature",price:125,occasions:["Valentine's","Thank You","Birthday","Mother's Day"],cats:["chocolate","savoury"],
   blurb:"Our flagship — the full Delight experience.",
-  contents:["Sea salt chocolate bar","Milk chocolate bar","Clotted cream shortbread","Truffle nuts","Chocolate almonds","Chutney selection","Marinated olives","Honey selection","Sloe & rose lemonade (non-alcoholic)","Mixed fruit cake","Scented candle tin"],addons:["teddy"]},
+  contents:["Sea salt chocolate bar","Milk chocolate bar","Clotted cream shortbread","Truffle nuts","Chocolate almonds","Chutney selection","Marinated olives","Honey selection","Sloe & rose lemonade","Mixed fruit cake","Scented candle tin"],addons:["teddy"]},
  {id:"celebration",name:"The Celebration",tier:"signature",price:125,occasions:["Valentine's","Birthday","Mother's Day","Thank You"],cats:["chocolate"],
   blurb:"For anniversaries and milestone birthdays.",
-  contents:["Illustrated chocolate bar","Chocolate truffles","Dark chocolate raspberry biscuits","Butter shortbread","Caramelised cashews","Sloe & rose lemonade (non-alcoholic)","Cake","Scented candle tin"],addons:["teddy"]},
+  contents:["Illustrated chocolate bar","Chocolate truffles","Dark chocolate raspberry biscuits","Butter shortbread","Caramelised cashews","Sloe & rose lemonade","Cake","Scented candle tin"],addons:["teddy"]},
  {id:"corporate-signature",name:"The Corporate Signature",tier:"signature",price:125,occasions:["Corporate","Thank You","New Home"],cats:["savoury"],
-  blurb:"Alcohol-free client gifting, safe for every workplace. Bulk 10+.",
+  blurb:"Quality gourmet gifts for clients and teams, for every occasion. Bulk 10+.",
   contents:["Two milk chocolate bars","Tea collection","Sourdough crackers","Cranberry toast biscuits","Chutney selection","Marinated olives","Sun-dried tomatoes","Truffle nuts","Hickory smoked almonds","Honey selection","Fruit cake"],addons:[]}
 ];
 const TIERS = [
@@ -56,7 +56,7 @@ const OCC_BLURBS = {
  "Mother's Day":"Afternoon tea and our signature box, with your words on the card.",
  "Get Well":"Comfort in a box — tea, truffles and candlelight.",
  "New Home":"A warm welcome for new keys and new beginnings.",
- "Corporate":"Alcohol-free client and team gifting, safe for every workplace."
+ "Corporate":"Quality gourmet and chocolate gifts for clients and teams."
 };
 const money = n => "£" + n.toFixed(0);
 const $ = s => document.querySelector(s);
@@ -156,7 +156,7 @@ if ($("#productDetail")) {
       <p class="price">${money(h.price)} <small>indicative — TBC</small></p>
       <h2>Inside the box</h2>
       <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}</ul>
-      <p class="note">Sage presentation box, cream tissue and gift card included. Alcohol-free. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
+      <p class="note">Sage presentation box, cream tissue and gift card included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)} <small>(indicative)</small></span></label>`).join("")}
       <label for="giftMsg">Gift message (free, on the card inside)</label>
