@@ -138,7 +138,7 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
   border-bottom:1px solid #efe6d2;color:var(--ink)}
 .search-hit img{border-radius:8px;object-fit:cover}
 .search-hit small{color:var(--muted)}
-.p-grid{display:grid;gap:1.2rem}
+.p-grid{display:grid;gap:1.2rem;align-items:start}
 @media(min-width:700px){.p-grid{grid-template-columns:1fr 1fr}}
 .p-grid img{width:100%;height:auto;border-radius:var(--radius)}
 .contents{padding-left:1.1rem;line-height:1.6}
@@ -273,8 +273,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--sage);
 .faq p{margin:.5rem 0 .2rem;line-height:1.6}
 .site-footer a{display:inline-block;padding:.18rem 0}
 .footer-grid p{overflow-wrap:anywhere;line-height:1.6}
-.hero-img img{aspect-ratio:3/2;object-fit:cover}
-.p-grid img{aspect-ratio:3/2;object-fit:cover;box-shadow:var(--shadow)}
+.hero-img img,.card img{height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center}
+.p-grid .p-hero{display:block;width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:center;box-shadow:var(--shadow)}
 .p-grid .eyebrow{text-transform:uppercase}
 .contents li{margin:.25rem 0}
 .search-results{margin-top:.4rem}

@@ -159,7 +159,7 @@ if ($("#productDetail")) {
   $("#productDetail").innerHTML = `
    <div class="p-grid">
     <div>
-      <img src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
+      <img class="p-hero" src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
       <p class="note">A preview of this hamper — final photography coming soon.</p>
     </div>
     <div>
