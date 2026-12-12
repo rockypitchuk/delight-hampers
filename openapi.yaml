@@ -1,0 +1,164 @@
+openapi: 3.1.0
+info:
+  title: Delight Hampers Consumer Agent API (PLANNED — not yet live)
+  version: 0.1.0-planned
+  description: >
+    Planned API for shopping agents acting for human customers.
+    Alcohol-free luxury gift hampers, UK delivery only.
+    Agents never collect or transmit card details: order creation returns a
+    secure payment link which the human opens to pay.
+    Prices are indicative (TBC) until launch. No invoice is placed in the hamper.
+servers:
+  - url: https://api.delighthampers.co.uk/v1  # PLACEHOLDER — future Azure-hosted API
+    description: Planned production (Azure). Not yet live.
+security:
+  - apiKey: []
+paths:
+  /products:
+    get:
+      summary: List hampers
+      operationId: listProducts
+      responses:
+        '200':
+          description: Catalogue with contents, occasions, indicative price, availability
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Product' }
+  /products/{id}:
+    get:
+      summary: Single hamper detail
+      operationId: getProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, example: signature-delight }
+      responses:
+        '200':
+          description: Hamper detail including add-ons and allergen notes
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '404': { description: Unknown hamper id }
+  /delivery-dates:
+    get:
+      summary: Available delivery dates and order cut-offs (UK only)
+      operationId: listDeliveryDates
+      responses:
+        '200':
+          description: Dates with cut-off times
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    date: { type: string, format: date }
+                    orderBy: { type: string, format: date-time }
+                    available: { type: boolean }
+  /orders:
+    post:
+      summary: Create an order, receive a payment link
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderRequest' }
+      responses:
+        '201':
+          description: Order created (unpaid) with payment link for the human
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '400': { description: Validation error (e.g. past delivery date, non-UK address) }
+        '409': { description: Duplicate idempotency key with different payload }
+  /orders/{id}:
+    get:
+      summary: Order status
+      operationId: getOrder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Current status (awaiting_payment, paid, preparing, dispatched, delivered)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { description: Unknown order id }
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: Scoped API key issued per agent/integration (planned).
+  schemas:
+    Product:
+      type: object
+      properties:
+        id: { type: string, example: signature-delight }
+        name: { type: string, example: The Signature Delight }
+        tier: { type: string, enum: [entry, core, signature] }
+        occasions:
+          type: array
+          items: { type: string }
+        contents:
+          type: array
+          items: { type: string }
+        priceIndicativeGbp: { type: number, example: 125 }
+        priceStatus: { type: string, enum: [indicative_tbc, final] }
+        addOns:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, enum: [teddy, candle] }
+              priceIndicativeGbp: { type: number }
+        alcoholFree: { type: boolean, example: true }
+        available: { type: boolean }
+    OrderRequest:
+      type: object
+      required: [idempotencyKey, items, recipient, deliveryDate]
+      properties:
+        idempotencyKey: { type: string, description: Unique per order attempt }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [productId, quantity]
+            properties:
+              productId: { type: string }
+              quantity: { type: integer, minimum: 1 }
+              addOns:
+                type: array
+                items: { type: string, enum: [teddy, candle] }
+        recipient:
+          type: object
+          required: [name, addressLine1, city, postcode, country]
+          properties:
+            name: { type: string }
+            addressLine1: { type: string }
+            addressLine2: { type: string }
+            city: { type: string }
+            postcode: { type: string }
+            country: { type: string, enum: [GB], description: UK only at launch }
+        deliveryDate: { type: string, format: date }
+        giftMessage: { type: string, maxLength: 300, description: Printed on the card inside; no invoice in box }
+        buyerEmail: { type: string, format: email }
+    Order:
+      type: object
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [awaiting_payment, paid, preparing, dispatched, delivered, cancelled] }
+        paymentLink: { type: string, format: uri, description: Human opens this to pay; agents never handle cards }
+        totalIndicativeGbp: { type: number }
+        deliveryDate: { type: string, format: date }
+        giftMessage: { type: string }
