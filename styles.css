@@ -416,7 +416,7 @@ details.drop>ul a small{color:var(--gold);font-size:.85em;margin-left:.35rem}
 /* Hero carousel: fixed aspect per breakpoint = no layout shift */
 .carousel{margin:.4rem 0 0;min-width:0}
 .carousel-viewport{position:relative;overflow:hidden;border-radius:var(--radius);
-  box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--sage-dark);
+  box-shadow:var(--shadow);aspect-ratio:1/1;background:var(--sage-dark);
   /* Horizontal swipe is ours (pointer events); vertical scroll stays native.
      No text selection or native image drag while swiping. */
   touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -426,22 +426,36 @@ details.drop>ul a small{color:var(--gold);font-size:.85em;margin-left:.35rem}
 .carousel-track{display:flex;height:100%;transition:transform .6s ease;touch-action:pan-y}
 .carousel-track.is-dragging{transition:none}
 .slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden}
+/* Image dominant: only a soft dark-sage gradient scrim along the bottom,
+   fading to fully transparent over the upper half — no solid text block. */
+.slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(47,64,54,0) 38%,rgba(47,64,54,.42) 62%,rgba(47,64,54,.86) 100%)}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
   -webkit-user-drag:none;user-select:none;-webkit-user-select:none}
-.slide-text{position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1.1rem 1.2rem;
-  background:linear-gradient(180deg,rgba(250,246,236,0) 0,rgba(250,246,236,.94) 26%,var(--cream) 100%)}
+.slide-text{position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:2.2rem 1.1rem 1rem;color:var(--cream);text-shadow:0 1px 10px rgba(47,64,54,.55)}
+.slide-text .eyebrow{display:flex;align-items:center;gap:.45rem;color:#f0d9a0;font-size:.68rem}
+.slide-text .eyebrow::before{content:"";flex:none;width:24px;height:19px;
+  background:var(--bow) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.85}
+.slide-text h1,.slide-text h2{font-size:clamp(1.45rem,4.6vw,2.35rem);margin:.12em 0 .18em;
+  line-height:1.1;color:var(--cream);max-width:15em}
+.slide-text p{margin:.15rem 0}
+.slide-sub{font-size:.95rem;line-height:1.35;color:rgba(250,246,236,.94);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.slide-cta{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.65rem!important}
+.slide-cta .btn{padding:.5rem .85rem;font-size:.92rem;text-shadow:none}
+.slide-cta .btn.primary{background:var(--cream);border-color:var(--cream);color:var(--sage-dark)}
+.slide-cta .btn.primary:hover{background:#fff}
+.slide-cta .btn.ghost{border-color:rgba(250,246,236,.85);color:var(--cream)}
+.slide-cta .btn.ghost:hover{background:rgba(250,246,236,.16)}
 @media(min-width:700px){
-  .slide-text{right:auto;top:0;bottom:0;width:min(52%,560px);display:flex;flex-direction:column;
-    justify-content:center;padding:2rem 2.2rem;
-    background:linear-gradient(90deg,rgba(250,246,236,.97) 55%,rgba(250,246,236,.82) 82%,rgba(250,246,236,0) 100%)}
+  .slide-text{right:auto;width:min(64%,620px);padding:2.6rem 2rem 1.5rem 3.9rem}
+  .slide-sub{font-size:1.02rem}
 }
-.slide-text h1,.slide-text h2{font-size:clamp(1.7rem,5.2vw,2.9rem);margin:.15em 0 .3em;line-height:1.12}
-.slide-text p{margin:.3rem 0;max-width:34em}
-.slide-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem!important}
-.carousel-btn{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;
+.carousel-btn{position:absolute;top:32%;z-index:3;width:44px;height:44px;border-radius:50%;
   border:1px solid #ddd2ba;background:rgba(250,246,236,.92);color:var(--sage-dark);
   font-size:1.5rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-@media(min-width:700px){.carousel-btn{top:50%;transform:translateY(-50%)}}
+@media(min-width:700px){.carousel-btn{top:42%;transform:translateY(-50%)}}
 .carousel-btn:hover{background:var(--sage);color:#fff}
 .carousel-btn.prev{left:.6rem}.carousel-btn.next{right:.6rem}
 .carousel-controls{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.65rem 0 0}
@@ -492,13 +506,9 @@ details.drop>ul a small{color:var(--gold);font-size:.85em;margin-left:.35rem}
 .faq-list{margin:.6rem 0 1rem}
 main section{margin-bottom:.4rem}
 
-/* Carousel mobile fix (QA screenshot): eyebrow/H1 sat on the photo under
-   the arrows. Solid cream panel on mobile, arrows over the photo only;
-   utility links hide on small screens so the topbar stays one line. */
+/* Mobile: utility links hide so the topbar stays one line. Carousel text
+   sits in the bottom scrim (above), arrows over the photo at 32%. */
 @media(max-width:699px){
-  .slide-text{background:linear-gradient(180deg,rgba(250,246,236,.92) 0,var(--cream) 16%);
-    padding-top:1.3rem}
-  .carousel-btn{top:15%}
   .topbar-links{display:none}
   .topbar-msg{flex:none}
 }
