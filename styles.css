@@ -374,8 +374,8 @@ textarea,input,select,button{max-width:100%}
 /* Leaf-bow motif (Sohail idea 2026-12-12): bullets, dividers,
    watermarks, tile/empty-state accents. One reused data-URI. */
 .contents{list-style:none;padding-left:0}
-.contents li{position:relative;padding-left:2.05rem;margin:.45rem 0}
-.contents li::before{content:"";position:absolute;left:0;top:.18em;width:1.55rem;height:1.2rem;background:var(--bow) center/contain no-repeat;opacity:.92}
+.contents li{position:relative;padding-left:1.15rem;margin:.4rem 0}
+.contents li::before{content:"";position:absolute;left:.15rem;top:.52em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
 .trust li{position:relative;padding-left:1.7rem}
 .trust li::before{content:"";position:absolute;left:0;top:.05em;width:1.3rem;height:1rem;background:var(--bow) center/contain no-repeat}
 .bow-divider{display:flex;align-items:center;gap:1rem;max-width:520px;margin:2rem auto 0}
@@ -552,3 +552,26 @@ main section{margin-bottom:.4rem}
 .keepsake-block img{width:100%;height:auto;max-width:100%;border-radius:var(--radius);
   box-shadow:var(--shadow);display:block}
 .keepsake-block figcaption{margin-top:.5rem}
+
+/* Mobile hero simplify (Sohail 2026-12-12: banner too busy on mobile).
+   No eyebrow pill, smaller heading, one short sub, single CTA, arrows
+   hidden (swipe + dots), minimal dots, calmer gradient, image breathes.
+   Desktop keeps the richer treatment above. */
+@media(max-width:699px){
+  .slide::after{background:
+    linear-gradient(180deg,rgba(47,64,54,0) 48%,rgba(47,64,54,.26) 72%,rgba(47,64,54,.66) 100%)}
+  .slide-text{padding:1.5rem 1.1rem .95rem}
+  .slide-text .eyebrow{display:none}
+  .slide-text h1,.slide-text h2{font-size:clamp(1.28rem,5.4vw,1.55rem);line-height:1.15;margin:0 0 .15em;max-width:16em}
+  .slide-sub{font-size:.88rem;line-height:1.35}
+  .slide-cta{margin-top:.55rem!important}
+  .slide-cta .btn{padding:.48rem .85rem;font-size:.88rem}
+  .slide-cta .btn.ghost{display:none}
+  .carousel-btn{display:none}
+  .carousel-controls{gap:.6rem;padding:.45rem 0 0}
+  .carousel-dots{gap:.35rem}
+  .dot{width:24px;height:24px}
+  .dot::after{inset:10px 3px}
+  .carousel-pause{font-size:.78rem;padding:.18rem .65rem;min-height:28px;border-color:#cbbfa3}
+  .carousel-note{display:none}
+}
