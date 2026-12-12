@@ -10,13 +10,20 @@ python3 -m http.server 8000
 ```
 
 ## Pages
-- `index.html` — home: hero, shop by occasion, featured hampers, corporate.
-- `shop.html` — all 10 hampers by tier with occasion filters.
-- `collection.html?occasion=<slug>` / `?collection=<slug>` — occasion and
-  collection listings.
-- `product.html?id=<hamper-id>` — contents, gift message, teddy/candle
-  add-ons, related hampers, Product JSON-LD. Delivery date is chosen in the
-  basket before checkout.
+- `index.html` — home: 3-slide hero carousel, USP strip, collection tiles,
+  bestsellers (8), occasion tiles, how it works, story, corporate, FAQ
+  accordion, SEO copy. Shop-led nav: Shop Hampers / Occasions / Corporate /
+  Our Story / Delivery (FAQ + Contact in topbar/footer only).
+- `shop.html` — all 10 hampers by tier with occasion filters (static cards).
+- `products/<id>.html` — pre-rendered product pages (10): unique
+  title/meta/H1, contents, gift message, teddy/candle add-ons, packshot
+  strip, related hampers, Product + Breadcrumb JSON-LD. Delivery date is
+  chosen in the basket before checkout.
+- `collections/<slug>.html` — pre-rendered collection pages (12): 6
+  occasions + corporate + entry/core/signature/chocolate/savoury, each with
+  unique title/meta/H1/copy, static cards, ItemList/Breadcrumb/FAQ JSON-LD.
+- `collection.html?occasion=<slug>` / `product.html?id=<id>` — legacy JS
+  shells, still working; no internal links point at them any more.
 - `corporate.html`, `about.html`, `delivery-returns.html`, `faq.html`,
   `contact.html`.
 - Shared header/footer, search, basket (persists across pages), themed
@@ -30,11 +37,19 @@ python3 -m http.server 8000
 - `assets/` + `assets-data.js` — hamper images (preview photography; replace
   with final shots keeping the same filenames, 900×600, then remove the
   preview captions).
-- `sitemap.xml`, `robots.txt` — SEO (delighthampers.co.uk base).
+- `sitemap.xml`, `robots.txt` — SEO (delighthampers.co.uk base, 29 URLs).
+- Every page carries canonical + complete OG/Twitter tags pointing at
+  delighthampers.co.uk, AND a pre-launch `noindex, nofollow` meta so the
+  github.io preview is not indexed. REMOVE the noindex meta at domain
+  launch (comment in each page head). og:image references the future
+  `delighthampers.co.uk/assets/...` path and resolves once the domain
+  serves `assets/` directly (images are base64-delivered for now).
 
 ## Before taking orders
 - Connect Shopify in `config.js` and confirm product handles/prices match.
 - Confirm final prices in `app.js`.
 - Replace preview photography with final product shots.
 - Confirm contact email, phone and address (marked "to be confirmed" on site).
-- Point delighthampers.co.uk DNS at the site and update canonical URLs.
+- Point delighthampers.co.uk DNS at the site, remove the pre-launch
+  noindex meta from every page, submit sitemap.xml, and switch Product
+  schema availability from PreOrder to InStock.

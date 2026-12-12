@@ -1,33 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Base URL placeholder: delighthampers.co.uk (primary domain; update if changed) -->
+<!-- Base URL: delighthampers.co.uk (primary domain). Do not submit
+     until the domain is live and the pre-launch noindex meta is removed. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://delighthampers.co.uk/</loc><priority>1.0</priority></url>
-  <url><loc>https://delighthampers.co.uk/shop.html</loc><priority>0.9</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=birthday</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=thank-you</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=valentines</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=mothers-day</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=get-well</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=new-home</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?occasion=corporate</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?collection=entry</loc><priority>0.7</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?collection=core</loc><priority>0.7</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?collection=signature</loc><priority>0.7</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?collection=chocolate</loc><priority>0.7</priority></url>
-  <url><loc>https://delighthampers.co.uk/collection.html?collection=savoury</loc><priority>0.7</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=thank-you</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=birthday</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=afternoon-tea</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=savoury-table</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=get-well</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=new-home</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=chocolate-lover</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=signature-delight</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=celebration</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/product.html?id=corporate-signature</loc><priority>0.8</priority></url>
-  <url><loc>https://delighthampers.co.uk/corporate.html</loc><priority>0.7</priority></url>
-  <url><loc>https://delighthampers.co.uk/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://delighthampers.co.uk/delivery-returns.html</loc><priority>0.5</priority></url>
-  <url><loc>https://delighthampers.co.uk/faq.html</loc><priority>0.5</priority></url>
-  <url><loc>https://delighthampers.co.uk/contact.html</loc><priority>0.5</priority></url>
+  <url><loc>https://delighthampers.co.uk/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/shop.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/thank-you-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/birthday-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/mothers-day-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/valentines-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/get-well-soon-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/new-home-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/corporate-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/entry-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/core-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/signature-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/chocolate-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/collections/savoury-hampers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/thank-you.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/birthday.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/afternoon-tea.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/savoury-table.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/get-well.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/new-home.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/chocolate-lover.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/signature-delight.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/celebration.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/products/corporate-signature.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/corporate.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/about.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/delivery-returns.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/faq.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://delighthampers.co.uk/contact.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

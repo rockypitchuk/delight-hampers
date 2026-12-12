@@ -61,6 +61,9 @@ const OCC_BLURBS = {
 const money = n => "£" + n.toFixed(0);
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
+/* Static pages live one level down (products/, collections/); root pages
+   (incl. legacy product.html/collection.html) use no prefix. */
+const BASE = /\/(products|collections)\//.test(location.pathname) ? "../" : "";
 let activeOccasion = "All";
 let basket = [];
 try { basket = JSON.parse(localStorage.getItem("dh-basket") || "[]"); } catch(e) { basket = []; }
@@ -77,24 +80,24 @@ function escapeHtml(s){ const d=document.createElement("div"); d.textContent=s; 
 function saveBasket(){ localStorage.setItem("dh-basket", JSON.stringify(basket)); renderBasket(); }
 function card(h){
   return `<article class="card">
-    <a href="product.html?id=${h.id}"><img src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" loading="lazy" width="900" height="600"></a>
+    <a href="${BASE}products/${h.id}.html"><img src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" loading="lazy" width="900" height="600"></a>
     <div class="card-body">
-      <h3 class="card-title"><a href="product.html?id=${h.id}">${h.name}</a></h3>
+      <h3 class="card-title"><a href="${BASE}products/${h.id}.html">${h.name} Hamper</a></h3>
       <p class="occ">${h.occasions.join(" · ")}</p>
       <p>${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
-      <a class="btn" href="product.html?id=${h.id}">View &amp; personalise</a>
+      <a class="btn" href="${BASE}products/${h.id}.html" aria-label="View and personalise ${h.name} hamper">View &amp; personalise</a>
     </div></article>`;
 }
 
 /* Home */
-if ($("#featuredGrid")) {
+if ($("#featuredGrid") && !$("#featuredGrid").dataset.static) {
   const featured = ["signature-delight","afternoon-tea","chocolate-lover","celebration"]
     .map(id => HAMPERS.find(h => h.id === id));
   $("#featuredGrid").innerHTML = featured.map(card).join("");
 }
 /* Corporate */
-if ($("#corporateGrid")) {
+if ($("#corporateGrid") && !$("#corporateGrid").dataset.static) {
   $("#corporateGrid").innerHTML = HAMPERS.filter(h => h.occasions.includes("Corporate")).map(card).join("");
 }
 /* Shop */
@@ -120,13 +123,13 @@ function renderHampers(){
 renderFilters(); renderHampers();
 
 /* Collection page */
-if ($("#collectionGrid")) {
+if ($("#collectionGrid") && !$("#collectionGrid").dataset.static) {
   const occSlug = params.get("occasion"), colSlug = params.get("collection");
   let items = [], title = "Hampers", blurb = "", eyebrow = "Collection";
   if (occSlug && OCC_SLUGS[occSlug]) {
     const occ = OCC_SLUGS[occSlug];
     items = HAMPERS.filter(h => h.occasions.includes(occ));
-    title = occ + " Hampers"; blurb = OCC_BLURBS[occ] || ""; eyebrow = "Shop by occasion";
+    title = (occ === "Get Well" ? "Get Well Soon" : occ) + " Hampers"; blurb = OCC_BLURBS[occ] || ""; eyebrow = "Shop by occasion";
   } else if (colSlug && COLLECTIONS[colSlug]) {
     const c = COLLECTIONS[colSlug];
     items = HAMPERS.filter(h => h.tier === colSlug || h.cats.includes(colSlug));
@@ -134,7 +137,7 @@ if ($("#collectionGrid")) {
   } else {
     items = HAMPERS; title = "All Hampers"; blurb = "The whole collection.";
   }
-  document.title = title + " — Delight Hampers";
+  document.title = title + " UK | Luxury Gift Hampers | Delight Hampers";
   $("#collectionTitle").textContent = title;
   $("#collectionBlurb").textContent = blurb;
   $("#collectionEyebrow").textContent = eyebrow;
@@ -153,18 +156,20 @@ function isDeliverable(d){ return d && d>=minDeliveryDate() && d<=maxDeliveryDat
 function prettyDate(s){ const d=parseIso(s); return d ? d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : ""; }
 if (deliveryDate && !isDeliverable(parseIso(deliveryDate))) deliveryDate = "";
 if ($("#productDetail")) {
-  const h = HAMPERS.find(x => x.id === params.get("id")) || HAMPERS[0];
-  document.title = h.name + " — Delight Hampers";
+  const detailEl = $("#productDetail");
+  const h = HAMPERS.find(x => x.id === (detailEl.dataset.productId || params.get("id"))) || HAMPERS[0];
+  if (!detailEl.dataset.static) document.title = h.name + " Hamper — " + money(h.price) + " | Delight Hampers";
   if ($("#crumbName")) $("#crumbName").textContent = h.name;
+  if (!detailEl.dataset.static) {
   $("#productDetail").innerHTML = `
    <div class="p-grid">
     <div>
-      <img class="p-hero" src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
+      <img class="p-hero" src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
       <p class="note">A preview of this hamper — final photography coming soon.</p>
     </div>
     <div>
       <p class="eyebrow">${h.tier} · ${h.occasions.join(" · ")}</p>
-      <h1 id="pTitle">${h.name}</h1>
+      <h1 id="pTitle">${h.name} Hamper</h1>
       <p>${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
       <h2>Inside the box</h2>
@@ -183,23 +188,39 @@ if ($("#productDetail")) {
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
       <p class="note">You'll choose your delivery date at checkout.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
-      <p class="note"><a href="delivery-returns.html">Delivery &amp; returns</a> · <a href="faq.html">FAQ</a></p>
+      <p class="note"><a href="${BASE}delivery-returns.html">Hamper delivery &amp; returns</a> · <a href="${BASE}faq.html">FAQ</a></p>
     </div>
    </div>`;
   const ld = document.createElement("script");
   ld.type = "application/ld+json";
   ld.textContent = JSON.stringify({"@context":"https://schema.org","@type":"Product",
-    name:h.name, description:h.blurb, image:`${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}`,
-    offers:{"@type":"Offer",priceCurrency:"GBP",price:String(h.price),
-      availability:"https://schema.org/PreOrder"}});
+    name:h.name+" Hamper", description:h.blurb, sku:h.id,
+    brand:{"@type":"Brand",name:"Delight Hampers"},
+    image:"https://delighthampers.co.uk/assets/"+h.id+".jpg",
+    url:"https://delighthampers.co.uk/products/"+h.id+".html",
+    offers:{"@type":"Offer",url:"https://delighthampers.co.uk/products/"+h.id+".html",
+      priceCurrency:"GBP",price:String(h.price),
+      availability:"https://schema.org/PreOrder",
+      seller:{"@type":"Organization",name:"Delight Hampers"}}});
   document.head.appendChild(ld);
+  } else if (window.__PACKSHOTS && window.__PACKSHOTS[h.id] && window.__PACKSHOTS[h.id].length && $("#packStrip")) {
+    /* Static product page: content is pre-rendered; only the packshot
+       strip is filled from packshots-data.js (product pages only). */
+    $("#packStrip").innerHTML = `
+      <h3 class="strip-title">What's inside</h3>
+      <div class="pack-strip" role="list" aria-label="Products inside this hamper">
+        ${window.__PACKSHOTS[h.id].map(p=>`<figure class="pack-item" role="listitem">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
+          <figcaption>${p.name}</figcaption></figure>`).join("")}
+      </div>`;
+  }
   $("#addBtn").onclick = () => {
     const addons = [...document.querySelectorAll("[data-addon]:checked")].map(i=>i.dataset.addon);
     basket.push({ id:h.id, name:h.name, price:h.price, addons,
       giftMessage: $("#giftMsg").value.trim() });
     saveBasket(); openBasket();
   };
-  if ($("#relatedGrid")) {
+  if ($("#relatedGrid") && !$("#relatedGrid").dataset.static) {
     const related = HAMPERS.filter(x => x.id !== h.id &&
       (x.tier === h.tier || x.occasions.some(o => h.occasions.includes(o)))).slice(0,3);
     $("#relatedGrid").innerHTML = related.map(card).join("");
@@ -238,10 +259,10 @@ function renderSearch(q){
   const count = $("#searchCount");
   if (count) count.textContent = q ? hits.length + (hits.length===1?" hamper":" hampers") + " found" : "Browse the whole collection";
   box.innerHTML = hits.length
-    ? hits.map(h => `<a class="search-hit" href="product.html?id=${h.id}">
-        <img src="${(window.__IMGS&&window.__IMGS[h.id])||("assets/"+h.id+".jpg")}" alt="" width="72" height="48">
-        <span><strong>${h.name}</strong><br><small>${h.occasions.join(" · ")} — ${money(h.price)}</small></span></a>`).join("")
-    : `<p class="note">No hampers match “${escapeHtml(q)}” yet. <a href="shop.html">Browse all</a>.</p>`;
+    ? hits.map(h => `<a class="search-hit" href="${BASE}products/${h.id}.html">
+        <img src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="" width="72" height="48">
+        <span><strong>${h.name} Hamper</strong><br><small>${h.occasions.join(" · ")} — ${money(h.price)}</small></span></a>`).join("")
+    : `<p class="note">No hampers match “${escapeHtml(q)}” yet. <a href="${BASE}shop.html">Browse all</a>.</p>`;
 }
 if ($("#searchBtn") && searchOverlay) {
   $("#searchBtn").onclick = () => { searchOverlay.hidden = false; document.body.classList.add("no-scroll"); renderSearch(""); $("#searchInput").focus(); };
@@ -361,7 +382,7 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
     $("#delDateError").hidden = false;
     msg.textContent = "";
     openCalendar();
-    $("#checkoutDetails").scrollIntoView({block:"nearest"});
+    try { $("#checkoutDetails").scrollIntoView({block:"nearest"}); } catch(e) {}
     return;
   }
   /* Cart attributes for Shopify checkout (gift messages ride per line item
@@ -394,4 +415,82 @@ if ($("#contactForm")) $("#contactForm").onsubmit = e => {
   $("#contactMsg").textContent = "Thank you — we'll be in touch soon.";
   e.target.reset();
 };
+/* Hero carousel (home): 3 slides, ~6s auto-advance, pause on
+   hover/focus/touch, arrows + dots + swipe + keyboard,
+   prefers-reduced-motion disables auto-advance and sliding. */
+(function initCarousel(){
+  const root = $("#heroCarousel");
+  if (!root) return;
+  const track = $("#carouselTrack");
+  const slides = [...root.querySelectorAll(".slide")];
+  const dots = [...root.querySelectorAll(".dot")];
+  const pauseBtn = $("#carouselPause");
+  const reduced = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
+  let index = 0, timer = null, hoverPause = false, focusPause = false,
+      touchPause = false, userPause = false, startX = null;
+  function show(n){
+    index = ((n % slides.length) + slides.length) % slides.length;
+    track.style.transform = "translateX(-" + (index * 100) + "%)";
+    slides.forEach((slide, i) => {
+      const active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+      slide.querySelectorAll("a, button").forEach(el => { el.tabIndex = active ? 0 : -1; });
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === index);
+      if (i === index) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    root.dataset.index = String(index);
+  }
+  function canPlay(){ return !reduced.matches && !hoverPause && !focusPause && !touchPause && !userPause && !document.hidden; }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function play(){
+    stop();
+    if (!canPlay()) return;
+    timer = setInterval(() => show(index + 1), 6000);
+  }
+  function go(n){ show(n); play(); }
+  $("#carouselPrev").onclick = () => go(index - 1);
+  $("#carouselNext").onclick = () => go(index + 1);
+  dots.forEach(dot => dot.onclick = () => go(+dot.dataset.slide));
+  if (pauseBtn) pauseBtn.onclick = () => {
+    userPause = !userPause;
+    pauseBtn.textContent = userPause ? "Play" : "Pause";
+    pauseBtn.setAttribute("aria-pressed", String(userPause));
+    play();
+  };
+  root.addEventListener("mouseenter", () => { hoverPause = true; play(); });
+  root.addEventListener("mouseleave", () => { hoverPause = false; play(); });
+  root.addEventListener("focusin", () => { focusPause = true; play(); });
+  root.addEventListener("focusout", e => {
+    if (!root.contains(e.relatedTarget)) { focusPause = false; play(); }
+  });
+  root.addEventListener("touchstart", e => {
+    touchPause = true; startX = e.changedTouches[0].clientX; play();
+  }, {passive: true});
+  root.addEventListener("touchend", e => {
+    touchPause = false;
+    if (startX !== null) {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    }
+    play();
+  }, {passive: true});
+  root.addEventListener("keydown", e => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+  });
+  document.addEventListener("visibilitychange", play);
+  if (reduced.addEventListener) reduced.addEventListener("change", play);
+  show(0); play();
+  window.__dhCarousel = { show, go, play, stop,
+    get index(){ return index; }, get playing(){ return !!timer; } };
+})();
+
 renderBasket();

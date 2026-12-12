@@ -398,3 +398,111 @@ textarea,input,select,button{max-width:100%}
 .gift-label{display:flex;align-items:center;gap:.5rem}
 .gift-label::before{content:"";width:26px;height:20px;flex:none;background:var(--bow) center/contain no-repeat}
 @media(max-width:699px){.hero::before{right:-5rem;width:260px}.bow-divider{margin-top:1.4rem}}
+
+/* Iteration 2026-12-12: shop-led nav, hero carousel, homepage sections.
+   All grids keep minmax(0,1fr) tracks (mobile overflow fix must stay). */
+.topbar{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.topbar-links{display:inline-flex;gap:.9rem}
+.topbar-links a{color:var(--cream);text-decoration:none;opacity:.85}
+.topbar-links a:hover{opacity:1;text-decoration:underline}
+@media(max-width:640px){.topbar-msg{flex:1 1 100%}}
+.main-nav>ul{gap:2rem}
+details.drop>ul a small{color:var(--gold);font-size:.85em;margin-left:.35rem}
+.mobile-nav .mobile-main{font-weight:bold;color:var(--sage-dark)}
+.dialog-title{font-size:1.5rem;color:var(--sage-dark);margin:.2em 0 .5em}
+.faq summary h2,.faq summary h3{font-size:1.05rem;margin:0;font-weight:500}
+.legacy-note ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0}
+
+/* Hero carousel: fixed aspect per breakpoint = no layout shift */
+.carousel{margin:.4rem 0 0;min-width:0}
+.carousel-viewport{position:relative;overflow:hidden;border-radius:var(--radius);
+  box-shadow:var(--shadow);aspect-ratio:4/5;background:var(--sage-dark)}
+@media(min-width:700px){.carousel-viewport{aspect-ratio:16/8}}
+@media(min-width:1000px){.carousel-viewport{aspect-ratio:21/9}}
+.carousel-track{display:flex;height:100%;transition:transform .6s ease}
+.slide{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.slide-text{position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1.1rem 1.2rem;
+  background:linear-gradient(180deg,rgba(250,246,236,0) 0,rgba(250,246,236,.94) 26%,var(--cream) 100%)}
+@media(min-width:700px){
+  .slide-text{right:auto;top:0;bottom:0;width:min(52%,560px);display:flex;flex-direction:column;
+    justify-content:center;padding:2rem 2.2rem;
+    background:linear-gradient(90deg,rgba(250,246,236,.97) 55%,rgba(250,246,236,.82) 82%,rgba(250,246,236,0) 100%)}
+}
+.slide-text h1,.slide-text h2{font-size:clamp(1.7rem,5.2vw,2.9rem);margin:.15em 0 .3em;line-height:1.12}
+.slide-text p{margin:.3rem 0;max-width:34em}
+.slide-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem!important}
+.carousel-btn{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;
+  border:1px solid #ddd2ba;background:rgba(250,246,236,.92);color:var(--sage-dark);
+  font-size:1.5rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+@media(min-width:700px){.carousel-btn{top:50%;transform:translateY(-50%)}}
+.carousel-btn:hover{background:var(--sage);color:#fff}
+.carousel-btn.prev{left:.6rem}.carousel-btn.next{right:.6rem}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.65rem 0 0}
+.carousel-dots{display:flex;gap:.5rem}
+.dot{width:34px;height:34px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.dot::after{content:"";position:absolute;inset:12px 4px;border-radius:999px;background:#cbbfa3;transition:background .2s}
+.dot.is-active::after{background:var(--sage-dark)}
+.carousel-pause{font:inherit;font-size:.85rem;background:none;border:1px solid var(--sage);
+  border-radius:999px;padding:.3rem .9rem;cursor:pointer;color:var(--sage-dark);min-height:34px}
+.carousel-note{text-align:center;margin:.3rem 0 0}
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}}
+
+/* USP / trust strip */
+.usp-strip{background:var(--sage-dark);border-radius:var(--radius);margin:1.4rem 0 2rem;padding:1rem 1.2rem}
+.usp-strip ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.2rem;
+  list-style:none;margin:0;padding:0}
+@media(min-width:820px){.usp-strip ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.usp-strip li{position:relative;padding-left:2rem;color:var(--cream);min-width:0}
+.usp-strip li::before{content:"";position:absolute;left:0;top:.1em;width:1.55rem;height:1.2rem;
+  background:var(--bow) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.9}
+.usp-strip strong{display:block;font-weight:600}
+.usp-strip span{font-size:.88rem;opacity:.85}
+
+/* Category + occasion tiles */
+.tile-grid{display:grid;gap:1rem;margin:.8rem 0 2.2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.tile-grid.collections{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile-grid.occasions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.tile-grid.collections{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{position:relative;display:block;border-radius:var(--radius);overflow:hidden;
+  text-decoration:none;box-shadow:0 4px 14px rgba(67,84,74,.12);min-width:0;background:#fff}
+.tile img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.tile-body{display:flex;flex-direction:column;gap:.12rem;padding:.75rem .9rem .9rem;background:#fff}
+.tile-title{font-size:1.12rem;color:var(--sage-dark)}
+.tile-sub{font-size:.88rem;color:var(--muted)}
+.tile-price{color:var(--gold);font-weight:bold;font-size:.92rem}
+.tile:hover .tile-title{color:var(--gold)}
+
+/* Story + corporate blocks */
+.story-block,.corp-block{display:grid;grid-template-columns:minmax(0,1fr);gap:1.3rem;align-items:center;margin:2.2rem 0}
+@media(min-width:820px){.story-block,.corp-block{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story-block figure,.corp-block figure{margin:0;min-width:0}
+.story-block img,.corp-block img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  border-radius:var(--radius);box-shadow:var(--shadow);display:block}
+.corp-block{padding:1.6rem}
+.steps article h3{margin-top:0}
+.seo-copy{margin:2.2rem 0;max-width:46em}
+.seo-copy p{line-height:1.65}
+.faq-list{margin:.6rem 0 1rem}
+main section{margin-bottom:.4rem}
+
+/* Carousel mobile fix (QA screenshot): eyebrow/H1 sat on the photo under
+   the arrows. Solid cream panel on mobile, arrows over the photo only;
+   utility links hide on small screens so the topbar stays one line. */
+@media(max-width:699px){
+  .slide-text{background:linear-gradient(180deg,rgba(250,246,236,.92) 0,var(--cream) 16%);
+    padding-top:1.3rem}
+  .carousel-btn{top:15%}
+  .topbar-links{display:none}
+  .topbar-msg{flex:none}
+}
+
+/* QA fixes: tile img height attribute (600) beat aspect-ratio without
+   height:auto; footer brand wrapped in the wider 6-column footer. */
+.tile img{height:auto}
+.footer-brand{white-space:nowrap}
+@media(min-width:1000px){
+  .footer-grid{grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr)) minmax(0,1.25fr)}
+}
+.footer-brand{font-size:1.28rem;letter-spacing:.1em}
+.footer-mark{width:38px}
