@@ -543,3 +543,12 @@ main section{margin-bottom:.4rem}
 }
 .footer-brand{font-size:1.28rem;letter-spacing:.1em}
 .footer-mark{width:38px}
+
+/* Keepsake: leaf-bow magnet + seed-paper tag in every hamper */
+.contents li.keepsake{color:var(--sage-dark)}
+.keepsake-block{display:grid;grid-template-columns:minmax(0,1fr);gap:1.3rem;align-items:center;margin:2.2rem 0}
+@media(min-width:820px){.keepsake-block{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.keepsake-block figure{margin:0;min-width:0}
+.keepsake-block img{width:100%;height:auto;max-width:100%;border-radius:var(--radius);
+  box-shadow:var(--shadow);display:block}
+.keepsake-block figcaption{margin-top:.5rem}

@@ -173,7 +173,7 @@ if ($("#productDetail")) {
       <p>${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
       <h2>Inside the box</h2>
-      <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}</ul>
+      <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}<li class="keepsake"><strong>Leaf-bow fridge magnet</strong> — our bow with the Delight Hampers name beneath it, a keepsake to keep, included in every hamper</li><li class="keepsake"><strong>Plantable seed-paper bow tag</strong> — plant it and wildflowers may grow, included in every hamper</li></ul>
       ${(window.__PACKSHOTS&&window.__PACKSHOTS[h.id]&&window.__PACKSHOTS[h.id].length)?`
       <h3 class="strip-title">What's inside</h3>
       <div class="pack-strip" role="list" aria-label="Products inside this hamper">
@@ -181,7 +181,7 @@ if ($("#productDetail")) {
           <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
           <figcaption>${p.name}</figcaption></figure>`).join("")}
       </div>`:""}
-      <p class="note">Sage presentation box, cream tissue and gift card included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
+      <p class="note">Sage presentation box, cream tissue, gift card, leaf-bow magnet and seed-paper tag included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
       <label class="gift-label" for="giftMsg">Gift message (free, on the card inside)</label>

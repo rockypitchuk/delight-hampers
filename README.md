@@ -28,6 +28,11 @@ python3 -m http.server 8000
   `contact.html`.
 - Shared header/footer, search, basket (persists across pages), themed
   delivery-date calendar in the basket.
+- Every hamper includes the leaf-bow fridge magnet (Delight Hampers name
+  in small lettering beneath the bow) and plantable seed-paper bow tag —
+  listed in product contents, homepage/corporate keepsake sections, FAQ.
+  `assets/keepsake-preview.jpg` is a design preview (also in
+  `assets-data.js` as `keepsake-preview`), replace with final photography.
 
 ## Files
 - `styles.css` — deep sage + beige/cream, Cormorant Garamond logo.
@@ -48,7 +53,7 @@ python3 -m http.server 8000
 ## Cache-busting
 Every page references `styles.css`, `app.js`, `assets-data.js`,
 `packshots-data.js` and `config.js` with a version query
-(currently `?v=20261212d`) so browsers/GitHub Pages caches cannot serve
+(currently `?v=20261212e`) so browsers/GitHub Pages caches cannot serve
 stale CSS/JS after a push (a page-URL query does not bust subresources).
 Whenever any of those files changes, bump the version on all pages
 (incl. `products/` and `collections/`) and `ASSET_V` in
