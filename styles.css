@@ -575,3 +575,35 @@ main section{margin-bottom:.4rem}
   .carousel-pause{font-size:.78rem;padding:.18rem .65rem;min-height:28px;border-color:#cbbfa3}
   .carousel-note{display:none}
 }
+
+/* Product detail accordions (Sohail 2026-12-12: description / inside
+   the box / delivery too busy — collapsible panels like competitors).
+   Native details/summary: content stays in DOM for SEO, keyboard and
+   screen readers get disclosure semantics for free. Buy area (price,
+   add-ons, gift message, add to basket) stays above the panels;
+   Inside the box open by default, the rest closed. */
+.p-lede{margin:.1rem 0 .4rem;color:#454139}
+.p-accordion{margin:1.4rem 0 .6rem;min-width:0}
+.p-acc{border-top:1px solid #ddd2ba}
+.p-acc:last-child{border-bottom:1px solid #ddd2ba}
+.p-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  gap:.7rem;min-height:52px;padding:.55rem .1rem;color:var(--sage-dark)}
+.p-acc>summary::-webkit-details-marker{display:none}
+.p-acc>summary h2{font-size:1.12rem;margin:0;font-weight:500;min-width:0}
+.p-acc-meta{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.p-acc>summary::after{content:"+";flex:none;margin-left:.2rem;width:1.6rem;
+  text-align:center;font-size:1.35rem;line-height:1;color:var(--gold);
+  transition:transform .25s ease}
+.p-acc:not(:has(.p-acc-meta))>summary::after{margin-left:auto}
+.p-acc[open]>summary::after{content:"–"}
+.p-acc>summary:hover h2{color:var(--gold)}
+.p-acc-body{padding:.1rem .1rem 1.1rem;min-width:0;overflow-wrap:break-word}
+.p-acc-body>p{margin:.3rem 0 .6rem}
+.p-acc-body .contents{margin:.2rem 0 .6rem}
+.p-acc-body .pack-strip{margin-top:.4rem}
+.p-acc[open] .p-acc-body{animation:p-acc-in .28s ease}
+@keyframes p-acc-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .p-acc[open] .p-acc-body{animation:none}
+  .p-acc>summary::after{transition:none}
+}

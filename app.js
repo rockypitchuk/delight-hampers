@@ -170,25 +170,48 @@ if ($("#productDetail")) {
     <div>
       <p class="eyebrow">${h.tier} · ${h.occasions.join(" · ")}</p>
       <h1 id="pTitle">${h.name} Hamper</h1>
-      <p>${h.blurb}</p>
+      <p class="p-lede">${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
-      <h2>Inside the box</h2>
-      <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}<li class="keepsake"><strong>Leaf-bow fridge magnet</strong> — our bow with the Delight Hampers name beneath it, a keepsake to keep, included in every hamper</li><li class="keepsake"><strong>Plantable seed-paper bow tag</strong> — plant it and wildflowers may grow, included in every hamper</li></ul>
-      ${(window.__PACKSHOTS&&window.__PACKSHOTS[h.id]&&window.__PACKSHOTS[h.id].length)?`
-      <h3 class="strip-title">What's inside</h3>
-      <div class="pack-strip" role="list" aria-label="Products inside this hamper">
-        ${window.__PACKSHOTS[h.id].map(p=>`<figure class="pack-item" role="listitem">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
-          <figcaption>${p.name}</figcaption></figure>`).join("")}
-      </div>`:""}
-      <p class="note">Sage presentation box, cream tissue, gift card, leaf-bow magnet and seed-paper tag included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
       <label class="gift-label" for="giftMsg">Gift message (free, on the card inside)</label>
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
       <p class="note">You'll choose your delivery date at checkout.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
-      <p class="note"><a href="${BASE}delivery-returns.html">Hamper delivery &amp; returns</a> · <a href="${BASE}faq.html">FAQ</a></p>
+      <div class="p-accordion">
+        <details class="p-acc" open>
+          <summary><h2>Inside the box</h2><span class="p-acc-meta">${h.contents.length + 2} items</span></summary>
+          <div class="p-acc-body">
+            <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}<li class="keepsake"><strong>Leaf-bow fridge magnet</strong> — our bow with the Delight Hampers name beneath it, a keepsake to keep, included in every hamper</li><li class="keepsake"><strong>Plantable seed-paper bow tag</strong> — plant it and wildflowers may grow, included in every hamper</li></ul>
+            ${(window.__PACKSHOTS&&window.__PACKSHOTS[h.id]&&window.__PACKSHOTS[h.id].length)?`
+            <div class="pack-strip" role="list" aria-label="Products inside this hamper">
+              ${window.__PACKSHOTS[h.id].map(p=>`<figure class="pack-item" role="listitem">
+                <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
+                <figcaption>${p.name}</figcaption></figure>`).join("")}
+            </div>`:""}
+            <p class="note">Sage presentation box, cream tissue, gift card, leaf-bow magnet and seed-paper tag included. Several contents may contain nuts — full allergen details published before launch.</p>
+          </div>
+        </details>
+        <details class="p-acc">
+          <summary><h2>Description</h2></summary>
+          <div class="p-acc-body">
+            <p>${h.blurb} A luxury gift hamper in our sage presentation box with cream tissue and a gift card carrying your words — quality products, beautifully presented, for ${h.occasions.map(o=>o.toLowerCase()).join(", ")}.</p>
+          </div>
+        </details>
+        <details class="p-acc">
+          <summary><h2>Delivery information</h2></summary>
+          <div class="p-acc-body">
+            <p>UK delivery only, on the date you choose at checkout — delivery charges are shown before you pay, and there is no Sunday delivery. Each hamper arrives in our sage presentation box with cream tissue, protected inside a transit carton, with no invoice or pricing in the box.</p>
+            <p class="note"><a href="${BASE}delivery-returns.html">Hamper delivery &amp; returns</a> · <a href="${BASE}faq.html">FAQ</a></p>
+          </div>
+        </details>
+        <details class="p-acc">
+          <summary><h2>Gift card &amp; keepsake</h2></summary>
+          <div class="p-acc-body">
+            <p>Your gift message travels free on the card inside the box. Every hamper also includes our leaf-bow fridge magnet, with the Delight Hampers name beneath the bow, and a plantable seed-paper bow tag — plant it, keep it moist, and wildflowers may grow.</p>
+          </div>
+        </details>
+      </div>
     </div>
    </div>`;
   const ld = document.createElement("script");
@@ -207,7 +230,6 @@ if ($("#productDetail")) {
     /* Static product page: content is pre-rendered; only the packshot
        strip is filled from packshots-data.js (product pages only). */
     $("#packStrip").innerHTML = `
-      <h3 class="strip-title">What's inside</h3>
       <div class="pack-strip" role="list" aria-label="Products inside this hamper">
         ${window.__PACKSHOTS[h.id].map(p=>`<figure class="pack-item" role="listitem">
           <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">

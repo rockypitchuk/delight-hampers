@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261212f">
+<link rel="stylesheet" href="../styles.css?v=20261212g">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Product","name":"The Corporate Signature Hamper","description":"Quality gourmet gifts for clients and teams, for every occasion. Bulk 10+.","sku":"corporate-signature","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.co.uk/assets/corporate-signature.jpg","url":"https://delighthampers.co.uk/products/corporate-signature.html","offers":{"@type":"Offer","url":"https://delighthampers.co.uk/products/corporate-signature.html","priceCurrency":"GBP","price":"125","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://delighthampers.co.uk/"},{"@type":"ListItem","position":2,"name":"Shop luxury hampers","item":"https://delighthampers.co.uk/shop.html"},{"@type":"ListItem","position":3,"name":"The Corporate Signature Hamper","item":"https://delighthampers.co.uk/products/corporate-signature.html"}]}]}
 </script>
@@ -90,18 +90,42 @@
     <div>
       <p class="eyebrow">signature hamper · Corporate · Thank You · New Home</p>
       <h1 id="pTitle">The Corporate Signature Hamper</h1>
-      <p>Quality gourmet gifts for clients and teams, for every occasion. Bulk 10+. A luxury gift hamper in our sage presentation box with cream tissue and a gift card carrying your words — quality products, beautifully presented, for corporate, thank you, new home.</p>
+      <p class="p-lede">Quality gourmet gifts for clients and teams, for every occasion. Bulk 10+.</p>
       <p class="price">£125</p>
-      <h2>Inside the box</h2>
-      <ul class="contents"><li>Two milk chocolate bars</li><li>Tea collection</li><li>Sourdough crackers</li><li>Cranberry toast biscuits</li><li>Chutney selection</li><li>Marinated olives</li><li>Sun-dried tomatoes</li><li>Truffle nuts</li><li>Hickory smoked almonds</li><li>Honey selection</li><li>Fruit cake</li><li class="keepsake"><strong>Leaf-bow fridge magnet</strong> — our bow with the Delight Hampers name beneath it, a keepsake to keep, included in every hamper</li><li class="keepsake"><strong>Plantable seed-paper bow tag</strong> — plant it and wildflowers may grow, included in every hamper</li></ul>
-      <div id="packStrip"></div>
-      <p class="note">Sage presentation box, cream tissue, gift card, leaf-bow magnet and seed-paper tag included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       
       <label class="gift-label" for="giftMsg">Gift message (free, on the card inside)</label>
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
       <p class="note">You'll choose your delivery date at checkout.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
-      <p class="note"><a href="../delivery-returns.html">Hamper delivery &amp; returns</a> · <a href="../faq.html">FAQ</a></p>
+      <div class="p-accordion">
+        <details class="p-acc" open>
+          <summary><h2>Inside the box</h2><span class="p-acc-meta">13 items</span></summary>
+          <div class="p-acc-body">
+            <ul class="contents"><li>Two milk chocolate bars</li><li>Tea collection</li><li>Sourdough crackers</li><li>Cranberry toast biscuits</li><li>Chutney selection</li><li>Marinated olives</li><li>Sun-dried tomatoes</li><li>Truffle nuts</li><li>Hickory smoked almonds</li><li>Honey selection</li><li>Fruit cake</li><li class="keepsake"><strong>Leaf-bow fridge magnet</strong> — our bow with the Delight Hampers name beneath it, a keepsake to keep, included in every hamper</li><li class="keepsake"><strong>Plantable seed-paper bow tag</strong> — plant it and wildflowers may grow, included in every hamper</li></ul>
+            <div id="packStrip"></div>
+            <p class="note">Sage presentation box, cream tissue, gift card, leaf-bow magnet and seed-paper tag included. Several contents may contain nuts — full allergen details published before launch.</p>
+          </div>
+        </details>
+        <details class="p-acc">
+          <summary><h2>Description</h2></summary>
+          <div class="p-acc-body">
+            <p>Quality gourmet gifts for clients and teams, for every occasion. Bulk 10+. A luxury gift hamper in our sage presentation box with cream tissue and a gift card carrying your words — quality products, beautifully presented, for corporate, thank you, new home.</p>
+          </div>
+        </details>
+        <details class="p-acc">
+          <summary><h2>Delivery information</h2></summary>
+          <div class="p-acc-body">
+            <p>UK delivery only, on the date you choose at checkout — delivery charges are shown before you pay, and there is no Sunday delivery. Each hamper arrives in our sage presentation box with cream tissue, protected inside a transit carton, with no invoice or pricing in the box.</p>
+            <p class="note"><a href="../delivery-returns.html">Hamper delivery &amp; returns</a> · <a href="../faq.html">FAQ</a></p>
+          </div>
+        </details>
+        <details class="p-acc">
+          <summary><h2>Gift card &amp; keepsake</h2></summary>
+          <div class="p-acc-body">
+            <p>Your gift message travels free on the card inside the box. Every hamper also includes our leaf-bow fridge magnet, with the Delight Hampers name beneath the bow, and a plantable seed-paper bow tag — plant it, keep it moist, and wildflowers may grow.</p>
+          </div>
+        </details>
+      </div>
       <p class="note">Perfect for: <a href="../collections/thank-you-hampers.html">Thank You hampers</a> · <a href="../collections/new-home-hampers.html">New Home hampers</a></p>
     </div>
    </div>
@@ -207,10 +231,10 @@
     <p id="checkoutMsg" class="checkout-msg" role="status" aria-live="polite"></p></div>
   </aside>
 </div>
-<script src="../packshots-data.js?v=20261212f"></script>
-<script src="../assets-data.js?v=20261212f"></script>
-<script src="../config.js?v=20261212f"></script>
-<script src="../app.js?v=20261212f"></script>
+<script src="../packshots-data.js?v=20261212g"></script>
+<script src="../assets-data.js?v=20261212g"></script>
+<script src="../config.js?v=20261212g"></script>
+<script src="../app.js?v=20261212g"></script>
 <script>document.querySelectorAll('img[src*="assets/"]').forEach(function(i){var k=i.getAttribute("src").split("/").pop().replace(".jpg","");if(window.__IMGS&&window.__IMGS[k])i.src=window.__IMGS[k];});</script>
 </body>
 </html>
