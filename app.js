@@ -179,7 +179,7 @@ if ($("#productDetail")) {
       <p class="note">Sage presentation box, cream tissue and gift card included. UK delivery. Several contents may contain nuts — full allergen details published before launch.</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
-      <label for="giftMsg">Gift message (free, on the card inside)</label>
+      <label class="gift-label" for="giftMsg">Gift message (free, on the card inside)</label>
       <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
       <p class="note">You'll choose your delivery date at checkout.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>

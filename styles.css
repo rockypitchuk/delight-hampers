@@ -2,6 +2,7 @@
   --sage:#46584c;--sage-dark:#2f4036;--sage-pale:#e6ebe4;
   --beige:#e9dcc4;--cream:#faf6ec;--ink:#2c2a26;--muted:#6d675c;
   --gold:#856637;--radius:14px;--shadow:0 10px 30px rgba(47,64,54,.18);
+  --bow:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27304%2046%20152%20118%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2346584c%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M380%2C92%20C348%2C58%20312%2C62%20316%2C88%20C319%2C110%20352%2C112%20380%2C92%20Z%27%2F%3E%3Cpath%20d%3D%27M380%2C92%20C412%2C58%20448%2C62%20444%2C88%20C441%2C110%20408%2C112%20380%2C92%20Z%27%2F%3E%3Cpath%20d%3D%27M374%2C96%20C360%2C112%20352%2C126%20350%2C140%20M386%2C96%20C400%2C112%20408%2C126%20410%2C140%27%20stroke-width%3D%275%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28348%2C84%29%20rotate%28-25%29%20scale%280.42%29%27%20fill%3D%27none%27%20stroke%3D%27%236f5327%27%20stroke-width%3D%2710%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%2C0%20C14%2C-16%2030%2C-18%2044%2C-10%20C36%2C6%2018%2C10%200%2C0%20Z%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%28412%2C84%29%20rotate%28205%29%20scale%280.42%29%27%20fill%3D%27none%27%20stroke%3D%27%236f5327%27%20stroke-width%3D%2710%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%2C0%20C14%2C-16%2030%2C-18%2044%2C-10%20C36%2C6%2018%2C10%200%2C0%20Z%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%27380%27%20cy%3D%2792%27%20r%3D%277%27%20fill%3D%27none%27%20stroke%3D%27%236f5327%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M318%2C152%20L442%2C152%27%20stroke%3D%27%2346584c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
   --serif:'Cormorant Garamond','Playfair Display',Georgia,'Times New Roman',serif;
 }
 *{box-sizing:border-box}
@@ -349,3 +350,51 @@ textarea,input,select,button{max-width:100%}
 @media(max-width:699px){
   .p-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Logo v3-4 leaf bow (Sohail pick 2026-12-12): bow mark replaces leaf,
+   HAMPERS strengthened (bigger/bolder/deeper gold #6f5327, tighter
+   tracking) matching logo v2/v3. Mark is wide (152x118) so width-led
+   sizing; header row budget checked at 320-430px. */
+.brand-mark{width:46px;height:auto;flex:none}
+.brand-sub{font-weight:700;font-size:.95rem;letter-spacing:.4em;
+  padding-left:.4em;color:#6f5327;margin-top:.18rem}
+.footer-brand{display:flex;align-items:center;gap:.55rem}
+.footer-mark{width:44px;height:auto;flex:none}
+.footer-brand span{color:#6f5327;font-weight:700}
+@media(max-width:899px){
+  .brand-mark{width:38px;height:auto}
+  .brand-sub{font-size:clamp(.58rem,2.9vw,.78rem);letter-spacing:.34em;padding-left:.34em}
+}
+@media(max-width:400px){
+  .brand-mark{width:33px;height:auto}
+  .brand{gap:.3rem}
+  .brand-sub{font-size:clamp(.56rem,2.9vw,.7rem);letter-spacing:.3em;padding-left:.3em}
+}
+
+/* Leaf-bow motif (Sohail idea 2026-12-12): bullets, dividers,
+   watermarks, tile/empty-state accents. One reused data-URI. */
+.contents{list-style:none;padding-left:0}
+.contents li{position:relative;padding-left:2.05rem;margin:.45rem 0}
+.contents li::before{content:"";position:absolute;left:0;top:.18em;width:1.55rem;height:1.2rem;background:var(--bow) center/contain no-repeat;opacity:.92}
+.trust li{position:relative;padding-left:1.7rem}
+.trust li::before{content:"";position:absolute;left:0;top:.05em;width:1.3rem;height:1rem;background:var(--bow) center/contain no-repeat}
+.bow-divider{display:flex;align-items:center;gap:1rem;max-width:520px;margin:2rem auto 0}
+.bow-divider::before,.bow-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#cbbfa3)}
+.bow-divider::after{background:linear-gradient(90deg,#cbbfa3,transparent)}
+.bow-divider span{width:46px;height:36px;flex:none;background:var(--bow) center/contain no-repeat}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;right:-3.5rem;top:-1.5rem;width:min(360px,70vw);aspect-ratio:152/118;background:var(--bow) center/contain no-repeat;opacity:.07;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.panel.sage{position:relative;overflow:hidden}
+.panel.sage::after{content:"";position:absolute;right:-2.5rem;bottom:-2rem;width:280px;aspect-ratio:152/118;background:var(--bow) center/contain no-repeat;opacity:.06;pointer-events:none}
+.panel.sage>*{position:relative;z-index:1}
+.site-footer{position:relative;overflow:hidden}
+.site-footer::before{content:"";position:absolute;left:-3rem;bottom:-3rem;width:320px;aspect-ratio:152/118;background:var(--bow) center/contain no-repeat;opacity:.05;pointer-events:none}
+.footer-grid,.footer-note{position:relative;z-index:1}
+.occ-tile{gap:.45rem}
+.occ-tile::before{content:"";width:22px;height:17px;flex:none;background:var(--bow) center/contain no-repeat}
+.occ-tile:hover::before{filter:brightness(0) invert(1);opacity:.9}
+.empty-state::before{content:"";display:block;width:72px;height:56px;margin:0 auto .6rem;background:var(--bow) center/contain no-repeat;opacity:.85}
+.gift-label{display:flex;align-items:center;gap:.5rem}
+.gift-label::before{content:"";width:26px;height:20px;flex:none;background:var(--bow) center/contain no-repeat}
+@media(max-width:699px){.hero::before{right:-5rem;width:260px}.bow-divider{margin-top:1.4rem}}
