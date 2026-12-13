@@ -295,13 +295,13 @@ if ($("#searchBtn") && searchOverlay) {
    recipients split into separate carts/checkouts, one per recipient. */
 let recipients = [];
 try { recipients = JSON.parse(localStorage.getItem("dh-recipients") || "[]"); } catch(e) { recipients = []; }
-if (!recipients.length) recipients = [{id:"r1", name:"", address1:"", address2:"", city:"", postcode:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
+if (!recipients.length) recipients = [{id:"r1", name:"", company:"", address1:"", address2:"", city:"", postcode:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
 /* Migrate legacy per-item gift messages / delivery date to recipient 1 */
 const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
 if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;
 if (deliveryDate && !recipients[0].date) { recipients[0].date = deliveryDate; recipients[0].option = "dated"; }
 basket.forEach(i => { delete i.giftMessage; if (!recipients.some(r => r.id === i.recipient)) i.recipient = recipients[0].id; });
-recipients.forEach(r=>{ if(r.giftMessage) r.giftMessage=r.giftMessage.slice(0,250); ["name","address1","address2","city","postcode","phone","email","giftMessage","date"].forEach(k=>{ if(r[k]==null) r[k]=""; }); if(!r.option) r.option="next-working-day"; });
+recipients.forEach(r=>{ if(r.giftMessage) r.giftMessage=r.giftMessage.slice(0,250); ["name","company","address1","address2","city","postcode","phone","email","giftMessage","date"].forEach(k=>{ if(r[k]==null) r[k]=""; }); if(!r.option) r.option="next-working-day"; });
 let multiMode = recipients.length > 1;
 function saveRecipients(){ localStorage.setItem("dh-recipients", JSON.stringify(recipients)); }
 saveRecipients();
@@ -357,6 +357,8 @@ function recipientBlock(r, idx){
     ${multiMode && recipients.length>1 ? `<button type="button" class="remove" data-remove-recipient="${r.id}">Remove recipient</button>`:""}</div>
     <label class="field-label">Recipient full name *
       <input type="text" data-r-name="${r.id}" value="${escapeHtml(r.name||"")}" placeholder="e.g. Sohail Merchant" autocomplete="name" required></label>
+    <label class="field-label">Company (optional)
+      <input type="text" data-r-company="${r.id}" value="${escapeHtml(r.company||"")}" placeholder="Company name, if delivering to a workplace" autocomplete="organization"></label>
     <label class="field-label">Delivery address *
       <input type="text" data-r-address1="${r.id}" value="${escapeHtml(r.address1||"")}" placeholder="House number and street" autocomplete="address-line1" required></label>
     <label class="field-label">Address line 2 (optional)
@@ -409,12 +411,13 @@ function renderRecipients(){
     ${multiMode ? `<button type="button" class="btn" id="addRecipient">+ Add another recipient</button>` : ""}`;
   const mt = $("#multiToggle");
   mt.onchange = () => { multiMode = mt.checked;
-    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",address1:"",address2:"",city:"",postcode:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""});
+    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",company:"",address1:"",address2:"",city:"",postcode:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""});
     if (!multiMode) { const first=recipients[0]; recipients=[first]; basket.forEach(i=>i.recipient=first.id); localStorage.setItem("dh-basket",JSON.stringify(basket)); }
     saveRecipients(); renderBasket(); };
   const add = $("#addRecipient");
-  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",address1:"",address2:"",city:"",postcode:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
+  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",company:"",address1:"",address2:"",city:"",postcode:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
   host.querySelectorAll("[data-r-name]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rName).name=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-company]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rCompany).company=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-address1]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rAddress1).address1=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-address2]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rAddress2).address2=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-city]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rCity).city=el.value; saveRecipients(); });
@@ -556,6 +559,7 @@ function validUkPostcode(pc){ return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test
 function recipientAddress(r){
   const parts=(r.name||"").trim().split(/\s+/);
   return { firstName:parts[0]||"", lastName:parts.slice(1).join(" ")||parts[0]||"",
+    company:(r.company||"").trim()||undefined,
     address1:(r.address1||"").trim(), address2:(r.address2||"").trim()||undefined,
     city:(r.city||"").trim(), zip:(r.postcode||"").trim().toUpperCase().replace(/\s+/g," "),
     country:"GB", phone:ukPhone(r.phone) };
@@ -572,18 +576,20 @@ async function createRecipientCart(r, items, cfg){
       {key:"Delivery option", value: opt.name},
       {key:"Delivery date", value: optionDate(r)},
       {key:"Recipient", value: r.name || "Recipient"},
+      ...(r.company && r.company.trim() ? [{key:"Recipient company", value:r.company.trim()}] : []),
       ...(r.phone ? [{key:"Recipient phone", value:r.phone}] : []),
       ...(r.email ? [{key:"Recipient email", value:r.email}] : []),
-      {key:"Delivery address", value:[r.address1,r.address2,r.city,r.postcode].filter(Boolean).join(", ")}
+      {key:"Delivery address", value:[r.company,r.address1,r.address2,r.city,r.postcode].filter(Boolean).join(", ")}
     ]
   }));
   const attributes = [
     {key:"Delivery option", value: opt.name},
     {key:"Delivery date", value: optionDate(r)},
     {key:"Recipient", value: r.name || "Recipient"},
+    ...(r.company && r.company.trim() ? [{key:"Recipient company", value:r.company.trim()}] : []),
     ...(r.phone ? [{key:"Recipient phone", value:r.phone}] : []),
     ...(r.email ? [{key:"Recipient email", value:r.email}] : []),
-    {key:"Delivery address", value:[r.address1,r.address2,r.city,r.postcode].filter(Boolean).join(", ")}
+    {key:"Delivery address", value:[r.company,r.address1,r.address2,r.city,r.postcode].filter(Boolean).join(", ")}
   ];
   const query = `mutation cartCreate($input: CartInput!) {
     cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }`;
