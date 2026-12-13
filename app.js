@@ -796,12 +796,13 @@ if ($("#contactForm")) $("#contactForm").onsubmit = e => {
 })();
 
 renderBasket();
-/* Shopify hydration (Signature test): price/image/description/contents/delivery
+/* Shopify hydration (all hampers): price/image/description/contents/delivery
    from Shopify; static HTML stays as fallback if fetch fails. */
 (function hydrateFromShopify(){
-  const sec=document.querySelector('#productDetail[data-product-id="signature-delight"]');
+  const sec=document.querySelector('#productDetail[data-product-id]');
   const cfg=window.SHOPIFY_CONFIG||{}; if(!sec||!cfg.storeDomain) return;
-  const q=`query{product(handle:"the-signature-delight"){descriptionHtml featuredImage{url altText} contents:metafield(namespace:"custom",key:"contents"){value} delivery:metafield(namespace:"custom",key:"delivery_info"){value} variants(first:1){nodes{price{amount currencyCode}}}}}`;
+  const handle="the-"+sec.dataset.productId;
+  const q=`query{product(handle:"${handle}"){descriptionHtml featuredImage{url altText} contents:metafield(namespace:"custom",key:"contents"){value} delivery:metafield(namespace:"custom",key:"delivery_info"){value} variants(first:1){nodes{price{amount currencyCode}}}}}`;
   fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`,{method:"POST",headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},body:JSON.stringify({query:q})})
   .then(r=>r.json()).then(d=>{const p=d.data&&d.data.product; if(!p)return;
     const v=p.variants.nodes[0]; if(v){const el=sec.querySelector(".price"); if(el)el.textContent="£"+Number(v.price.amount).toFixed(2).replace(/\.00$/,"");}
