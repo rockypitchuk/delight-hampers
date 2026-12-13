@@ -436,7 +436,7 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
     const res = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
       method:"POST",
       headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},
-      body: JSON.stringify({query, variables:{input:{lines, attributes:cartAttributes}}})
+      body: JSON.stringify({query, variables:{input:{lines, attributes:cartAttributes, buyerIdentity:{countryCode:"GB"}}}})
     });
     if (!res.ok) throw new Error("Shopify responded " + res.status);
     const data = await res.json();
