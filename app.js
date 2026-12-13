@@ -295,7 +295,7 @@ if ($("#searchBtn") && searchOverlay) {
    recipients split into separate carts/checkouts, one per recipient. */
 let recipients = [];
 try { recipients = JSON.parse(localStorage.getItem("dh-recipients") || "[]"); } catch(e) { recipients = []; }
-if (!recipients.length) recipients = [{id:"r1", name:"", giftMessage:"", option:"next-working-day", date:""}];
+if (!recipients.length) recipients = [{id:"r1", name:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
 /* Migrate legacy per-item gift messages / delivery date to recipient 1 */
 const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
 if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;
@@ -354,8 +354,13 @@ function recipientBlock(r, idx){
   return `<div class="recipient" data-recipient="${r.id}">
     <div class="recipient-head"><h4>${multiMode ? "Recipient "+(idx+1) : "Delivery"}</h4>
     ${multiMode && recipients.length>1 ? `<button type="button" class="remove" data-remove-recipient="${r.id}">Remove recipient</button>`:""}</div>
-    ${multiMode ? `<label class="field-label">Recipient name
-      <input type="text" data-r-name="${r.id}" value="${escapeHtml(r.name)}" placeholder="e.g. Sohail" autocomplete="off"></label>` : ""}
+    <label class="field-label">Recipient name${multiMode?"":" (optional)"}
+      <input type="text" data-r-name="${r.id}" value="${escapeHtml(r.name||"")}" placeholder="e.g. Sohail" autocomplete="off"></label>
+    <label class="field-label">Recipient phone (optional, for delivery updates)
+      <input type="tel" data-r-phone="${r.id}" value="${escapeHtml(r.phone||"")}" placeholder="07…" autocomplete="off" inputmode="tel"></label>
+    <label class="field-label">Recipient email (optional)
+      <input type="email" data-r-email="${r.id}" value="${escapeHtml(r.email||"")}" placeholder="name@example.co.uk" autocomplete="off" inputmode="email"></label>
+    <p class="note">Your own email and phone for billing are collected at Shopify checkout.</p>
     ${multiMode ? `<div class="recipient-items">${items.length ? items.map(x=>`<p class="meta">${escapeHtml(x.it.name)} — ${money(lineTotal(x.it))}</p>`).join("") : `<p class="meta">No hampers assigned yet — assign below.</p>`}</div>` : ""}
     <p class="field-label">Delivery options</p>
     <div class="del-opts" role="radiogroup" aria-label="Delivery options">
@@ -383,12 +388,14 @@ function renderRecipients(){
     ${multiMode ? `<button type="button" class="btn" id="addRecipient">+ Add another recipient</button>` : ""}`;
   const mt = $("#multiToggle");
   mt.onchange = () => { multiMode = mt.checked;
-    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",giftMessage:"",option:"next-working-day",date:""});
+    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""});
     if (!multiMode) { const first=recipients[0]; recipients=[first]; basket.forEach(i=>i.recipient=first.id); localStorage.setItem("dh-basket",JSON.stringify(basket)); }
     saveRecipients(); renderBasket(); };
   const add = $("#addRecipient");
-  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
+  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
   host.querySelectorAll("[data-r-name]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rName).name=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-phone]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rPhone).phone=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-email]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rEmail).email=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-gift]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rGift).giftMessage=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-date]").forEach(el=>el.onclick=()=>{ const [rid,iso]=el.dataset.rDate.split(":"); recipients.find(r=>r.id===rid).date=iso; saveRecipients(); renderBasket(); });
   host.querySelectorAll("[data-cal-nav]").forEach(el=>el.onclick=()=>{ const [rid,dir]=el.dataset.calNav.split(":"); calViews[rid].setMonth(calViews[rid].getMonth()+ +dir); renderBasket(); });
@@ -530,13 +537,17 @@ async function createRecipientCart(r, items, cfg){
       ...(r.giftMessage ? [{key:"Gift message", value:r.giftMessage}] : []),
       {key:"Delivery option", value: opt.name},
       {key:"Delivery date", value: optionDate(r)},
-      {key:"Recipient", value: r.name || "Recipient"}
+      {key:"Recipient", value: r.name || "Recipient"},
+      ...(r.phone ? [{key:"Recipient phone", value:r.phone}] : []),
+      ...(r.email ? [{key:"Recipient email", value:r.email}] : [])
     ]
   }));
   const attributes = [
     {key:"Delivery option", value: opt.name},
     {key:"Delivery date", value: optionDate(r)},
-    {key:"Recipient", value: r.name || "Recipient"}
+    {key:"Recipient", value: r.name || "Recipient"},
+    ...(r.phone ? [{key:"Recipient phone", value:r.phone}] : []),
+    ...(r.email ? [{key:"Recipient email", value:r.email}] : [])
   ];
   const query = `mutation cartCreate($input: CartInput!) {
     cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }`;
@@ -559,6 +570,12 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
   for (const g of groups) {
     if (g.r.option==="dated" && !g.r.date) {
       msg.textContent = "Choose a delivery date for " + (g.r.name || "your recipient") + " to continue."; return;
+    }
+    if (g.r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.r.email.trim())) {
+      msg.textContent = "Check the recipient email address, or leave it blank."; return;
+    }
+    if (g.r.phone && g.r.phone.replace(/[^0-9]/g,"").length < 10) {
+      msg.textContent = "Check the recipient phone number, or leave it blank."; return;
     }
     if (multiMode && !g.r.name.trim()) {
       msg.textContent = "Add a name for each recipient so we know whose hamper is whose."; return;
