@@ -373,7 +373,7 @@ function recipientBlock(r, idx){
       <input type="tel" data-r-phone="${r.id}" value="${escapeHtml(r.phone||"")}" placeholder="07…" autocomplete="tel" inputmode="tel" required></label>
     <label class="field-label">Recipient email (optional)
       <input type="email" data-r-email="${r.id}" value="${escapeHtml(r.email||"")}" placeholder="name@example.co.uk" autocomplete="email" inputmode="email"></label>
-    <p class="note">We pass this address to Shopify checkout pre-filled — you just check it and pay. Your billing email is collected there.</p>
+    <p class="note">We'll pre-fill this address at checkout — you just check it and pay. Your billing email is collected there.</p>
     ${multiMode ? `<div class="recipient-items">${items.length ? items.map(x=>`<p class="meta">${escapeHtml(x.it.name)} — ${money(lineTotal(x.it))}</p>`).join("") : `<p class="meta">No hampers assigned yet — assign below.</p>`}</div>` : ""}
     <p class="field-label">Delivery options</p>
     <div class="del-opts" role="radiogroup" aria-label="Delivery options">
@@ -438,7 +438,7 @@ function renderRecipients(){
 function ensureBasketSections(){
   const details = $("#checkoutDetails"); if (!details || $("#recipientsHost")) return;
   details.innerHTML = `<h3 id="deliveryDetailsTitle">Delivery &amp; gift message</h3><div id="recipientsHost"></div>
-    <p class="note">Delivery is charged per recipient at Shopify checkout — choose the same delivery option there.</p>`;
+    <p class="note">Delivery is charged per recipient — please choose the same delivery option at checkout.</p>`;
 }
 
 /* Basket */
@@ -600,7 +600,7 @@ async function createRecipientCart(r, items, cfg){
       buyerIdentity:{countryCode:"GB", ...(r.email?{email:r.email.trim()}:{}), ...(r.phone?{phone:ukPhone(r.phone)}:{}),
         deliveryAddressPreferences:[{deliveryAddress:recipientAddress(r)}]}}}})
   });
-  if (!res.ok) throw new Error("Shopify responded " + res.status);
+  if (!res.ok) throw new Error("Checkout responded " + res.status);
   const data = await res.json();
   const errs = data.errors || (data.data && data.data.cartCreate && data.data.cartCreate.userErrors);
   if (errs && errs.length) throw new Error(errs[0].message);
@@ -636,15 +636,15 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
     msg.textContent = "Online checkout is opening soon" + (unmapped.length ? " for " + unmapped[0].name : "") + " — your basket, gift messages and delivery choices are saved here ready.";
     return;
   }
-  msg.textContent = groups.length>1 ? "Creating a checkout for each recipient…" : "Connecting to Shopify checkout…";
+  msg.textContent = groups.length>1 ? "Creating a checkout for each recipient…" : "Connecting to secure checkout…";
   try {
     const links = [];
     for (const g of groups) links.push({name:g.r.name||"Recipient", url: await createRecipientCart(g.r, g.items, cfg)});
-    if (links.length===1) { msg.textContent="Taking you to secure Shopify checkout…"; location.href=links[0].url; return; }
-    msg.innerHTML = "<strong>One checkout per recipient</strong> (Shopify allows one delivery address per order). Pay for each in turn:<br>" +
+    if (links.length===1) { msg.textContent="Taking you to secure checkout…"; location.href=links[0].url; return; }
+    msg.innerHTML = "<strong>One checkout per recipient</strong> (one delivery address per order). Pay for each in turn:<br>" +
       links.map((l,i)=>`<a class="btn primary wide checkout-link" href="${l.url}">${i+1}. Checkout for ${escapeHtml(l.name)}</a>`).join("");
   } catch (err) {
-    msg.textContent = "Could not reach Shopify (" + err.message + "). Your basket is saved.";
+    msg.textContent = "Could not reach checkout. Your basket is saved — please try again.";
   }
 };
 if ($("#contactForm")) $("#contactForm").onsubmit = e => {
