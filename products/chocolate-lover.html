@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261213c">
+<link rel="stylesheet" href="../styles.css?v=20261213d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Product","name":"The Chocolate Lover Hamper","description":"Seven ways to say it with chocolate.","sku":"chocolate-lover","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.co.uk/assets/chocolate-lover.jpg","url":"https://delighthampers.co.uk/products/chocolate-lover.html","offers":{"@type":"Offer","url":"https://delighthampers.co.uk/products/chocolate-lover.html","priceCurrency":"GBP","price":"75","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://delighthampers.co.uk/"},{"@type":"ListItem","position":2,"name":"Shop luxury hampers","item":"https://delighthampers.co.uk/shop.html"},{"@type":"ListItem","position":3,"name":"The Chocolate Lover Hamper","item":"https://delighthampers.co.uk/products/chocolate-lover.html"}]}]}
 </script>
@@ -93,9 +93,7 @@
       <p class="p-lede">Seven ways to say it with chocolate.</p>
       <p class="price">£75</p>
       <label class="addon"><input type="checkbox" data-addon="teddy"><span>Add a cream teddy bear — £15</span></label>
-      <label class="gift-label" for="giftMsg">Gift message (free, on the card inside)</label>
-      <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
-      <p class="note">You'll choose your delivery date at checkout.</p>
+      <p class="note">Gift message and delivery date are chosen in your basket.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <div class="p-accordion">
         <details class="p-acc" open>
@@ -205,7 +203,8 @@
     <div id="basketItems"></div>
     <div id="basketEmpty" class="empty-state"><p>Your basket is empty.</p><a class="btn" href="../shop.html">Browse hampers</a></div>
     <div class="basket-foot"><div class="basket-total"><span>Subtotal</span><strong id="basketTotal">£0</strong></div>
-    <p class="note">Delivery calculated at checkout. Your gift message travels with each hamper.</p>
+    <div class="basket-total basket-delivery"><span>Delivery</span><strong id="basketDelivery">£0</strong></div>
+    <div class="basket-total basket-grand"><span>Total</span><strong id="basketGrand">£0</strong></div>
     <section class="checkout-details" id="checkoutDetails" aria-labelledby="deliveryDetailsTitle">
       <h3 id="deliveryDetailsTitle">Delivery details</h3>
       <span class="field-label" id="delDateLbl">Delivery date</span>
@@ -231,10 +230,10 @@
     <p id="checkoutMsg" class="checkout-msg" role="status" aria-live="polite"></p></div>
   </aside>
 </div>
-<script src="../packshots-data.js?v=20261213c"></script>
-<script src="../assets-data.js?v=20261213c"></script>
-<script src="../config.js?v=20261213c"></script>
-<script src="../app.js?v=20261213c"></script>
+<script src="../packshots-data.js?v=20261213d"></script>
+<script src="../assets-data.js?v=20261213d"></script>
+<script src="../config.js?v=20261213d"></script>
+<script src="../app.js?v=20261213d"></script>
 <script>document.querySelectorAll('img[src*="assets/"]').forEach(function(i){var k=i.getAttribute("src").split("/").pop().replace(".jpg","");if(window.__IMGS&&window.__IMGS[k])i.src=window.__IMGS[k];});</script>
 </body>
 </html>

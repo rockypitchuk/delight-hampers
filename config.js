@@ -6,5 +6,12 @@ window.SHOPIFY_CONFIG = {
   apiVersion: "2025-07",
   variantIds: {
     "signature-delight": "gid://shopify/ProductVariant/72742893224074"
-  }
+  },
+  /* Delivery prices are PROVISIONAL (London Hampers benchmark) — edit here
+     and in Shopify Settings > Shipping to change. Names must match the
+     Shopify shipping rate names exactly. */
+  deliveryOptions: [
+    { id:"next-working-day", name:"Next Working Day UK", price:7.90, cutoffHour:14 },
+    { id:"dated", name:"Dated Delivery", price:7.90 }
+  ]
 };

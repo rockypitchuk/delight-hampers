@@ -53,7 +53,7 @@ python3 -m http.server 8000
 ## Cache-busting
 Every page references `styles.css`, `app.js`, `assets-data.js`,
 `packshots-data.js` and `config.js` with a version query
-(currently `?v=20261213c`) so browsers/GitHub Pages caches cannot serve
+(currently `?v=20261213d`) so browsers/GitHub Pages caches cannot serve
 stale CSS/JS after a push (a page-URL query does not bust subresources).
 Whenever any of those files changes, bump the version on all pages
 (incl. `products/` and `collections/`) and `ASSET_V` in

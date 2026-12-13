@@ -58,7 +58,7 @@ const OCC_BLURBS = {
  "New Home":"A warm welcome for new keys and new beginnings.",
  "Corporate":"Quality gourmet and chocolate gifts for clients and teams."
 };
-const money = n => "£" + n.toFixed(0);
+const money = n => "£" + (Number.isInteger(n) ? n.toFixed(0) : n.toFixed(2));
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
 /* Static pages live one level down (products/, collections/); root pages
@@ -174,9 +174,7 @@ if ($("#productDetail")) {
       <p class="price">${money(h.price)}</p>
       ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
         <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
-      <label class="gift-label" for="giftMsg">Gift message (free, on the card inside)</label>
-      <textarea id="giftMsg" rows="3" maxlength="300" placeholder="Write your message…"></textarea>
-      <p class="note">You'll choose your delivery date at checkout.</p>
+      <p class="note">Gift message and delivery date are chosen in your basket.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <div class="p-accordion">
         <details class="p-acc" open>
@@ -238,8 +236,7 @@ if ($("#productDetail")) {
   }
   $("#addBtn").onclick = () => {
     const addons = [...document.querySelectorAll("[data-addon]:checked")].map(i=>i.dataset.addon);
-    basket.push({ id:h.id, name:h.name, price:h.price, addons,
-      giftMessage: $("#giftMsg").value.trim() });
+    basket.push({ id:h.id, name:h.name, price:h.price, addons, recipient: recipients[0].id });
     saveBasket(); openBasket();
   };
   if ($("#relatedGrid") && !$("#relatedGrid").dataset.static) {
@@ -294,12 +291,111 @@ if ($("#searchBtn") && searchOverlay) {
   $("#searchInput").addEventListener("input", e => renderSearch(e.target.value));
 }
 
+/* Recipients: one Shopify checkout = one delivery address, so multiple
+   recipients split into separate carts/checkouts, one per recipient. */
+let recipients = [];
+try { recipients = JSON.parse(localStorage.getItem("dh-recipients") || "[]"); } catch(e) { recipients = []; }
+if (!recipients.length) recipients = [{id:"r1", name:"", giftMessage:"", option:"next-working-day", date:""}];
+/* Migrate legacy per-item gift messages / delivery date to recipient 1 */
+const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
+if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;
+if (deliveryDate && !recipients[0].date) { recipients[0].date = deliveryDate; recipients[0].option = "dated"; }
+basket.forEach(i => { delete i.giftMessage; if (!recipients.some(r => r.id === i.recipient)) i.recipient = recipients[0].id; });
+let multiMode = recipients.length > 1;
+function saveRecipients(){ localStorage.setItem("dh-recipients", JSON.stringify(recipients)); }
+saveRecipients();
+function deliveryOpts(){
+  const cfg = window.SHOPIFY_CONFIG || {};
+  return cfg.deliveryOptions || [
+    {id:"next-working-day", name:"Next Working Day UK", price:7.90, cutoffHour:14},
+    {id:"dated", name:"Dated Delivery", price:7.90}
+  ];
+}
+function nextWorkingDay(){
+  const d = startOfDay(new Date());
+  if (d.getHours() >= 14) d.setDate(d.getDate()+1);
+  do { d.setDate(d.getDate()+1); } while (d.getDay()===0 || d.getDay()===6);
+  return d;
+}
+function optionDate(r){
+  if (r.option === "dated") return r.date || "";
+  return isoDate(nextWorkingDay());
+}
+function shortDate(iso){ const d=parseIso(iso); return d ? d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}) : ""; }
+function datedChoices(){
+  const out=[]; const d=startOfDay(new Date());
+  while (out.length < 21) { d.setDate(d.getDate()+1);
+    if (d.getDay()!==0 && d.getDay()!==6) out.push(isoDate(d)); }
+  return out;
+}
+function recipientBlock(r, idx){
+  const opts = deliveryOpts();
+  const items = basket.map((it,i)=>({it,i})).filter(x=>x.it.recipient===r.id);
+  return `<div class="recipient" data-recipient="${r.id}">
+    <div class="recipient-head"><h4>${multiMode ? "Recipient "+(idx+1) : "Delivery"}</h4>
+    ${multiMode && recipients.length>1 ? `<button type="button" class="remove" data-remove-recipient="${r.id}">Remove recipient</button>`:""}</div>
+    ${multiMode ? `<label class="field-label">Recipient name
+      <input type="text" data-r-name="${r.id}" value="${escapeHtml(r.name)}" placeholder="e.g. Sohail" autocomplete="off"></label>` : ""}
+    ${multiMode ? `<div class="recipient-items">${items.length ? items.map(x=>`<p class="meta">${escapeHtml(x.it.name)} — ${money(lineTotal(x.it))}</p>`).join("") : `<p class="meta">No hampers assigned yet — assign below.</p>`}</div>` : ""}
+    <p class="field-label">Delivery options</p>
+    <div class="del-opts" role="radiogroup" aria-label="Delivery options">
+    ${opts.map(o=>`<button type="button" class="del-opt ${r.option===o.id?"selected":""}" data-r-option="${r.id}:${o.id}" role="radio" aria-checked="${r.option===o.id}">
+      <span class="del-opt-icon" aria-hidden="true">${o.id==="dated" ? "▦" : "➜"}</span>
+      <span class="del-opt-main"><strong>${o.name.replace(" UK"," · UK")}</strong>
+      <small>${o.id==="dated" ? "Choose your preferred weekday" : "Delivers "+shortDate(isoDate(nextWorkingDay()))+" · order by 2pm"}</small></span>
+      <span class="del-opt-price">${money(o.price)}</span></button>`).join("")}
+    </div>
+    ${r.option==="dated" ? `<label class="field-label">Delivery date
+      <select data-r-date="${r.id}" class="date-select">
+        <option value="">Choose a weekday…</option>
+        ${datedChoices().map(iso=>`<option value="${iso}" ${r.date===iso?"selected":""}>${prettyDate(iso)}</option>`).join("")}
+      </select></label>` : ""}
+    <details class="gift-add" ${r.giftMessage?"open":""}>
+      <summary><span class="gift-add-icon" aria-hidden="true">✦</span> Add FREE gift message</summary>
+      <label class="field-label" for="gift-${r.id}">On the card inside the box</label>
+      <textarea id="gift-${r.id}" data-r-gift="${r.id}" rows="3" maxlength="300" placeholder="Write your message…">${escapeHtml(r.giftMessage)}</textarea>
+    </details>
+  </div>`;
+}
+function renderRecipients(){
+  const host = $("#recipientsHost"); if (!host) return;
+  host.innerHTML = `
+    <label class="multi-toggle"><input type="checkbox" id="multiToggle" ${multiMode?"checked":""}>
+      <span>Send to multiple recipients</span></label>
+    ${multiMode ? `<p class="note">Each recipient gets their own checkout and delivery address. Assign each hamper below, then pay for each recipient in turn.</p>` : ""}
+    ${recipients.map(recipientBlock).join("")}
+    ${multiMode ? `<button type="button" class="btn" id="addRecipient">+ Add another recipient</button>` : ""}`;
+  const mt = $("#multiToggle");
+  mt.onchange = () => { multiMode = mt.checked;
+    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",giftMessage:"",option:"next-working-day",date:""});
+    if (!multiMode) { const first=recipients[0]; recipients=[first]; basket.forEach(i=>i.recipient=first.id); localStorage.setItem("dh-basket",JSON.stringify(basket)); }
+    saveRecipients(); renderBasket(); };
+  const add = $("#addRecipient");
+  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
+  host.querySelectorAll("[data-r-name]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rName).name=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-gift]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rGift).giftMessage=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-date]").forEach(el=>el.onchange=()=>{ recipients.find(r=>r.id===el.dataset.rDate).date=el.value; saveRecipients(); renderBasket(); });
+  host.querySelectorAll("[data-r-option]").forEach(el=>el.onclick=()=>{
+    const [rid,oid]=el.dataset.rOption.split(":"); recipients.find(r=>r.id===rid).option=oid; saveRecipients(); renderBasket(); });
+  host.querySelectorAll("[data-remove-recipient]").forEach(el=>el.onclick=()=>{
+    const rid=el.dataset.removeRecipient;
+    basket.forEach(i=>{ if(i.recipient===rid) i.recipient=recipients[0].id; });
+    recipients=recipients.filter(r=>r.id!==rid); multiMode=recipients.length>1;
+    localStorage.setItem("dh-basket",JSON.stringify(basket)); saveRecipients(); renderBasket(); });
+}
+function ensureBasketSections(){
+  const details = $("#checkoutDetails"); if (!details || $("#recipientsHost")) return;
+  details.innerHTML = `<h3 id="deliveryDetailsTitle">Delivery &amp; gift message</h3><div id="recipientsHost"></div>
+    <p class="note">Delivery is charged per recipient at Shopify checkout — choose the same delivery option there.</p>`;
+}
+
 /* Basket */
 function lineTotal(item){
   return item.price + item.addons.reduce((s,a)=>s+ADDONS[a].price,0);
 }
 function renderBasket(){
   if (!$("#basketCount")) return;
+  ensureBasketSections();
   $("#basketCount").textContent = basket.length;
   $("#basketEmpty").hidden = basket.length > 0;
   const foot = document.querySelector(".basket-foot");
@@ -308,14 +404,25 @@ function renderBasket(){
     <div class="basket-item">
       <h4>${item.name} — ${money(lineTotal(item))}</h4>
       ${item.addons.map(a=>`<p class="meta">+ ${ADDONS[a].label.replace("Add a ","")} (${money(ADDONS[a].price)})</p>`).join("")}
-      <p class="meta">Gift message: ${item.giftMessage ? "“"+escapeHtml(item.giftMessage)+"”" : "— none —"}</p>
+      ${multiMode ? `<label class="field-label">Send to
+        <select data-assign="${i}" class="date-select">${recipients.map((r,ri)=>`<option value="${r.id}" ${item.recipient===r.id?"selected":""}>${escapeHtml(r.name||("Recipient "+(ri+1)))}</option>`).join("")}</select></label>`:""}
       <button class="remove" data-remove="${i}">Remove</button>
     </div>`).join("");
-  $("#basketTotal").textContent = money(basket.reduce((s,i)=>s+lineTotal(i),0));
+  const subtotal = basket.reduce((s,i)=>s+lineTotal(i),0);
+  const activeRecipients = recipients.filter(r=>basket.some(i=>i.recipient===r.id));
+  const delivery = activeRecipients.reduce((s,r)=>{ const o=deliveryOpts().find(x=>x.id===r.option); return s+(o?o.price:0); },0);
+  $("#basketTotal").textContent = money(subtotal);
+  const delEl = $("#basketDelivery");
+  if (delEl) delEl.textContent = basket.length ? money(delivery) : "£0";
+  const grandEl = $("#basketGrand");
+  if (grandEl) grandEl.textContent = money(subtotal+delivery);
   if ($("#checkoutDetails")) $("#checkoutDetails").hidden = basket.length === 0;
-  renderDeliveryDate();
+  renderRecipients();
   document.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
     basket.splice(+b.dataset.remove,1); saveBasket();
+  });
+  document.querySelectorAll("[data-assign]").forEach(sel => sel.onchange = () => {
+    basket[+sel.dataset.assign].recipient = sel.value; saveBasket();
   });
 }
 /* Checkout delivery-date calendar (custom, sage/beige — no native blue picker) */
@@ -395,57 +502,56 @@ document.addEventListener("keydown", e => {
     if (mobileNav && !mobileNav.hidden) menuBtn.click();
   }
 });
+async function createRecipientCart(r, items, cfg){
+  const opt = deliveryOpts().find(o=>o.id===r.option) || deliveryOpts()[0];
+  const lines = items.map(i => ({
+    merchandiseId: cfg.variantIds[i.id], quantity: 1,
+    attributes: r.giftMessage ? [{key:"Gift message", value:r.giftMessage}] : []
+  }));
+  const attributes = [
+    {key:"Delivery option", value: opt.name},
+    {key:"Delivery date", value: optionDate(r)},
+    {key:"Recipient", value: r.name || "Recipient"}
+  ];
+  const query = `mutation cartCreate($input: CartInput!) {
+    cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }`;
+  const res = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
+    method:"POST",
+    headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},
+    body: JSON.stringify({query, variables:{input:{lines, attributes, buyerIdentity:{countryCode:"GB"}}}})
+  });
+  if (!res.ok) throw new Error("Shopify responded " + res.status);
+  const data = await res.json();
+  const errs = data.errors || (data.data && data.data.cartCreate && data.data.cartCreate.userErrors);
+  if (errs && errs.length) throw new Error(errs[0].message);
+  return data.data.cartCreate.cart.checkoutUrl;
+}
 if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
-  e.stopPropagation(); /* keep the calendar this click opens from closing */
+  e.stopPropagation();
   const msg = $("#checkoutMsg");
   if (!basket.length) { msg.textContent = "Your basket is empty — add a hamper first."; return; }
-  if (!deliveryDate || !isDeliverable(parseIso(deliveryDate))) {
-    deliveryDate = ""; localStorage.removeItem("dh-delivery-date"); renderDeliveryDate();
-    $("#delDateError").hidden = false;
-    msg.textContent = "";
-    openCalendar();
-    try { $("#checkoutDetails").scrollIntoView({block:"nearest"}); } catch(e) {}
-    return;
+  const groups = recipients.map(r=>({r, items:basket.filter(i=>i.recipient===r.id)})).filter(g=>g.items.length);
+  for (const g of groups) {
+    if (g.r.option==="dated" && !g.r.date) {
+      msg.textContent = "Choose a delivery date for " + (g.r.name || "your recipient") + " to continue."; return;
+    }
+    if (multiMode && !g.r.name.trim()) {
+      msg.textContent = "Add a name for each recipient so we know whose hamper is whose."; return;
+    }
   }
-  /* Cart attributes for Shopify checkout (gift messages ride per line item
-     as line attributes; delivery date is one cart attribute). */
-  const cartAttributes = [{key:"Delivery date", value: deliveryDate}];
   const cfg = window.SHOPIFY_CONFIG || {};
-  if (!cfg.storeDomain || !cfg.storefrontAccessToken) {
-    msg.textContent = "Online checkout is opening soon — your basket, gift message and delivery date (" + prettyDate(cartAttributes[0].value) + ") are saved here ready.";
-    return;
-  }
   const unmapped = basket.filter(i => !cfg.variantIds || !cfg.variantIds[i.id] || (i.addons && i.addons.length));
-  if (unmapped.length) {
-    msg.textContent = "Online checkout is opening soon for " + unmapped[0].name + (unmapped[0].addons && unmapped[0].addons.length ? " with add-ons" : "") + " — your basket, gift message and delivery date (" + prettyDate(deliveryDate) + ") are saved here ready.";
+  if (!cfg.storeDomain || !cfg.storefrontAccessToken || unmapped.length) {
+    msg.textContent = "Online checkout is opening soon" + (unmapped.length ? " for " + unmapped[0].name : "") + " — your basket, gift messages and delivery choices are saved here ready.";
     return;
   }
-  msg.textContent = "Connecting to Shopify checkout…";
+  msg.textContent = groups.length>1 ? "Creating a checkout for each recipient…" : "Connecting to Shopify checkout…";
   try {
-    const lines = basket.map(i => ({
-      merchandiseId: cfg.variantIds[i.id],
-      quantity: 1,
-      attributes: i.giftMessage ? [{key:"Gift message", value:i.giftMessage}] : []
-    }));
-    const query = `mutation cartCreate($input: CartInput!) {
-      cartCreate(input: $input) {
-        cart { id checkoutUrl }
-        userErrors { field message }
-      }
-    }`;
-    const res = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
-      method:"POST",
-      headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},
-      body: JSON.stringify({query, variables:{input:{lines, attributes:cartAttributes, buyerIdentity:{countryCode:"GB"}}}})
-    });
-    if (!res.ok) throw new Error("Shopify responded " + res.status);
-    const data = await res.json();
-    const errs = data.errors || (data.data && data.data.cartCreate && data.data.cartCreate.userErrors);
-    if (errs && errs.length) throw new Error(errs[0].message);
-    const url = data.data.cartCreate.cart.checkoutUrl;
-    if (!url) throw new Error("No checkout URL returned");
-    msg.textContent = "Taking you to secure Shopify checkout…";
-    location.href = url;
+    const links = [];
+    for (const g of groups) links.push({name:g.r.name||"Recipient", url: await createRecipientCart(g.r, g.items, cfg)});
+    if (links.length===1) { msg.textContent="Taking you to secure Shopify checkout…"; location.href=links[0].url; return; }
+    msg.innerHTML = "<strong>One checkout per recipient</strong> (Shopify allows one delivery address per order). Pay for each in turn:<br>" +
+      links.map((l,i)=>`<a class="btn primary wide checkout-link" href="${l.url}">${i+1}. Checkout for ${escapeHtml(l.name)}</a>`).join("");
   } catch (err) {
     msg.textContent = "Could not reach Shopify (" + err.message + "). Your basket is saved.";
   }
