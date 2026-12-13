@@ -599,3 +599,23 @@ if ($("#contactForm")) $("#contactForm").onsubmit = e => {
 })();
 
 renderBasket();
+/* Shopify hydration (Signature test): price/image/description/contents/delivery
+   from Shopify; static HTML stays as fallback if fetch fails. */
+(function hydrateFromShopify(){
+  const sec=document.querySelector('#productDetail[data-product-id="signature-delight"]');
+  const cfg=window.SHOPIFY_CONFIG||{}; if(!sec||!cfg.storeDomain) return;
+  const q=`query{product(handle:"the-signature-delight"){descriptionHtml featuredImage{url altText} contents:metafield(namespace:"custom",key:"contents"){value} delivery:metafield(namespace:"custom",key:"delivery_info"){value} variants(first:1){nodes{price{amount currencyCode}}}}}`;
+  fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`,{method:"POST",headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},body:JSON.stringify({query:q})})
+  .then(r=>r.json()).then(d=>{const p=d.data&&d.data.product; if(!p)return;
+    const v=p.variants.nodes[0]; if(v){const el=sec.querySelector(".price"); if(el)el.textContent="£"+Number(v.price.amount).toFixed(2).replace(/\.00$/,"");}
+    if(p.featuredImage){const img=sec.querySelector(".p-hero"); if(img){img.src=p.featuredImage.url; if(p.featuredImage.altText)img.alt=p.featuredImage.altText;}}
+    const accs=sec.querySelectorAll(".p-acc");
+    if(p.contents){try{const items=JSON.parse(p.contents.value); const ul=sec.querySelector("ul.contents");
+      if(ul&&items.length){const keeps=[...ul.querySelectorAll("li.keepsake")]; ul.innerHTML="";
+        items.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
+        keeps.forEach(li=>ul.appendChild(li));
+        const meta=sec.querySelector(".p-acc-meta"); if(meta)meta.textContent=(items.length+keeps.length)+" items";}}catch(e){}}
+    if(p.descriptionHtml&&accs[1]){const b=accs[1].querySelector(".p-acc-body"); if(b)b.innerHTML=p.descriptionHtml;}
+    if(p.delivery&&accs[2]){const b=accs[2].querySelector(".p-acc-body"); if(b){const first=b.querySelector("p"); if(first)first.textContent=p.delivery.value;}}
+  }).catch(()=>{});
+})();
