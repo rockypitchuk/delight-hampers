@@ -295,12 +295,13 @@ if ($("#searchBtn") && searchOverlay) {
    recipients split into separate carts/checkouts, one per recipient. */
 let recipients = [];
 try { recipients = JSON.parse(localStorage.getItem("dh-recipients") || "[]"); } catch(e) { recipients = []; }
-if (!recipients.length) recipients = [{id:"r1", name:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
+if (!recipients.length) recipients = [{id:"r1", name:"", address1:"", address2:"", city:"", postcode:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
 /* Migrate legacy per-item gift messages / delivery date to recipient 1 */
 const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
 if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;
 if (deliveryDate && !recipients[0].date) { recipients[0].date = deliveryDate; recipients[0].option = "dated"; }
 basket.forEach(i => { delete i.giftMessage; if (!recipients.some(r => r.id === i.recipient)) i.recipient = recipients[0].id; });
+recipients.forEach(r=>{ ["name","address1","address2","city","postcode","phone","email","giftMessage","date"].forEach(k=>{ if(r[k]==null) r[k]=""; }); if(!r.option) r.option="next-working-day"; });
 let multiMode = recipients.length > 1;
 function saveRecipients(){ localStorage.setItem("dh-recipients", JSON.stringify(recipients)); }
 saveRecipients();
@@ -354,13 +355,23 @@ function recipientBlock(r, idx){
   return `<div class="recipient" data-recipient="${r.id}">
     <div class="recipient-head"><h4>${multiMode ? "Recipient "+(idx+1) : "Delivery"}</h4>
     ${multiMode && recipients.length>1 ? `<button type="button" class="remove" data-remove-recipient="${r.id}">Remove recipient</button>`:""}</div>
-    <label class="field-label">Recipient name${multiMode?"":" (optional)"}
-      <input type="text" data-r-name="${r.id}" value="${escapeHtml(r.name||"")}" placeholder="e.g. Sohail" autocomplete="off"></label>
-    <label class="field-label">Recipient phone (optional, for delivery updates)
-      <input type="tel" data-r-phone="${r.id}" value="${escapeHtml(r.phone||"")}" placeholder="07…" autocomplete="off" inputmode="tel"></label>
+    <label class="field-label">Recipient full name *
+      <input type="text" data-r-name="${r.id}" value="${escapeHtml(r.name||"")}" placeholder="e.g. Sohail Merchant" autocomplete="name" required></label>
+    <label class="field-label">Delivery address *
+      <input type="text" data-r-address1="${r.id}" value="${escapeHtml(r.address1||"")}" placeholder="House number and street" autocomplete="address-line1" required></label>
+    <label class="field-label">Address line 2 (optional)
+      <input type="text" data-r-address2="${r.id}" value="${escapeHtml(r.address2||"")}" placeholder="Flat, building (optional)" autocomplete="address-line2"></label>
+    <div class="field-row">
+      <label class="field-label">Town / city *
+        <input type="text" data-r-city="${r.id}" value="${escapeHtml(r.city||"")}" placeholder="London" autocomplete="address-level2" required></label>
+      <label class="field-label">Postcode *
+        <input type="text" data-r-postcode="${r.id}" value="${escapeHtml(r.postcode||"")}" placeholder="SW1A 1AA" autocomplete="postal-code" autocapitalize="characters" required></label>
+    </div>
+    <label class="field-label">Recipient phone *
+      <input type="tel" data-r-phone="${r.id}" value="${escapeHtml(r.phone||"")}" placeholder="07…" autocomplete="tel" inputmode="tel" required></label>
     <label class="field-label">Recipient email (optional)
-      <input type="email" data-r-email="${r.id}" value="${escapeHtml(r.email||"")}" placeholder="name@example.co.uk" autocomplete="off" inputmode="email"></label>
-    <p class="note">Your own email and phone for billing are collected at Shopify checkout.</p>
+      <input type="email" data-r-email="${r.id}" value="${escapeHtml(r.email||"")}" placeholder="name@example.co.uk" autocomplete="email" inputmode="email"></label>
+    <p class="note">We pass this address to Shopify checkout pre-filled — you just check it and pay. Your billing email is collected there.</p>
     ${multiMode ? `<div class="recipient-items">${items.length ? items.map(x=>`<p class="meta">${escapeHtml(x.it.name)} — ${money(lineTotal(x.it))}</p>`).join("") : `<p class="meta">No hampers assigned yet — assign below.</p>`}</div>` : ""}
     <p class="field-label">Delivery options</p>
     <div class="del-opts" role="radiogroup" aria-label="Delivery options">
@@ -388,12 +399,16 @@ function renderRecipients(){
     ${multiMode ? `<button type="button" class="btn" id="addRecipient">+ Add another recipient</button>` : ""}`;
   const mt = $("#multiToggle");
   mt.onchange = () => { multiMode = mt.checked;
-    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""});
+    if (multiMode && recipients.length===1) recipients.push({id:"r"+Date.now(),name:"",address1:"",address2:"",city:"",postcode:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""});
     if (!multiMode) { const first=recipients[0]; recipients=[first]; basket.forEach(i=>i.recipient=first.id); localStorage.setItem("dh-basket",JSON.stringify(basket)); }
     saveRecipients(); renderBasket(); };
   const add = $("#addRecipient");
-  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
+  if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",address1:"",address2:"",city:"",postcode:"",phone:"",email:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
   host.querySelectorAll("[data-r-name]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rName).name=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-address1]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rAddress1).address1=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-address2]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rAddress2).address2=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-city]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rCity).city=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-postcode]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rPostcode).postcode=el.value.toUpperCase(); saveRecipients(); });
   host.querySelectorAll("[data-r-phone]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rPhone).phone=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-email]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rEmail).email=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-gift]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rGift).giftMessage=el.value; saveRecipients(); });
@@ -504,7 +519,7 @@ if ($("#delDateBtn")) {
   $("#calPrev").onclick = () => { calView.setMonth(calView.getMonth()-1); renderCalendar(); };
   $("#calNext").onclick = () => { calView.setMonth(calView.getMonth()+1); renderCalendar(); };
   document.addEventListener("click", e => {
-    if (!$("#calPop").hidden && !e.target.closest("#checkoutDetails")) closeCalendar();
+    if ($("#calPop") && !$("#calPop").hidden && !e.target.closest("#checkoutDetails")) closeCalendar();
   });
 }
 function openBasket(){ $("#basketOverlay").hidden = false; $("#checkoutMsg").textContent=""; document.body.classList.add("no-scroll");
@@ -526,6 +541,15 @@ document.addEventListener("keydown", e => {
     if (mobileNav && !mobileNav.hidden) menuBtn.click();
   }
 });
+function ukPhone(p){ let d=(p||"").replace(/[^0-9+]/g,""); if(d.startsWith("0044")) d="+44"+d.slice(4); else if(d.startsWith("0")) d="+44"+d.slice(1); else if(d.startsWith("44")) d="+"+d; return d; }
+function validUkPostcode(pc){ return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test((pc||"").trim()); }
+function recipientAddress(r){
+  const parts=(r.name||"").trim().split(/\s+/);
+  return { firstName:parts[0]||"", lastName:parts.slice(1).join(" ")||parts[0]||"",
+    address1:(r.address1||"").trim(), address2:(r.address2||"").trim()||undefined,
+    city:(r.city||"").trim(), zip:(r.postcode||"").trim().toUpperCase().replace(/\s+/g," "),
+    country:"GB", phone:ukPhone(r.phone) };
+}
 async function createRecipientCart(r, items, cfg){
   const opt = deliveryOpts().find(o=>o.id===r.option) || deliveryOpts()[0];
   /* Line attributes print on Shopify packing slip (line_item.properties);
@@ -539,7 +563,8 @@ async function createRecipientCart(r, items, cfg){
       {key:"Delivery date", value: optionDate(r)},
       {key:"Recipient", value: r.name || "Recipient"},
       ...(r.phone ? [{key:"Recipient phone", value:r.phone}] : []),
-      ...(r.email ? [{key:"Recipient email", value:r.email}] : [])
+      ...(r.email ? [{key:"Recipient email", value:r.email}] : []),
+      {key:"Delivery address", value:[r.address1,r.address2,r.city,r.postcode].filter(Boolean).join(", ")}
     ]
   }));
   const attributes = [
@@ -547,14 +572,17 @@ async function createRecipientCart(r, items, cfg){
     {key:"Delivery date", value: optionDate(r)},
     {key:"Recipient", value: r.name || "Recipient"},
     ...(r.phone ? [{key:"Recipient phone", value:r.phone}] : []),
-    ...(r.email ? [{key:"Recipient email", value:r.email}] : [])
+    ...(r.email ? [{key:"Recipient email", value:r.email}] : []),
+    {key:"Delivery address", value:[r.address1,r.address2,r.city,r.postcode].filter(Boolean).join(", ")}
   ];
   const query = `mutation cartCreate($input: CartInput!) {
     cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }`;
   const res = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
     method:"POST",
     headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},
-    body: JSON.stringify({query, variables:{input:{lines, attributes, buyerIdentity:{countryCode:"GB"}}}})
+    body: JSON.stringify({query, variables:{input:{lines, attributes,
+      buyerIdentity:{countryCode:"GB", ...(r.email?{email:r.email.trim()}:{}), ...(r.phone?{phone:ukPhone(r.phone)}:{}),
+        deliveryAddressPreferences:[{deliveryAddress:recipientAddress(r)}]}}}})
   });
   if (!res.ok) throw new Error("Shopify responded " + res.status);
   const data = await res.json();
@@ -574,11 +602,16 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
     if (g.r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.r.email.trim())) {
       msg.textContent = "Check the recipient email address, or leave it blank."; return;
     }
-    if (g.r.phone && g.r.phone.replace(/[^0-9]/g,"").length < 10) {
-      msg.textContent = "Check the recipient phone number, or leave it blank."; return;
+    const who = g.r.name.trim() || "your recipient";
+    if (!g.r.name.trim()) { msg.textContent = "Add the recipient's full name to continue."; return; }
+    if (!g.r.address1.trim() || !g.r.city.trim()) {
+      msg.textContent = "Add the full delivery address for " + who + " (street and town/city)."; return;
     }
-    if (multiMode && !g.r.name.trim()) {
-      msg.textContent = "Add a name for each recipient so we know whose hamper is whose."; return;
+    if (!validUkPostcode(g.r.postcode)) {
+      msg.textContent = "Check the UK postcode for " + who + " (e.g. SW1A 1AA)."; return;
+    }
+    if (!g.r.phone.trim() || g.r.phone.replace(/[^0-9]/g,"").length < 10) {
+      msg.textContent = "Add a valid recipient phone number for delivery updates."; return;
     }
   }
   const cfg = window.SHOPIFY_CONFIG || {};

@@ -641,3 +641,7 @@ main section{margin-bottom:.4rem}
 .dated-price{font-size:.58rem;color:var(--gold);line-height:1.1}
 .dated-day.selected .dated-price{color:#fff}
 .dated-day:disabled .dated-num{font-weight:400}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.field-row .field-label{min-width:0}
+.recipient input[type="tel"]{width:100%;font:inherit;padding:.65rem .7rem;border:1px solid #cbbfa3;border-radius:8px;background:#fff;box-sizing:border-box}
+@media(max-width:400px){.field-row{grid-template-columns:1fr}}
