@@ -634,3 +634,10 @@ main section{margin-bottom:.4rem}
 .gift-add-icon{color:var(--gold)}
 .checkout-link{display:block;margin:.55rem 0;text-align:center}
 @media(max-width:640px){.drawer{padding:1rem}.del-opt{padding:.7rem}}
+
+.dated-cal{margin:.4rem 0 .8rem;background:linear-gradient(180deg,#fffdf6,var(--cream));border:1px solid #e4d9c2;border-radius:14px;padding:.8rem}
+.dated-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:10px;padding:.25rem 0}
+.dated-num{font-weight:600;line-height:1.1}
+.dated-price{font-size:.58rem;color:var(--gold);line-height:1.1}
+.dated-day.selected .dated-price{color:#fff}
+.dated-day:disabled .dated-num{font-weight:400}

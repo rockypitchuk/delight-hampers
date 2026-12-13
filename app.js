@@ -322,11 +322,31 @@ function optionDate(r){
   return isoDate(nextWorkingDay());
 }
 function shortDate(iso){ const d=parseIso(iso); return d ? d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}) : ""; }
-function datedChoices(){
-  const out=[]; const d=startOfDay(new Date());
-  while (out.length < 21) { d.setDate(d.getDate()+1);
-    if (d.getDay()!==0 && d.getDay()!==6) out.push(isoDate(d)); }
-  return out;
+/* Dated-delivery calendar: weekdays only, price shown per date */
+const calViews = {}; /* recipientId -> Date at first of displayed month */
+function datedMin(){ const d=startOfDay(new Date()); d.setDate(d.getDate()+1); return d; }
+function datedMax(){ const d=startOfDay(new Date()); d.setDate(d.getDate()+90); return d; }
+function isDatedOk(d){ return d>=datedMin() && d<=datedMax() && d.getDay()!==0 && d.getDay()!==6; }
+function datedCalendar(r){
+  const price = (deliveryOpts().find(o=>o.id==="dated")||{}).price || 7.90;
+  if (!calViews[r.id]) { const base=parseIso(r.date)||datedMin(); calViews[r.id]=new Date(base.getFullYear(),base.getMonth(),1); }
+  const view=calViews[r.id], y=view.getFullYear(), m=view.getMonth();
+  const min=datedMin(), max=datedMax(), today=startOfDay(new Date());
+  const firstDow=(new Date(y,m,1).getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+  let cells="";
+  for(let i=0;i<firstDow;i++) cells+=`<span class="cal-blank"></span>`;
+  for(let day=1;day<=days;day++){
+    const d=new Date(y,m,day), iso=isoDate(d), ok=isDatedOk(d);
+    cells+=`<button type="button" class="cal-day dated-day ${iso===r.date?"selected":""} ${+d===+today?"today":""}" data-r-date="${r.id}:${iso}" ${ok?"":"disabled"} aria-label="${prettyDate(iso)}${ok?", delivery "+money(price):" (unavailable)"}" aria-pressed="${iso===r.date}"><span class="dated-num">${day}</span>${ok?`<span class="dated-price">${money(price)}</span>`:""}</button>`;
+  }
+  return `<div class="dated-cal">
+    <div class="cal-head"><button type="button" class="cal-nav" data-cal-nav="${r.id}:-1" ${new Date(y,m,1)<=new Date(min.getFullYear(),min.getMonth(),1)?"disabled":""} aria-label="Previous month">‹</button>
+    <strong>${view.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</strong>
+    <button type="button" class="cal-nav" data-cal-nav="${r.id}:1" ${new Date(y,m,1)>=new Date(max.getFullYear(),max.getMonth(),1)?"disabled":""} aria-label="Next month">›</button></div>
+    <div class="cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="cal-grid">${cells}</div>
+    <p class="cal-note">${r.date ? "Delivering <strong>"+prettyDate(r.date)+"</strong> · "+money(price) : "Weekday delivery · "+money(price)+" · weekends unavailable"}</p>
+  </div>`;
 }
 function recipientBlock(r, idx){
   const opts = deliveryOpts();
@@ -345,11 +365,7 @@ function recipientBlock(r, idx){
       <small>${o.id==="dated" ? "Choose your preferred weekday" : "Delivers "+shortDate(isoDate(nextWorkingDay()))+" · order by 2pm"}</small></span>
       <span class="del-opt-price">${money(o.price)}</span></button>`).join("")}
     </div>
-    ${r.option==="dated" ? `<label class="field-label">Delivery date
-      <select data-r-date="${r.id}" class="date-select">
-        <option value="">Choose a weekday…</option>
-        ${datedChoices().map(iso=>`<option value="${iso}" ${r.date===iso?"selected":""}>${prettyDate(iso)}</option>`).join("")}
-      </select></label>` : ""}
+    ${r.option==="dated" ? `<p class="field-label">Delivery date</p>${datedCalendar(r)}` : ""}
     <details class="gift-add" ${r.giftMessage?"open":""}>
       <summary><span class="gift-add-icon" aria-hidden="true">✦</span> Add FREE gift message</summary>
       <label class="field-label" for="gift-${r.id}">On the card inside the box</label>
@@ -374,7 +390,8 @@ function renderRecipients(){
   if (add) add.onclick = () => { recipients.push({id:"r"+Date.now(),name:"",giftMessage:"",option:"next-working-day",date:""}); saveRecipients(); renderBasket(); };
   host.querySelectorAll("[data-r-name]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rName).name=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-gift]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rGift).giftMessage=el.value; saveRecipients(); });
-  host.querySelectorAll("[data-r-date]").forEach(el=>el.onchange=()=>{ recipients.find(r=>r.id===el.dataset.rDate).date=el.value; saveRecipients(); renderBasket(); });
+  host.querySelectorAll("[data-r-date]").forEach(el=>el.onclick=()=>{ const [rid,iso]=el.dataset.rDate.split(":"); recipients.find(r=>r.id===rid).date=iso; saveRecipients(); renderBasket(); });
+  host.querySelectorAll("[data-cal-nav]").forEach(el=>el.onclick=()=>{ const [rid,dir]=el.dataset.calNav.split(":"); calViews[rid].setMonth(calViews[rid].getMonth()+ +dir); renderBasket(); });
   host.querySelectorAll("[data-r-option]").forEach(el=>el.onclick=()=>{
     const [rid,oid]=el.dataset.rOption.split(":"); recipients.find(r=>r.id===rid).option=oid; saveRecipients(); renderBasket(); });
   host.querySelectorAll("[data-remove-recipient]").forEach(el=>el.onclick=()=>{
