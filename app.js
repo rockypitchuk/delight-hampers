@@ -521,9 +521,17 @@ document.addEventListener("keydown", e => {
 });
 async function createRecipientCart(r, items, cfg){
   const opt = deliveryOpts().find(o=>o.id===r.option) || deliveryOpts()[0];
+  /* Line attributes print on Shopify packing slip (line_item.properties);
+     cart attributes show in Admin Additional details but do NOT print.
+     Send delivery details both ways so packing staff see them. */
   const lines = items.map(i => ({
     merchandiseId: cfg.variantIds[i.id], quantity: 1,
-    attributes: r.giftMessage ? [{key:"Gift message", value:r.giftMessage}] : []
+    attributes: [
+      ...(r.giftMessage ? [{key:"Gift message", value:r.giftMessage}] : []),
+      {key:"Delivery option", value: opt.name},
+      {key:"Delivery date", value: optionDate(r)},
+      {key:"Recipient", value: r.name || "Recipient"}
+    ]
   }));
   const attributes = [
     {key:"Delivery option", value: opt.name},
