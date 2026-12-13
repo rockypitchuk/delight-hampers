@@ -645,3 +645,8 @@ main section{margin-bottom:.4rem}
 .field-row .field-label{min-width:0}
 .recipient input[type="tel"]{width:100%;font:inherit;padding:.65rem .7rem;border:1px solid #cbbfa3;border-radius:8px;background:#fff;box-sizing:border-box}
 @media(max-width:400px){.field-row{grid-template-columns:1fr}}
+
+.gift-counter{margin:.35rem 0 0;font-size:.8rem;color:var(--muted);text-align:right}
+.delivery-faq{margin:.7rem 0 0;background:var(--sage-pale);border-radius:12px;padding:.7rem .85rem}
+.delivery-faq h5{margin:0 0 .4rem;color:var(--sage-dark);font-size:.92rem}
+.delivery-faq ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.86rem;line-height:1.45}

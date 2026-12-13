@@ -301,7 +301,7 @@ const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
 if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;
 if (deliveryDate && !recipients[0].date) { recipients[0].date = deliveryDate; recipients[0].option = "dated"; }
 basket.forEach(i => { delete i.giftMessage; if (!recipients.some(r => r.id === i.recipient)) i.recipient = recipients[0].id; });
-recipients.forEach(r=>{ ["name","address1","address2","city","postcode","phone","email","giftMessage","date"].forEach(k=>{ if(r[k]==null) r[k]=""; }); if(!r.option) r.option="next-working-day"; });
+recipients.forEach(r=>{ if(r.giftMessage) r.giftMessage=r.giftMessage.slice(0,250); ["name","address1","address2","city","postcode","phone","email","giftMessage","date"].forEach(k=>{ if(r[k]==null) r[k]=""; }); if(!r.option) r.option="next-working-day"; });
 let multiMode = recipients.length > 1;
 function saveRecipients(){ localStorage.setItem("dh-recipients", JSON.stringify(recipients)); }
 saveRecipients();
@@ -382,10 +382,20 @@ function recipientBlock(r, idx){
       <span class="del-opt-price">${money(o.price)}</span></button>`).join("")}
     </div>
     ${r.option==="dated" ? `<p class="field-label">Delivery date</p>${datedCalendar(r)}` : ""}
+    <div class="delivery-faq">
+      <h5>Delivery, in brief</h5>
+      <ul>
+        <li>Order by <strong>2pm</strong> for next working day delivery.</li>
+        <li>Dated delivery is <strong>weekdays only</strong> — pick your date above.</li>
+        <li>Your gift message is printed on a card in the hamper.</li>
+        <li>No invoice or prices in the box.</li>
+      </ul>
+    </div>
     <details class="gift-add" ${r.giftMessage?"open":""}>
       <summary><span class="gift-add-icon" aria-hidden="true">✦</span> Add FREE gift message</summary>
-      <label class="field-label" for="gift-${r.id}">On the card inside the box</label>
-      <textarea id="gift-${r.id}" data-r-gift="${r.id}" rows="3" maxlength="300" placeholder="Write your message…">${escapeHtml(r.giftMessage)}</textarea>
+      <label class="field-label" for="gift-${r.id}">Printed on a gift card in the hamper</label>
+      <textarea id="gift-${r.id}" data-r-gift="${r.id}" rows="3" maxlength="250" placeholder="Write your message…">${escapeHtml(r.giftMessage)}</textarea>
+      <p class="gift-counter" data-gift-count="${r.id}" aria-live="polite">${r.giftMessage.length} / 250 characters</p>
     </details>
   </div>`;
 }
@@ -411,7 +421,7 @@ function renderRecipients(){
   host.querySelectorAll("[data-r-postcode]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rPostcode).postcode=el.value.toUpperCase(); saveRecipients(); });
   host.querySelectorAll("[data-r-phone]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rPhone).phone=el.value; saveRecipients(); });
   host.querySelectorAll("[data-r-email]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rEmail).email=el.value; saveRecipients(); });
-  host.querySelectorAll("[data-r-gift]").forEach(el=>el.oninput=()=>{ recipients.find(r=>r.id===el.dataset.rGift).giftMessage=el.value; saveRecipients(); });
+  host.querySelectorAll("[data-r-gift]").forEach(el=>el.oninput=()=>{ if(el.value.length>250) el.value=el.value.slice(0,250); recipients.find(r=>r.id===el.dataset.rGift).giftMessage=el.value; const c=host.querySelector(`[data-gift-count="${el.dataset.rGift}"]`); if(c) c.textContent=el.value.length+" / 250 characters"; saveRecipients(); });
   host.querySelectorAll("[data-r-date]").forEach(el=>el.onclick=()=>{ const [rid,iso]=el.dataset.rDate.split(":"); recipients.find(r=>r.id===rid).date=iso; saveRecipients(); renderBasket(); });
   host.querySelectorAll("[data-cal-nav]").forEach(el=>el.onclick=()=>{ const [rid,dir]=el.dataset.calNav.split(":"); calViews[rid].setMonth(calViews[rid].getMonth()+ +dir); renderBasket(); });
   host.querySelectorAll("[data-r-option]").forEach(el=>el.onclick=()=>{
