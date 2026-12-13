@@ -178,16 +178,16 @@ if ($("#productDetail")) {
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <div class="p-accordion">
         <details class="p-acc" open>
-          <summary><h2>Inside the box</h2><span class="p-acc-meta">${h.contents.length + 2} items</span></summary>
+          <summary><h2>Inside the box</h2><span class="p-acc-meta">${h.contents.length} items</span></summary>
           <div class="p-acc-body">
-            <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}<li class="keepsake"><strong>Leaf-bow fridge magnet</strong> — our bow with the Delight Hampers name beneath it, a keepsake to keep, included in every hamper</li><li class="keepsake"><strong>Plantable seed-paper bow tag</strong> — plant it and wildflowers may grow, included in every hamper</li></ul>
+            <ul class="contents">${h.contents.map(c=>`<li>${c}</li>`).join("")}</ul>
             ${(window.__PACKSHOTS&&window.__PACKSHOTS[h.id]&&window.__PACKSHOTS[h.id].length)?`
             <div class="pack-strip" role="list" aria-label="Products inside this hamper">
               ${window.__PACKSHOTS[h.id].map(p=>`<figure class="pack-item" role="listitem">
                 <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
                 <figcaption>${p.name}</figcaption></figure>`).join("")}
             </div>`:""}
-            <p class="note">Sage presentation box, cream tissue, gift card, leaf-bow magnet and seed-paper tag included. Several contents may contain nuts — full allergen details published before launch.</p>
+            <p class="note">Sage presentation box, cream tissue, gift card included. Several contents may contain nuts — full allergen details published before launch.</p>
           </div>
         </details>
         <details class="p-acc">
@@ -204,9 +204,9 @@ if ($("#productDetail")) {
           </div>
         </details>
         <details class="p-acc">
-          <summary><h2>Gift card &amp; keepsake</h2></summary>
+          <summary><h2>Gift card</h2></summary>
           <div class="p-acc-body">
-            <p>Your gift message travels free on the card inside the box. Every hamper also includes our leaf-bow fridge magnet, with the Delight Hampers name beneath the bow, and a plantable seed-paper bow tag — plant it, keep it moist, and wildflowers may grow.</p>
+            <p>Your gift message travels free on the card inside the box — printed on a gift card in the hamper, with no invoice or prices in the box.</p>
           </div>
         </details>
       </div>
@@ -802,10 +802,9 @@ renderBasket();
     if(p.featuredImage){const img=sec.querySelector(".p-hero"); if(img){img.src=p.featuredImage.url; if(p.featuredImage.altText)img.alt=p.featuredImage.altText;}}
     const accs=sec.querySelectorAll(".p-acc");
     if(p.contents){try{const items=JSON.parse(p.contents.value); const ul=sec.querySelector("ul.contents");
-      if(ul&&items.length){const keeps=[...ul.querySelectorAll("li.keepsake")]; ul.innerHTML="";
+      if(ul&&items.length){ul.innerHTML="";
         items.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
-        keeps.forEach(li=>ul.appendChild(li));
-        const meta=sec.querySelector(".p-acc-meta"); if(meta)meta.textContent=(items.length+keeps.length)+" items";}}catch(e){}}
+        const meta=sec.querySelector(".p-acc-meta"); if(meta)meta.textContent=items.length+" items";}}catch(e){}}
     if(p.descriptionHtml&&accs[1]){const b=accs[1].querySelector(".p-acc-body"); if(b)b.innerHTML=p.descriptionHtml;}
     if(p.delivery&&accs[2]){const b=accs[2].querySelector(".p-acc-body"); if(b){const first=b.querySelector("p"); if(first)first.textContent=p.delivery.value;}}
   }).catch(()=>{});
