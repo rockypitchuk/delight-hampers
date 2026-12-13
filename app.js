@@ -557,8 +557,8 @@ document.addEventListener("keydown", e => {
 function ukPhone(p){ let d=(p||"").replace(/[^0-9+]/g,""); if(d.startsWith("0044")) d="+44"+d.slice(4); else if(d.startsWith("0")) d="+44"+d.slice(1); else if(d.startsWith("44")) d="+"+d; return d; }
 function validUkPostcode(pc){ return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test((pc||"").trim()); }
 function recipientAddress(r){
-  const parts=(r.name||"").trim().split(/\s+/);
-  return { firstName:parts[0]||"", lastName:parts.slice(1).join(" ")||parts[0]||"",
+  const parts=(r.name||"").trim().split(/\s+/).filter(Boolean);
+  return { firstName:parts[0]||"", lastName:parts.slice(1).join(" ")||undefined,
     company:(r.company||"").trim()||undefined,
     address1:(r.address1||"").trim(), address2:(r.address2||"").trim()||undefined,
     city:(r.city||"").trim(), zip:(r.postcode||"").trim().toUpperCase().replace(/\s+/g," "),
