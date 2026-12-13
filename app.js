@@ -415,19 +415,37 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
     msg.textContent = "Online checkout is opening soon — your basket, gift message and delivery date (" + prettyDate(cartAttributes[0].value) + ") are saved here ready.";
     return;
   }
+  const unmapped = basket.filter(i => !cfg.variantIds || !cfg.variantIds[i.id] || (i.addons && i.addons.length));
+  if (unmapped.length) {
+    msg.textContent = "Online checkout is opening soon for " + unmapped[0].name + (unmapped[0].addons && unmapped[0].addons.length ? " with add-ons" : "") + " — your basket, gift message and delivery date (" + prettyDate(deliveryDate) + ") are saved here ready.";
+    return;
+  }
   msg.textContent = "Connecting to Shopify checkout…";
   try {
-    /* Future wiring: create a Shopify cart via Storefront API with line items
-       matched by product handle, gift message as line attribute and
-       cartAttributes (delivery date) as cart attributes,
-       then redirect to cart.checkoutUrl. Product handles must match hamper ids. */
+    const lines = basket.map(i => ({
+      merchandiseId: cfg.variantIds[i.id],
+      quantity: 1,
+      attributes: i.giftMessage ? [{key:"Gift message", value:i.giftMessage}] : []
+    }));
+    const query = `mutation cartCreate($input: CartInput!) {
+      cartCreate(input: $input) {
+        cart { id checkoutUrl }
+        userErrors { field message }
+      }
+    }`;
     const res = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
       method:"POST",
       headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},
-      body: JSON.stringify({query:"{ shop { name } }"})
+      body: JSON.stringify({query, variables:{input:{lines, attributes:cartAttributes}}})
     });
     if (!res.ok) throw new Error("Shopify responded " + res.status);
-    msg.textContent = "Shopify connection verified. Cart creation wiring is the next build step.";
+    const data = await res.json();
+    const errs = data.errors || (data.data && data.data.cartCreate && data.data.cartCreate.userErrors);
+    if (errs && errs.length) throw new Error(errs[0].message);
+    const url = data.data.cartCreate.cart.checkoutUrl;
+    if (!url) throw new Error("No checkout URL returned");
+    msg.textContent = "Taking you to secure Shopify checkout…";
+    location.href = url;
   } catch (err) {
     msg.textContent = "Could not reach Shopify (" + err.message + "). Your basket is saved.";
   }
