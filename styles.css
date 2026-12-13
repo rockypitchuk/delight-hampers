@@ -656,15 +656,16 @@ main section{margin-bottom:.4rem}
   .brand-name{font-size:clamp(.95rem,5.4vw,1.22rem)}
 }
 
-/* Desktop header: logo centred too, search/basket right, nav row below
-   (already centred). Empty left column balances the actions. */
+/* Desktop header: logo left, search/basket right, nav row below. */
 @media(min-width:900px){
-  .header-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-  .brand{justify-self:center;margin:0;justify-content:center}
-  .header-actions{justify-self:end;margin-left:0}
+  .header-row{display:flex;align-items:center}
+  .brand{margin:0;justify-content:flex-start}
+  .header-actions{margin-left:auto}
 }
 
-/* Explicit columns: hidden desktop hamburger must not shift brand/actions. */
-.header-row .menu-btn{grid-column:1}
-.header-row .brand{grid-column:2}
-.header-row .header-actions{grid-column:3}
+/* Explicit columns on mobile only. */
+@media(max-width:899px){
+  .header-row .menu-btn{grid-column:1}
+  .header-row .brand{grid-column:2}
+  .header-row .header-actions{grid-column:3}
+}
