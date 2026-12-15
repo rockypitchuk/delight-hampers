@@ -12,7 +12,7 @@ const HAMPERS = [
   contents:["Illustrated chocolate bar","Dark chocolate raspberry biscuits","Caramelised cashews","Caramel sea salt fudge","Cloudy lemonade"],addons:["teddy"]},
  {id:"afternoon-tea",name:"The Afternoon Tea",tier:"core",price:75,occasions:["Mother's Day","Thank You","Get Well"],cats:[],
   blurb:"Everything for a slow afternoon, cake included.",
-  contents:["Tea collection, 12 pyramid bags","Clotted cream shortbread","Butter shortbread","Strawberry conserve","Honey selection, mini jars","Clotted cream fudge","Fruit cake"],addons:["candle"]},
+  contents:["Gnaw milk chocolate bar","Grandma Wild's butter shortbread biscuits","Buttermilk crumbly fudge","Anna's ginger thins","Cambrook salted mixed nuts","Cambrook caramelised cashews","Strawberry jam","Orange marmalade"],addons:["candle"]},
  {id:"savoury-table",name:"The Savoury Table",tier:"core",price:75,occasions:["New Home","Corporate","Birthday"],cats:["savoury"],
   blurb:"For the foodie: crackers, chutney, olives and truffle nuts.",
   contents:["Sourdough crackers","Cranberry & raisin toast biscuits","Chutney selection","Marinated olives","Sun-dried tomatoes","Truffle nuts","Hickory smoked almonds"],addons:[]},
@@ -165,6 +165,7 @@ if ($("#productDetail")) {
    <div class="p-grid">
     <div>
       <img class="p-hero" src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
+      ${h.id==="afternoon-tea"?`<div class="p-gallery" role="group" aria-label="Hamper photos"><button type="button" class="p-thumb is-active" data-gallery="afternoon-tea" aria-label="View hamper photo"><img src="${window.__IMGS["afternoon-tea"]}" alt=""></button><button type="button" class="p-thumb" data-gallery="afternoon-tea-lifestyle" aria-label="View lifestyle photo"><img src="${window.__IMGS["afternoon-tea-lifestyle"]}" alt=""></button></div>`:""}
       <p class="note">A preview of this hamper — final photography coming soon.</p>
     </div>
     <div>
@@ -234,6 +235,7 @@ if ($("#productDetail")) {
           <figcaption>${p.name}</figcaption></figure>`).join("")}
       </div>`;
   }
+  document.querySelectorAll("[data-gallery] img").forEach(img=>{const k=img.closest("[data-gallery]").dataset.gallery; if(window.__IMGS&&window.__IMGS[k])img.src=window.__IMGS[k];}); document.querySelectorAll("[data-gallery]").forEach(btn=>{btn.onclick=()=>{const hero=$(".p-hero"); if(hero&&window.__IMGS&&window.__IMGS[btn.dataset.gallery])hero.src=window.__IMGS[btn.dataset.gallery]; document.querySelectorAll("[data-gallery]").forEach(b=>b.classList.toggle("is-active",b===btn));};});
   $("#addBtn").onclick = () => {
     const addons = [...document.querySelectorAll("[data-addon]:checked")].map(i=>i.dataset.addon);
     basket.push({ id:h.id, name:h.name, price:h.price, addons, recipient: recipients[0].id });

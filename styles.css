@@ -669,3 +669,5 @@ main section{margin-bottom:.4rem}
   .header-row .brand{grid-column:2}
   .header-row .header-actions{grid-column:3}
 }
+
+.p-gallery{display:flex;gap:.6rem;margin:.6rem 0}.p-thumb{width:96px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer}.p-thumb img{display:block;width:100%;height:64px;object-fit:cover}.p-thumb.is-active{border-color:var(--gold)}
