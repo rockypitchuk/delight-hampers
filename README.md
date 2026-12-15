@@ -37,12 +37,12 @@ python3 -m http.server 8000
 - `assets/` + `assets-data.js` — hamper images (preview photography; replace
   with final shots keeping the same filenames, 900×600, then remove the
   preview captions).
-- `sitemap.xml`, `robots.txt` — SEO (delighthampers.co.uk base, 29 URLs).
+- `sitemap.xml`, `robots.txt` — SEO (delighthampers.com base, 29 URLs).
 - Every page carries canonical + complete OG/Twitter tags pointing at
-  delighthampers.co.uk, AND a pre-launch `noindex, nofollow` meta so the
+  delighthampers.com, AND a pre-launch `noindex, nofollow` meta so the
   github.io preview is not indexed. REMOVE the noindex meta at domain
   launch (comment in each page head). og:image references the future
-  `delighthampers.co.uk/assets/...` path and resolves once the domain
+  `delighthampers.com/assets/...` path and resolves once the domain
   serves `assets/` directly (images are base64-delivered for now).
 
 ## Cache-busting
@@ -59,6 +59,6 @@ Whenever any of those files changes, bump the version on all pages
 - Confirm final prices in `app.js`.
 - Replace preview photography with final product shots.
 - Confirm contact email, phone and address (marked "to be confirmed" on site).
-- Point delighthampers.co.uk DNS at the site, remove the pre-launch
+- Point delighthampers.com DNS at the site, remove the pre-launch
   noindex meta from every page, submit sitemap.xml, and switch Product
   schema availability from PreOrder to InStock.

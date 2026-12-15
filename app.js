@@ -217,9 +217,9 @@ if ($("#productDetail")) {
   ld.textContent = JSON.stringify({"@context":"https://schema.org","@type":"Product",
     name:h.name+" Hamper", description:h.blurb, sku:h.id,
     brand:{"@type":"Brand",name:"Delight Hampers"},
-    image:"https://delighthampers.co.uk/assets/"+h.id+".jpg",
-    url:"https://delighthampers.co.uk/products/"+h.id+".html",
-    offers:{"@type":"Offer",url:"https://delighthampers.co.uk/products/"+h.id+".html",
+    image:"https://delighthampers.com/assets/"+h.id+".jpg",
+    url:"https://delighthampers.com/products/"+h.id+".html",
+    offers:{"@type":"Offer",url:"https://delighthampers.com/products/"+h.id+".html",
       priceCurrency:"GBP",price:String(h.price),
       availability:"https://schema.org/PreOrder",
       seller:{"@type":"Organization",name:"Delight Hampers"}}});

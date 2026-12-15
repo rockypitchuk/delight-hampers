@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://delighthampers.co.uk/sitemap.xml
+Sitemap: https://delighthampers.com/sitemap.xml
