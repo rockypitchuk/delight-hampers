@@ -11,7 +11,7 @@ const HAMPERS = [
   blurb:"Bright, joyful and ready for their day.",
   contents:["Illustrated chocolate bar","Dark chocolate raspberry biscuits","Caramelised cashews","Caramel sea salt fudge","Cloudy lemonade"],addons:["teddy"]},
  {id:"afternoon-tea",name:"The Afternoon Tea",tier:"core",price:75,occasions:["Mother's Day","Thank You","Get Well"],cats:[],
-  blurb:"Everything for a slow afternoon, cake included.",
+  blurb:"Biscuits, fudge, chocolate and preserves for a slow afternoon.",
   contents:["Gnaw milk chocolate bar","Grandma Wild's butter shortbread biscuits","Buttermilk crumbly fudge","Anna's ginger thins","Cambrook salted mixed nuts","Cambrook caramelised cashews","Strawberry jam","Orange marmalade"],addons:["candle"]},
  {id:"savoury-table",name:"The Savoury Table",tier:"core",price:75,occasions:["New Home","Corporate","Birthday"],cats:["savoury"],
   blurb:"For the foodie: crackers, chutney, olives and truffle nuts.",
