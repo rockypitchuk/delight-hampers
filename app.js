@@ -10,7 +10,7 @@ const HAMPERS = [
  {id:"birthday",name:"The Birthday",tier:"entry",price:45,occasions:["Birthday"],cats:["chocolate"],
   blurb:"Bright, joyful and ready for their day.",
   contents:["Illustrated chocolate bar","Dark chocolate raspberry biscuits","Caramelised cashews","Caramel sea salt fudge","Cloudy lemonade"],addons:["teddy"]},
- {id:"afternoon-tea",name:"The Afternoon Tea",tier:"core",price:75,occasions:["Mother's Day","Thank You","Get Well"],cats:[],
+ {id:"afternoon-tea",name:"The Cosy Afternoon",tier:"core",price:75,occasions:["Mother's Day","Thank You","Get Well"],cats:[],
   blurb:"Biscuits, fudge, chocolate and preserves for a slow afternoon.",
   contents:["Gnaw milk chocolate bar","Grandma Wild's butter shortbread biscuits","Buttermilk crumbly fudge","Anna's ginger thins","Cambrook salted mixed nuts","Cambrook caramelised cashews","Strawberry jam","Orange marmalade"],addons:["candle"]},
  {id:"savoury-table",name:"The Savoury Table",tier:"core",price:75,occasions:["New Home","Corporate","Birthday"],cats:["savoury"],
@@ -44,7 +44,7 @@ const OCCASIONS = ["All","Birthday","Thank You","Valentine's","Mother's Day","Co
 const OCC_SLUGS = {"birthday":"Birthday","thank-you":"Thank You","valentines":"Valentine's","mothers-day":"Mother's Day","get-well":"Get Well","new-home":"New Home","corporate":"Corporate"};
 const COLLECTIONS = {
  entry:{title:"Entry Hampers",blurb:"Small gestures, beautifully done — the same sage box and gift card, at our most accessible tier."},
- core:{title:"Core Hampers",blurb:"The heart of the collection: afternoon tea, savoury, get well, new home and chocolate."},
+ core:{title:"Core Hampers",blurb:"The heart of the collection: cosy afternoon, savoury, get well, new home and chocolate."},
  signature:{title:"Signature Hampers",blurb:"Our high-end core. The fullest boxes, the finest contents, never discounted."},
  chocolate:{title:"Chocolate Hampers",blurb:"Bars, truffles, fudge and chocolate biscuits — for the devoted."},
  savoury:{title:"Savoury Hampers",blurb:"Crackers, chutney, olives, sun-dried tomatoes and truffle nuts for the foodie."}
@@ -53,7 +53,7 @@ const OCC_BLURBS = {
  "Birthday":"Hampers that make their day — add a cream teddy on selected boxes.",
  "Thank You":"Say it properly, with a box worth opening.",
  "Valentine's":"Romance without the wine: chocolate, candlelight and a teddy if you wish.",
- "Mother's Day":"Afternoon tea and our signature box, with your words on the card.",
+ "Mother's Day":"A cosy afternoon and our signature box, with your words on the card.",
  "Get Well":"Comfort in a box — tea, truffles and candlelight.",
  "New Home":"A warm welcome for new keys and new beginnings.",
  "Corporate":"Quality gourmet and chocolate gifts for clients and teams."
