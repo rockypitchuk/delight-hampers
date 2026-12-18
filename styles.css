@@ -709,3 +709,23 @@ main section{margin-bottom:.4rem}
   .footer-bottom{flex-direction:column;gap:.5rem}
   .footer-contact{text-align:left}
 }
+
+/* Basket page polish 2026-12-18: fewer nested borders, compact calendar.
+   Section containers lose their borders; inputs and the selectable
+   delivery options keep theirs so fields/selected state stay clear. */
+.basket-page .checkout-details{border-top:0}
+.basket-page .multi-toggle{border:0;background:transparent;padding:.35rem 0;margin:.4rem 0}
+.basket-page .recipient{border:0;background:transparent;padding:0;margin:1.2rem 0}
+.basket-page .gift-add{border:0;background:transparent;padding:0;margin-top:1.2rem}
+.basket-page .dated-cal,.basket-page .cal-pop{border:0;background:transparent;box-shadow:none;
+  max-width:340px;padding:.35rem 0;margin:.3rem 0 .6rem}
+.basket-page .cal-head{margin-bottom:.25rem}
+.basket-page .cal-head strong{font-size:1rem}
+.basket-page .cal-nav{width:28px;height:28px;font-size:1rem}
+.basket-page .cal-week span{font-size:.62rem;padding:.15rem 0}
+.basket-page .cal-grid{gap:1px}
+.basket-page .cal-day{aspect-ratio:auto;height:34px;font-size:.85rem;border-radius:8px}
+.basket-page .dated-day{padding:.12rem 0;border-radius:8px}
+.basket-page .dated-num{font-size:.85rem}
+.basket-page .dated-price{font-size:.55rem}
+.basket-page .cal-note{margin-top:.35rem;font-size:.76rem}
