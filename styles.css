@@ -779,3 +779,9 @@ button,input,textarea,select{font-family:var(--sans)}
   .sticky-add .btn{flex:none}
   body{padding-bottom:64px}
 }
+
+/* Nav categories as headings: ALL CAPS (2026-12-18) */
+.main-nav>ul{gap:1.05rem;flex-wrap:nowrap}
+.main-nav>ul>li>a,.main-nav>ul>li summary{text-transform:uppercase;letter-spacing:.07em;font-size:.82rem;font-weight:600}
+@media(max-width:1100px){.main-nav>ul{gap:.55rem}.main-nav>ul>li>a,.main-nav>ul>li summary{font-size:.74rem;letter-spacing:.05em}}
+.mobile-nav a{text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;font-weight:600}
