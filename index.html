@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/signature-delight.jpg" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261218g">
+<link rel="stylesheet" href="styles.css?v=20261218h">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Delight Hampers","url":"https://delighthampers.com/","slogan":"Unwrap the joy","description":"Luxury gourmet and chocolate gift hampers for every occasion, delivered across the UK."},{"@type":"WebSite","name":"Delight Hampers","url":"https://delighthampers.com/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I choose the delivery date for my hamper?","acceptedAnswer":{"@type":"Answer","text":"Yes. You choose your delivery date in your basket before checkout, and your gift message travels on the card inside the box. We deliver across the UK, with no Sunday delivery."}},{"@type":"Question","name":"Is there an invoice or price in the box?","acceptedAnswer":{"@type":"Answer","text":"Never. Your gift message is on the card inside; pricing and invoices stay with you."}},{"@type":"Question","name":"What is inside a Delight Hampers gift hamper?","acceptedAnswer":{"@type":"Answer","text":"Gourmet food and chocolate chosen for the occasion — proper chocolate, shortbread, fudge, roasted nuts, preserves, fine tea and hot chocolate — in our sage presentation box with cream tissue, a gift card. Full contents are listed on every product page."}},{"@type":"Question","name":"Can I add a teddy bear or candle?","acceptedAnswer":{"@type":"Answer","text":"On selected hampers, yes — look for the add-on options on the product page. A cream teddy bear is £15 and a scented candle tin is £12."}},{"@type":"Question","name":"Do you offer corporate or bulk hamper orders?","acceptedAnswer":{"@type":"Answer","text":"Yes, from 10 hampers, with a branded gift card or sleeve, one invoice and a delivery date per recipient. See our corporate hampers page."}}]}]}
 </script>
@@ -86,7 +86,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="carousel-viewport">
     <div class="carousel-track" id="carouselTrack">
       <article class="slide is-active" aria-roledescription="slide" aria-label="1 of 3">
-        <img src="assets/signature-delight.jpg" alt="The Signature Delight luxury hamper in a sage box on a beige background" width="900" height="600" fetchpriority="high">
+        <img data-hero="signature-delight" src="assets/signature-delight.jpg" alt="The Signature Delight luxury hamper in a sage box on a beige background" width="900" height="600" fetchpriority="high">
         <div class="slide-text">
           <p class="eyebrow">Unwrap the joy</p>
           <h1>Luxury gift hampers, made to impress</h1>
@@ -95,7 +95,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </article>
       <article class="slide" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
-        <img src="assets/afternoon-tea.jpg" alt="The Cosy Afternoon hamper in a sage box on a beige background" width="900" height="600" loading="lazy">
+        <img data-hero="afternoon-tea" src="assets/afternoon-tea.jpg" alt="The Cosy Afternoon hamper in a sage box on a beige background" width="900" height="600" loading="lazy">
         <div class="slide-text">
           <p class="eyebrow">Slow, lovely moments</p>
           <h2>Cosy afternoon hampers</h2>
@@ -104,7 +104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </article>
       <article class="slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
-        <img src="assets/corporate-signature.jpg" alt="The Corporate Signature hamper in a sage box on a beige background" width="900" height="600" loading="lazy">
+        <img data-hero="corporate-signature" src="assets/corporate-signature.jpg" alt="The Corporate Signature hamper in a sage box on a beige background" width="900" height="600" loading="lazy">
         <div class="slide-text">
           <p class="eyebrow">UK delivery, your date</p>
           <h2>Your delivery date. Your words.</h2>
@@ -139,9 +139,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="tile-grid collections"><a class="tile" href="collections/entry-hampers.html">
       <img src="assets/thank-you.jpg" alt="Entry hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Entry hampers</span><span class="tile-sub">Small gestures, beautifully done</span><span class="tile-price">from £45</span></span></a><a class="tile" href="collections/core-hampers.html">
-      <img src="assets/afternoon-tea.jpg" alt="Core hampers from Delight Hampers" loading="lazy" width="900" height="600">
+      <img data-hero="afternoon-tea" src="assets/afternoon-tea.jpg" alt="Core hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Core hampers</span><span class="tile-sub">The heart of the collection</span><span class="tile-price">from £75</span></span></a><a class="tile" href="collections/signature-hampers.html">
-      <img src="assets/signature-delight.jpg" alt="Signature hampers from Delight Hampers" loading="lazy" width="900" height="600">
+      <img data-hero="signature-delight" src="assets/signature-delight.jpg" alt="Signature hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Signature hampers</span><span class="tile-sub">Our high-end core</span><span class="tile-price">£125</span></span></a><a class="tile" href="collections/chocolate-hampers.html">
       <img src="assets/chocolate-lover.jpg" alt="Chocolate hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Chocolate hampers</span><span class="tile-sub">For the devoted</span><span class="tile-price">from £45</span></span></a><a class="tile" href="collections/savoury-hampers.html">
@@ -150,7 +150,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section aria-labelledby="bestTitle"><h2 id="bestTitle">Bestselling hampers &amp; favourites</h2>
 <div id="featuredGrid" class="grid" data-static="true"><article class="card">
-    <a href="products/signature-delight.html"><img src="assets/signature-delight.jpg" alt="The Signature Delight hamper in a sage box on a beige background" loading="lazy" width="900" height="600"></a>
+    <a href="products/signature-delight.html"><img data-hero="signature-delight" src="assets/signature-delight.jpg" alt="The Signature Delight hamper in a sage box on a beige background" loading="lazy" width="900" height="600"></a>
     <div class="card-body">
       <h3 class="card-title"><a href="products/signature-delight.html">The Signature Delight Hamper</a></h3>
       <p class="occ">Valentine&#x27;s · Thank You · Birthday · Mother&#x27;s Day</p>
@@ -158,7 +158,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="price">£125</p>
       <button type="button" class="btn primary card-add" data-add="signature-delight" aria-label="Add The Signature Delight hamper to basket">Add to basket</button>
     </div></article><article class="card">
-    <a href="products/afternoon-tea.html"><img src="assets/afternoon-tea.jpg" alt="The Cosy Afternoon hamper in a sage box on a beige background" loading="lazy" width="900" height="600"></a>
+    <a href="products/afternoon-tea.html"><img data-hero="afternoon-tea" src="assets/afternoon-tea.jpg" alt="The Cosy Afternoon hamper in a sage box on a beige background" loading="lazy" width="900" height="600"></a>
     <div class="card-body">
       <h3 class="card-title"><a href="products/afternoon-tea.html">The Cosy Afternoon Hamper</a></h3>
       <p class="occ">Mother&#x27;s Day · Thank You · Get Well</p>
@@ -223,7 +223,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="tile-body"><span class="tile-title">Thank You hampers</span></span></a><a class="tile occ" href="collections/birthday-hampers.html">
       <img src="assets/birthday.jpg" alt="Birthday hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Birthday hampers</span></span></a><a class="tile occ" href="collections/mothers-day-hampers.html">
-      <img src="assets/afternoon-tea.jpg" alt="Mother&#x27;s Day hampers from Delight Hampers" loading="lazy" width="900" height="600">
+      <img data-hero="afternoon-tea" src="assets/afternoon-tea.jpg" alt="Mother&#x27;s Day hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Mother&#x27;s Day hampers</span></span></a><a class="tile occ" href="collections/valentines-hampers.html">
       <img src="assets/celebration.jpg" alt="Valentine&#x27;s hampers from Delight Hampers" loading="lazy" width="900" height="600">
       <span class="tile-body"><span class="tile-title">Valentine&#x27;s hampers</span></span></a><a class="tile occ" href="collections/get-well-soon-hampers.html">
@@ -257,7 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Quality gourmet and chocolate gifts that suit every client and every team member, for every occasion. Bulk orders of 10+, branded gift card or sleeve, one invoice, delivery dates per recipient.</p>
     <a class="btn primary" href="corporate.html">Explore corporate hampers</a>
   </div>
-  <figure><img src="assets/corporate-signature.jpg" alt="The Corporate Signature hamper in a sage box" loading="lazy" width="900" height="600"></figure>
+  <figure><img data-hero="corporate-signature" src="assets/corporate-signature.jpg" alt="The Corporate Signature hamper in a sage box" loading="lazy" width="900" height="600"></figure>
 </section>
 
 <section aria-labelledby="homeFaqTitle"><h2 id="homeFaqTitle">Hamper delivery &amp; gifting questions</h2>
@@ -320,9 +320,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="btn primary wide checkout-link" href="basket.html">Delivery &amp; checkout</a></div>
   </aside>
 </div>
-<script src="assets-data.js?v=20261218g"></script>
-<script src="config.js?v=20261218g"></script>
-<script src="app.js?v=20261218g"></script>
-<script>document.querySelectorAll('img[src*="assets/"]').forEach(function(i){var k=i.getAttribute("src").split("/").pop().replace(".jpg","");if(window.__IMGS&&window.__IMGS[k])i.src=window.__IMGS[k];});</script>
+<script src="assets-data.js?v=20261218h"></script>
+<script src="config.js?v=20261218h"></script>
+<script src="app.js?v=20261218h"></script>
+<script>document.querySelectorAll('img[src*="assets/"]').forEach(function(i){var k=i.getAttribute("src").split("/").pop().replace(".jpg","");if(window.__IMGS&&window.__IMGS[k])i.src=window.__IMGS[k];});
+/* Hero hi-res upgrade: 960w on small screens, 1920w on large/retina.
+   Loads after first paint (900w placeholder), same box = no shift. */
+(function(){var need=window.innerWidth*Math.min(window.devicePixelRatio||1,2);
+var sc=document.createElement('script');sc.src='hero-'+(need>1100?'l':'s')+'.js?v=20261218h';
+sc.onload=function(){document.querySelectorAll('img[data-hero]').forEach(function(i){var k=i.getAttribute('data-hero');if(window.__HERO&&window.__HERO[k])i.src=window.__HERO[k];});};
+document.body.appendChild(sc);})();</script>
 </body>
 </html>
