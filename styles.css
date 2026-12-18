@@ -686,3 +686,8 @@ main section{margin-bottom:.4rem}
 .p-thumb{background:#e9dcc4}
 
 @media(max-width:899px){.basket-summary{order:-1}}
+.addon-unavailable{opacity:.55}
+.cookie-bar{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:999;background:#2f4036;color:#faf6ec;padding:1rem;border-radius:.75rem;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:34rem}
+.cookie-bar a{color:#d9b877}
+.cookie-bar button{margin-right:.5rem;padding:.5rem 1rem;border-radius:2rem;border:1px solid #d9b877;background:transparent;color:#faf6ec;cursor:pointer}
+.footer-legal{font-size:.9rem}

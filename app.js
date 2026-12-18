@@ -1,4 +1,8 @@
 "use strict";
+// Dev/preview hosts must never be indexed; production stays indexable.
+if(!["delighthampers.com","www.delighthampers.com"].includes(location.hostname)){
+  const m=document.createElement("meta");m.name="robots";m.content="noindex, nofollow";document.head.appendChild(m);
+}
 const ADDONS = {
   teddy:  { label: "Add a cream teddy bear", price: 15 },
   candle: { label: "Add a scented candle tin", price: 12 }
@@ -166,15 +170,15 @@ if ($("#productDetail")) {
     <div>
       <img class="p-hero" src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
       ${h.id==="afternoon-tea"?`<div class="p-gallery" role="group" aria-label="Hamper photos"><button type="button" class="p-thumb is-active" data-gallery="afternoon-tea" aria-label="View hamper photo"><img src="${window.__IMGS["afternoon-tea"]}" alt=""></button><button type="button" class="p-thumb" data-gallery="afternoon-tea-lifestyle" aria-label="View lifestyle photo"><img src="${window.__IMGS["afternoon-tea-lifestyle"]}" alt=""></button></div>`:""}
-      <p class="note">A preview of this hamper — final photography coming soon.</p>
+      
     </div>
     <div>
       <p class="eyebrow">${h.tier} · ${h.occasions.join(" · ")}</p>
       <h1 id="pTitle">${h.name} Hamper</h1>
       <p class="p-lede">${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
-      ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}">
-        <span>${ADDONS[a].label} — ${money(ADDONS[a].price)}</span></label>`).join("")}
+      ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}" disabled>
+        <span>${ADDONS[a].label} — ${money(ADDONS[a].price)} — coming soon</span></label>`).join("")}
       <p class="note">Gift message and delivery date are chosen in your basket.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <div class="p-accordion">
@@ -188,7 +192,7 @@ if ($("#productDetail")) {
                 <img src="${p.img}" alt="${p.name}" loading="lazy" width="120" height="150">
                 <figcaption>${p.name}</figcaption></figure>`).join("")}
             </div>`:""}
-            <p class="note">Sage presentation box, cream tissue, gift card included. Several contents may contain nuts — full allergen details published before launch.</p>
+            <p class="note">Sage presentation box, cream tissue, gift card included. Several contents may contain nuts. Ingredient and allergen information for each item is shown on its packaging — if the recipient has an allergy, please <a href="mailto:hello@delighthampers.com">contact us</a> before ordering and we will confirm the details for this hamper.</p>
           </div>
         </details>
         <details class="p-acc">
@@ -819,4 +823,19 @@ renderBasket();
     if(p.descriptionHtml&&accs[1]){const b=accs[1].querySelector(".p-acc-body"); if(b)b.innerHTML=p.descriptionHtml;}
     if(p.delivery&&accs[2]){const b=accs[2].querySelector(".p-acc-body"); if(b){const first=b.querySelector("p"); if(first)first.textContent=p.delivery.value;}}
   }).catch(()=>{});
+})();
+
+// Cookie consent banner (analytics only; essential basket cookies unaffected)
+(function(){
+  try{
+    if(localStorage.getItem("dh-cookie-consent")) return;
+    const base=(location.pathname.includes("/products/")||location.pathname.includes("/collections/"))?"../":"";
+    const bar=document.createElement("div");bar.className="cookie-bar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Cookie consent");
+    bar.innerHTML='<p>We use essential cookies for your basket, and analytics cookies only with your consent. See our <a href="'+base+'cookies.html">cookie policy</a>.</p><p><button type="button" id="ckAccept">Accept analytics</button> <button type="button" id="ckReject">Reject</button></p>';
+    document.body.appendChild(bar);
+    const choose=v=>{localStorage.setItem("dh-cookie-consent",v);bar.remove();
+      window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"cookie_consent",consent:v});};
+    bar.querySelector("#ckAccept").addEventListener("click",()=>choose("granted"));
+    bar.querySelector("#ckReject").addEventListener("click",()=>choose("denied"));
+  }catch(e){}
 })();
