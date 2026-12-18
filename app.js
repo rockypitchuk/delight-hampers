@@ -537,14 +537,16 @@ if ($("#delDateBtn")) {
     if ($("#calPop") && !$("#calPop").hidden && !e.target.closest("#checkoutDetails")) closeCalendar();
   });
 }
-function openBasket(){ $("#basketOverlay").hidden = false; $("#checkoutMsg").textContent=""; document.body.classList.add("no-scroll");
+function openBasket(){ const ov=$("#basketOverlay");
+  if (!ov) { location.href = BASE + "basket.html"; return; }
+  ov.hidden = false; const m=$("#checkoutMsg"); if(m) m.textContent=""; document.body.classList.add("no-scroll");
   const c = document.querySelector("[data-close-basket]"); if (c) c.focus(); }
-function closeBasket(){ $("#basketOverlay").hidden = true; document.body.classList.remove("no-scroll");
+function closeBasket(){ const ov=$("#basketOverlay"); if(ov) ov.hidden = true; document.body.classList.remove("no-scroll");
   const b = $("#basketBtn"); if (b) b.focus(); }
 if ($("#basketBtn")) {
   $("#basketBtn").onclick = openBasket;
-  document.querySelector("[data-close-basket]").onclick = closeBasket;
-  $("#basketOverlay").addEventListener("click", e => {
+  const closeBtn=document.querySelector("[data-close-basket]"); if(closeBtn) closeBtn.onclick = closeBasket;
+  const ov=$("#basketOverlay"); if(ov) ov.addEventListener("click", e => {
     if (e.target.id === "basketOverlay") closeBasket();
   });
 }
@@ -808,7 +810,7 @@ renderBasket();
   fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`,{method:"POST",headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},body:JSON.stringify({query:q})})
   .then(r=>r.json()).then(d=>{const p=d.data&&d.data.product; if(!p)return;
     const v=p.variants.nodes[0]; if(v){const el=sec.querySelector(".price"); if(el)el.textContent="£"+Number(v.price.amount).toFixed(2).replace(/\.00$/,"");}
-    if(p.featuredImage){const img=sec.querySelector(".p-hero"); if(img){img.src=p.featuredImage.url; if(p.featuredImage.altText)img.alt=p.featuredImage.altText;}}
+    /* Keep local approved hero: Shopify square image has baked-in black side bars. */ if(p.featuredImage && p.featuredImage.altText){const img=sec.querySelector(".p-hero"); if(img) img.alt=p.featuredImage.altText;}
     const accs=sec.querySelectorAll(".p-acc");
     if(p.contents){try{const items=JSON.parse(p.contents.value); const ul=sec.querySelector("ul.contents");
       if(ul&&items.length){ul.innerHTML="";

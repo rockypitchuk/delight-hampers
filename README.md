@@ -24,6 +24,7 @@ python3 -m http.server 8000
   unique title/meta/H1/copy, static cards, ItemList/Breadcrumb/FAQ JSON-LD.
 - `collection.html?occasion=<slug>` / `product.html?id=<id>` — legacy JS
   shells, still working; no internal links point at them any more.
+- `basket.html` — full basket page: delivery/gift/multi-recipient + summary/checkout (drawer is mini-summary linking here).
 - `corporate.html`, `about.html`, `delivery-returns.html`, `faq.html`,
   `contact.html`.
 - Shared header/footer, search, basket (persists across pages), themed
@@ -48,7 +49,7 @@ python3 -m http.server 8000
 ## Cache-busting
 Every page references `styles.css`, `app.js`, `assets-data.js`,
 `packshots-data.js` and `config.js` with a version query
-(currently `?v=20261216a`) so browsers/GitHub Pages caches cannot serve
+(currently `?v=20261217a`) so browsers/GitHub Pages caches cannot serve
 stale CSS/JS after a push (a page-URL query does not bust subresources).
 Whenever any of those files changes, bump the version on all pages
 (incl. `products/` and `collections/`) and `ASSET_V` in

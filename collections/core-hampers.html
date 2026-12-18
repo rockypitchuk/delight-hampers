@@ -40,7 +40,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261216a">
+<link rel="stylesheet" href="../styles.css?v=20261217a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"ItemList","name":"Core Hampers from £75","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://delighthampers.com/products/afternoon-tea.html","item":{"@type":"Product","name":"The Cosy Afternoon Hamper","description":"Biscuits, fudge, chocolate and preserves for a slow afternoon.","sku":"afternoon-tea","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.com/assets/afternoon-tea.jpg","url":"https://delighthampers.com/products/afternoon-tea.html","offers":{"@type":"Offer","url":"https://delighthampers.com/products/afternoon-tea.html","priceCurrency":"GBP","price":"75","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}}},{"@type":"ListItem","position":2,"url":"https://delighthampers.com/products/savoury-table.html","item":{"@type":"Product","name":"The Savoury Table Hamper","description":"For the foodie: crackers, chutney, olives and truffle nuts.","sku":"savoury-table","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.com/assets/savoury-table.jpg","url":"https://delighthampers.com/products/savoury-table.html","offers":{"@type":"Offer","url":"https://delighthampers.com/products/savoury-table.html","priceCurrency":"GBP","price":"75","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}}},{"@type":"ListItem","position":3,"url":"https://delighthampers.com/products/get-well.html","item":{"@type":"Product","name":"The Get Well Hamper","description":"Comfort in a box — tea, truffles and candlelight.","sku":"get-well","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.com/assets/get-well.jpg","url":"https://delighthampers.com/products/get-well.html","offers":{"@type":"Offer","url":"https://delighthampers.com/products/get-well.html","priceCurrency":"GBP","price":"75","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}}},{"@type":"ListItem","position":4,"url":"https://delighthampers.com/products/new-home.html","item":{"@type":"Product","name":"The New Home Hamper","description":"A warm welcome for new keys and new beginnings.","sku":"new-home","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.com/assets/new-home.jpg","url":"https://delighthampers.com/products/new-home.html","offers":{"@type":"Offer","url":"https://delighthampers.com/products/new-home.html","priceCurrency":"GBP","price":"75","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}}},{"@type":"ListItem","position":5,"url":"https://delighthampers.com/products/chocolate-lover.html","item":{"@type":"Product","name":"The Chocolate Lover Hamper","description":"Seven ways to say it with chocolate.","sku":"chocolate-lover","brand":{"@type":"Brand","name":"Delight Hampers"},"image":"https://delighthampers.com/assets/chocolate-lover.jpg","url":"https://delighthampers.com/products/chocolate-lover.html","offers":{"@type":"Offer","url":"https://delighthampers.com/products/chocolate-lover.html","priceCurrency":"GBP","price":"75","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Delight Hampers"}}}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://delighthampers.com/"},{"@type":"ListItem","position":2,"name":"Shop luxury hampers","item":"https://delighthampers.com/shop.html"},{"@type":"ListItem","position":3,"name":"Core Hampers","item":"https://delighthampers.com/collections/core-hampers.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I choose the delivery date for a core hamper?","acceptedAnswer":{"@type":"Answer","text":"Yes — choose your UK delivery date in your basket before checkout. Your gift message travels free on the card inside, and there is never an invoice in the box."}},{"@type":"Question","name":"What is inside a Delight core hamper?","acceptedAnswer":{"@type":"Answer","text":"Gourmet food and chocolate chosen for the occasion, in our sage presentation box with cream tissue, a gift card. Full contents are listed on every product page."}}]}]}
 </script>
@@ -195,34 +195,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="basket-foot"><div class="basket-total"><span>Subtotal</span><strong id="basketTotal">£0</strong></div>
     <div class="basket-total basket-delivery"><span>Delivery</span><strong id="basketDelivery">£0</strong></div>
     <div class="basket-total basket-grand"><span>Total</span><strong id="basketGrand">£0</strong></div>
-    <section class="checkout-details" id="checkoutDetails" aria-labelledby="deliveryDetailsTitle">
-      <h3 id="deliveryDetailsTitle">Delivery details</h3>
-      <span class="field-label" id="delDateLbl">Delivery date</span>
-      <button type="button" id="delDateBtn" class="date-field" aria-labelledby="delDateLbl delDateLabel" aria-haspopup="dialog" aria-expanded="false" aria-controls="calPop">
-        <span id="delDateLabel">Choose a delivery date</span>
-        <svg class="date-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
-      <p class="note" id="delDateHint"></p>
-      <div id="calPop" class="cal-pop" hidden role="dialog" aria-label="Choose a delivery date">
-        <div class="cal-head">
-          <button type="button" id="calPrev" class="cal-nav" aria-label="Previous month">‹</button>
-          <strong id="calTitle"></strong>
-          <button type="button" id="calNext" class="cal-nav" aria-label="Next month">›</button>
-        </div>
-        <div class="cal-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <div id="calGrid" class="cal-grid"></div>
-        <p class="cal-note">No Sunday delivery.</p>
-      </div>
-      <p id="delDateError" class="date-error" role="alert" hidden>Please choose a delivery date to continue.</p>
-      <p class="delivery-summary" id="deliverySummary" hidden></p>
-    </section>
-    <button id="checkoutBtn" class="btn primary wide">Checkout</button>
-    <p id="checkoutMsg" class="checkout-msg" role="status" aria-live="polite"></p></div>
+    <p class="note">Delivery date, gift message and recipient details are on the basket page.</p>
+    <a class="btn primary wide checkout-link" href="../basket.html">Delivery &amp; checkout</a></div>
   </aside>
 </div>
-<script src="../assets-data.js?v=20261216a"></script>
-<script src="../config.js?v=20261216a"></script>
-<script src="../app.js?v=20261216a"></script>
+<script src="../assets-data.js?v=20261217a"></script>
+<script src="../config.js?v=20261217a"></script>
+<script src="../app.js?v=20261217a"></script>
 <script>document.querySelectorAll('img[src*="assets/"]').forEach(function(i){var k=i.getAttribute("src").split("/").pop().replace(".jpg","");if(window.__IMGS&&window.__IMGS[k])i.src=window.__IMGS[k];});</script>
 </body>
 </html>
