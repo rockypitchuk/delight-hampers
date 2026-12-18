@@ -115,7 +115,7 @@ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
 /* Footer */
 .site-footer{border-top:1px solid #ddd2ba;background:var(--cream);padding:2.2rem 1rem 1.4rem;color:var(--muted)}
 .footer-grid{max-width:1120px;margin:0 auto;display:grid;gap:1.6rem;
-  grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+  grid-template-columns:minmax(220px,1.5fr) repeat(5,minmax(0,1fr))}
 .footer-brand{font-family:var(--serif);font-size:1.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-dark);margin:0 0 .4rem}
 .footer-brand span{color:var(--gold)}
 .site-footer h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin:0 0 .6rem}
@@ -358,7 +358,7 @@ textarea,input,select,button{max-width:100%}
 .brand-mark{width:46px;height:auto;flex:none}
 .brand-sub{font-weight:700;font-size:.95rem;letter-spacing:.4em;
   padding-left:.4em;color:#6f5327;margin-top:.18rem}
-.footer-brand{display:flex;align-items:center;gap:.55rem}
+.footer-brand{display:flex;align-items:center;gap:.55rem;margin:1.2rem 0 0;line-height:1.3}
 .footer-mark{width:44px;height:auto;flex:none}
 .footer-brand span{color:#6f5327;font-weight:700}
 @media(max-width:899px){
@@ -522,7 +522,7 @@ details.drop>ul a small{color:var(--gold);font-size:.85em;margin-left:.35rem}
   border-radius:var(--radius);box-shadow:var(--shadow);display:block}
 .corp-block{padding:1.6rem}
 .steps article h3{margin-top:0}
-.seo-copy{margin:2.2rem 0;max-width:46em}
+.seo-copy{margin:2.2rem 0;max-width:none}
 .seo-copy p{line-height:1.65}
 .faq-list{margin:.6rem 0 1rem}
 main section{margin-bottom:.4rem}
@@ -539,9 +539,9 @@ main section{margin-bottom:.4rem}
 .tile img{height:auto}
 .footer-brand{white-space:nowrap}
 @media(min-width:1000px){
-  .footer-grid{grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr)) minmax(0,1.25fr)}
+  .footer-grid{grid-template-columns:minmax(0,2.2fr) repeat(4,minmax(0,1fr)) minmax(0,1.25fr)}
 }
-.footer-brand{font-size:1.28rem;letter-spacing:.1em}
+.footer-brand{font-size:1.2rem;letter-spacing:.09em}
 .footer-mark{width:38px}
 
 
@@ -691,3 +691,5 @@ main section{margin-bottom:.4rem}
 .cookie-bar a{color:#d9b877}
 .cookie-bar button{margin-right:.5rem;padding:.5rem 1rem;border-radius:2rem;border:1px solid #d9b877;background:transparent;color:#faf6ec;cursor:pointer}
 .footer-legal{font-size:.9rem}
+
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid>div:first-child{grid-column:1/-1}}
