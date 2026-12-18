@@ -671,3 +671,18 @@ main section{margin-bottom:.4rem}
 }
 
 .p-gallery{display:flex;gap:.6rem;margin:.6rem 0}.p-thumb{width:96px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer}.p-thumb img{display:block;width:100%;height:64px;object-fit:cover}.p-thumb.is-active{border-color:var(--gold)}
+
+/* Full basket page (2026-12-17): delivery/gift/recipients clear of drawer */
+.basket-page{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:start;margin-top:1rem}
+@media(min-width:900px){.basket-page{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+ .basket-summary{position:sticky;top:1rem}}
+.basket-page .panel{margin:0}
+.basket-summary h2,.basket-main h2{color:var(--sage-dark);margin-top:0}
+.basket-main .recipient{background:#fff}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(max-width:520px){.field-row{grid-template-columns:1fr}}
+/* Images fill their box, beige behind — never black bars */
+.p-grid .p-hero,.card img,.tile img,.slide img,.hero-img img,.p-thumb img{background:#e9dcc4;object-fit:cover}
+.p-thumb{background:#e9dcc4}
+
+@media(max-width:899px){.basket-summary{order:-1}}
