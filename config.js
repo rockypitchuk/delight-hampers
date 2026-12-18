@@ -17,8 +17,12 @@ window.SHOPIFY_CONFIG = {
     "corporate-signature": "gid://shopify/ProductVariant/72746059661450"
   },
   /* Delivery prices are PROVISIONAL (London Hampers benchmark) — edit here
-     and in Shopify Settings > Shipping to change. Names must match the
+     and in Shopify Settings > Shipping to change. Cut-off hour and free
+     threshold are also in Shopify Settings > Custom data > Shop
+     (custom.delivery_cutoff_hour / custom.free_delivery_threshold);
+     the site reads those live when set. Names must match the
      Shopify shipping rate names exactly. */
+  freeDeliveryThreshold: 100,
   deliveryOptions: [
     { id:"next-working-day", name:"Next Working Day UK", price:7.90, cutoffHour:14 },
     { id:"dated", name:"Dated Delivery", price:7.90 }

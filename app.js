@@ -160,7 +160,7 @@ function minDeliveryDate(){ const d=startOfDay(new Date()); d.setDate(d.getDate(
 function maxDeliveryDate(){ const d=startOfDay(new Date()); d.setDate(d.getDate()+90); return d; }
 function isoDate(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function parseIso(s){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? new Date(+m[1],+m[2]-1,+m[3]) : null; }
-function isDeliverable(d){ return d && d>=minDeliveryDate() && d<=maxDeliveryDate() && d.getDay()!==0; }
+function isDeliverable(d){ return d && d>=minDeliveryDate() && d<=maxDeliveryDate() && d.getDay()!==0 && d.getDay()!==6; }
 function prettyDate(s){ const d=parseIso(s); return d ? d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : ""; }
 if (deliveryDate && !isDeliverable(parseIso(deliveryDate))) deliveryDate = "";
 if ($("#productDetail")) {
@@ -247,7 +247,7 @@ if ($("#productDetail")) {
   $("#addBtn").onclick = () => {
     const addons = [...document.querySelectorAll("[data-addon]:checked")].map(i=>i.dataset.addon);
     basket.push({ id:h.id, name:h.name, price:h.price, addons, recipient: recipients[0].id });
-    saveBasket(); openBasket();
+    trackEvent("add_to_cart",h); saveBasket(); openBasket();
   };
   if ($("#relatedGrid") && !$("#relatedGrid").dataset.static) {
     const related = HAMPERS.filter(x => x.id !== h.id &&
@@ -306,7 +306,7 @@ if ($("#searchBtn") && searchOverlay) {
 let recipients = [];
 try { recipients = JSON.parse(localStorage.getItem("dh-recipients") || "[]"); } catch(e) { recipients = []; }
 if (!recipients.length) recipients = [{id:"r1", name:"", company:"", address1:"", address2:"", city:"", postcode:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; const h=HAMPERS.find(x=>x.id===b.dataset.add); if(!h) return; basket.push({id:h.id,name:h.name,price:h.price,addons:[],recipient:recipients[0].id}); saveBasket(); openBasket(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; const h=HAMPERS.find(x=>x.id===b.dataset.add); if(!h) return; basket.push({id:h.id,name:h.name,price:h.price,addons:[],recipient:recipients[0].id}); trackEvent("add_to_cart",h); saveBasket(); openBasket(); });
 /* Migrate legacy per-item gift messages / delivery date to recipient 1 */
 const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
 if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;
@@ -473,7 +473,9 @@ function renderBasket(){
     </div>`).join("");
   const subtotal = basket.reduce((s,i)=>s+lineTotal(i),0);
   const activeRecipients = recipients.filter(r=>basket.some(i=>i.recipient===r.id));
-  const delivery = activeRecipients.reduce((s,r)=>{ const o=deliveryOpts().find(x=>x.id===r.option); return s+(o?o.price:0); },0);
+  const threshold = (window.SHOPIFY_CONFIG||{}).freeDeliveryThreshold || 100;
+  const delivery = activeRecipients.reduce((s,r)=>{ const o=deliveryOpts().find(x=>x.id===r.option); const rs=basket.filter(i=>i.recipient===r.id).reduce((a,i)=>a+lineTotal(i),0); return s+(rs>=threshold?0:(o?o.price:0)); },0);
+  updateFreeDelivery(subtotal, threshold);
   $("#basketTotal").textContent = money(subtotal);
   const delEl = $("#basketDelivery");
   if (delEl) delEl.textContent = basket.length ? money(delivery) : "£0";
@@ -649,7 +651,7 @@ if ($("#checkoutBtn")) $("#checkoutBtn").onclick = async (e) => {
     msg.textContent = "Online checkout is opening soon" + (unmapped.length ? " for " + unmapped[0].name : "") + " — your basket, gift messages and delivery choices are saved here ready.";
     return;
   }
-  msg.textContent = groups.length>1 ? "Creating a checkout for each recipient…" : "Connecting to secure checkout…";
+  trackEvent("begin_checkout",null,basket.reduce((s,i)=>s+lineTotal(i),0)); msg.textContent = groups.length>1 ? "Creating a checkout for each recipient…" : "Connecting to secure checkout…";
   try {
     const links = [];
     for (const g of groups) links.push({name:g.r.name||"Recipient", url: await createRecipientCart(g.r, g.items, cfg)});
@@ -843,4 +845,74 @@ renderBasket();
     bar.querySelector("#ckAccept").addEventListener("click",()=>choose("granted"));
     bar.querySelector("#ckReject").addEventListener("click",()=>choose("denied"));
   }catch(e){}
+})();
+
+/* Extras 2026-12-18: free-delivery progress, analytics, sticky bar,
+   recently viewed, order-by reassurance, occasion internal links,
+   Shopify-editable cut-off/threshold (shop metafields, fallback config). */
+function trackEvent(name,h,value){
+  window.dataLayer=window.dataLayer||[];
+  const item=h?{item_id:h.id,item_name:h.name+" Hamper",price:h.price,quantity:1}:null;
+  window.dataLayer.push({event:name,ecommerce:{currency:"GBP",value:value!=null?value:(h?h.price:0),items:item?[item]:basket.map(i=>({item_id:i.id,item_name:i.name+" Hamper",price:i.price,quantity:1}))}});
+}
+function updateFreeDelivery(subtotal,threshold){
+  document.querySelectorAll(".free-delivery").forEach(el=>el.remove());
+  if(!basket.length) return;
+  const host=document.querySelector(".basket-summary")||document.querySelector(".basket-foot");
+  if(!host) return;
+  const pct=Math.min(100,Math.round(subtotal/threshold*100));
+  const div=document.createElement("div"); div.className="free-delivery";
+  div.innerHTML = subtotal>=threshold
+    ? `<p><strong>Free UK delivery unlocked</strong> (orders over ${money(threshold)})</p><div class="fd-bar"><span style="width:100%"></span></div>`
+    : `<p>Add <strong>${money(threshold-subtotal)}</strong> more for <strong>free UK delivery</strong> (over ${money(threshold)})</p><div class="fd-bar"><span style="width:${pct}%"></span></div>`;
+  host.insertBefore(div,host.firstChild.nextSibling||null);
+}
+(function(){
+  const cfg=window.SHOPIFY_CONFIG||{};
+  if(cfg.storeDomain&&cfg.storefrontAccessToken){
+    fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`,{method:"POST",
+      headers:{"Content-Type":"application/json","X-Shopify-Storefront-Access-Token":cfg.storefrontAccessToken},
+      body:JSON.stringify({query:`{ shop { cutoff: metafield(namespace:"custom",key:"delivery_cutoff_hour"){value} free: metafield(namespace:"custom",key:"free_delivery_threshold"){value} } }`})})
+    .then(r=>r.json()).then(d=>{ const s=d&&d.data&&d.data.shop; if(!s) return;
+      if(s.free&&+s.free.value>0){ cfg.freeDeliveryThreshold=+s.free.value; renderBasket(); }
+      if(s.cutoff&&+s.cutoff.value>=0&&+s.cutoff.value<=23){ cfg.deliveryOptions.forEach(o=>{if(o.cutoffHour!=null)o.cutoffHour=+s.cutoff.value;}); paintOrderBy(); }
+    }).catch(()=>{});
+  }
+  window.paintOrderBy=function(){
+    const cutoff=(deliveryOpts().find(o=>o.cutoffHour!=null)||{}).cutoffHour;
+    const hour=cutoff!=null?cutoff:14;
+    const label=hour===12?"12pm":hour>12?(hour-12)+"pm":hour+"am";
+    let d=new Date(); if(d.getHours()>=hour) d.setDate(d.getDate()+1);
+    do{ d.setDate(d.getDate()+1); }while(d.getDay()===0||d.getDay()===6);
+    const when=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+    document.querySelectorAll("[data-order-by]").forEach(el=>{
+      el.textContent=`Order by ${label} for delivery on ${when} · £7.90, free over ${money(cfg.freeDeliveryThreshold||100)} · delivery guarantee: arrives on your chosen date or delivery refunded`;
+    });
+  };
+  paintOrderBy();
+  /* occasion internal links on cards */
+  const occMap={"Thank You":"thank-you-hampers","Birthday":"birthday-hampers","Mother's Day":"mothers-day-hampers","Valentine's":"valentines-hampers","Get Well":"get-well-soon-hampers","New Home":"new-home-hampers","Corporate":"corporate-hampers"};
+  document.querySelectorAll(".card .occ").forEach(el=>{
+    el.innerHTML=el.textContent.split("·").map(s=>s.trim()).filter(Boolean).map(o=>
+      occMap[o]?`<a href="${BASE}collections/${occMap[o]}.html">${o}</a>`:o).join(" · ");
+  });
+  /* product: view_item, recently viewed, sticky mobile bar */
+  const detail=$("#productDetail");
+  if(detail){
+    const h=HAMPERS.find(x=>x.id===(detail.dataset.productId||params.get("id")));
+    if(h){
+      trackEvent("view_item",h);
+      let recent=[]; try{recent=JSON.parse(localStorage.getItem("dh-recent")||"[]");}catch(e){}
+      const others=recent.filter(id=>id!==h.id).map(id=>HAMPERS.find(x=>x.id===id)).filter(Boolean).slice(0,3);
+      if(others.length){
+        const sec=document.createElement("section"); sec.className="recently-viewed";
+        sec.innerHTML=`<h2>Recently viewed</h2><div class="grid">${others.map(card).join("")}</div>`;
+        const rel=$("#relatedGrid"); if(rel&&rel.parentNode) rel.parentNode.insertBefore(sec,rel); else detail.after(sec);
+      }
+      localStorage.setItem("dh-recent",JSON.stringify([h.id,...recent.filter(id=>id!==h.id)].slice(0,6)));
+      const bar=document.createElement("div"); bar.className="sticky-add";
+      bar.innerHTML=`<span><strong>${h.name} Hamper</strong> · ${money(h.price)}</span><button type="button" class="btn primary" data-add="${h.id}">Add to basket</button>`;
+      document.body.appendChild(bar);
+    }
+  }
 })();

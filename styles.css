@@ -760,3 +760,22 @@ button,input,textarea,select{font-family:var(--sans)}
   .topbar-msg{flex:1 1 100%;white-space:normal;line-height:1.5}
   .header-actions .icon-btn{width:36px;height:36px}
 }
+
+/* Extras 2026-12-18 */
+.trust-row{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.8rem 0;padding:0}
+.trust-row li{font-size:.78rem;font-weight:600;color:var(--sage-dark);background:var(--sage-pale);border-radius:999px;padding:.35rem .7rem}
+.order-by{font-size:.88rem;color:var(--sage-dark);background:#fff;border:1px solid #e4d9c2;border-radius:10px;padding:.6rem .8rem}
+.free-delivery{background:var(--sage-pale);border-radius:12px;padding:.7rem .9rem;margin:.6rem 0}
+.free-delivery p{margin:0 0 .45rem;font-size:.9rem;color:var(--sage-dark)}
+.fd-bar{height:8px;background:#fff;border-radius:999px;overflow:hidden}
+.fd-bar span{display:block;height:100%;background:var(--sage);border-radius:999px;transition:width .3s}
+.seasonal-strip{background:#fff;border:1px solid #e4d9c2;border-radius:14px;padding:.8rem 1.1rem;margin:1.2rem 0}
+.seasonal-strip p{margin:0}
+.card .occ a{color:var(--muted);text-decoration:none}
+.card .occ a:hover{color:var(--gold);text-decoration:underline}
+.sticky-add{display:none}
+@media(max-width:699px){
+  .sticky-add{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:.8rem;align-items:center;justify-content:space-between;background:rgba(250,246,236,.97);border-top:1px solid #ddd2ba;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom))}
+  .sticky-add .btn{flex:none}
+  body{padding-bottom:64px}
+}
