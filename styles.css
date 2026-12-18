@@ -798,3 +798,25 @@ details.drop>summary::after{content:"▾";margin-left:.35em;font-size:.62em;line
 .card-body{flex:1}
 .card .price{margin-top:auto;padding-top:.35rem}
 .card .btn{margin-top:.15rem}
+
+/* Hero solid panel (Sohail 2026-12-18): no gradient/scrim over the
+   photo — image sits fully sharp above a solid sage-dark panel that
+   carries eyebrow/headline/sub/CTA. Arrows stay over the image. */
+.slide{display:flex;flex-direction:column}
+.slide::after{display:none}
+.slide img{position:relative;inset:auto;flex:1 1 auto;min-height:0;height:auto}
+.slide-text{position:relative;left:auto;right:auto;bottom:auto;flex:none;
+  width:auto;background:var(--sage-dark);color:var(--cream);text-shadow:none;
+  padding:1.05rem 3.4rem 1.15rem}
+.slide-text .eyebrow{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.carousel-viewport{aspect-ratio:4/5}
+@media(min-width:700px){
+  .carousel-viewport{aspect-ratio:16/9}
+  .slide-text{width:auto;padding:1.15rem 3.9rem 1.3rem}
+  .carousel-btn{top:34%}
+}
+@media(min-width:1000px){.carousel-viewport{aspect-ratio:21/10}}
+@media(max-width:699px){
+  .slide-text{padding:.95rem 1.1rem 1.05rem}
+}
+@media(min-width:700px){.slide-text h1,.slide-text h2{max-width:26em}}
