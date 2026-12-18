@@ -39,6 +39,7 @@ const HAMPERS = [
   blurb:"Quality gourmet gifts for clients and teams, for every occasion. Bulk 10+.",
   contents:["Two milk chocolate bars","Tea collection","Sourdough crackers","Cranberry toast biscuits","Chutney selection","Marinated olives","Sun-dried tomatoes","Truffle nuts","Hickory smoked almonds","Honey selection","Fruit cake"],addons:[]}
 ];
+HAMPERS.forEach(h=>{ if(["signature-delight","corporate-signature","savoury-table","afternoon-tea","new-home","chocolate-lover"].includes(h.id)) h.cats.push("gourmet"); if(h.addons.includes("teddy")) h.cats.push("teddy-bear"); h.cats.push("non-alcoholic"); });
 const TIERS = [
  ["entry","Entry","Small gestures, beautifully done."],
  ["core","Core","The heart of the collection."],
@@ -51,7 +52,10 @@ const COLLECTIONS = {
  core:{title:"Core Hampers",blurb:"The heart of the collection: cosy afternoon, savoury, get well, new home and chocolate."},
  signature:{title:"Signature Hampers",blurb:"Our high-end core. The fullest boxes, the finest contents, never discounted."},
  chocolate:{title:"Chocolate Hampers",blurb:"Bars, truffles, fudge and chocolate biscuits — for the devoted."},
- savoury:{title:"Savoury Hampers",blurb:"Crackers, chutney, olives, sun-dried tomatoes and truffle nuts for the foodie."}
+ savoury:{title:"Savoury Hampers",blurb:"Crackers, chutney, olives, sun-dried tomatoes and truffle nuts for the foodie."},
+ gourmet:{title:"Gourmet Hampers",blurb:"Quality food and chocolate, beautifully boxed."},
+ "teddy-bear":{title:"Teddy Bear Hampers",blurb:"Add a cream teddy bear for £15 on these hampers."},
+ "non-alcoholic":{title:"Non-Alcoholic Hampers",blurb:"Every hamper is non-alcoholic — food, chocolate, lemonade, tea and hot chocolate."}
 };
 const OCC_BLURBS = {
  "Birthday":"Hampers that make their day — add a cream teddy on selected boxes.",
@@ -88,9 +92,9 @@ function card(h){
     <div class="card-body">
       <h3 class="card-title"><a href="${BASE}products/${h.id}.html">${h.name} Hamper</a></h3>
       <p class="occ">${h.occasions.join(" · ")}</p>
-      <p>${h.blurb}</p>
+      <p class="card-blurb">${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
-      <a class="btn" href="${BASE}products/${h.id}.html" aria-label="View and personalise ${h.name} hamper">View &amp; personalise</a>
+      <button type="button" class="btn primary card-add" data-add="${h.id}" aria-label="Add ${h.name} hamper to basket">Add to basket</button>
     </div></article>`;
 }
 
@@ -302,6 +306,7 @@ if ($("#searchBtn") && searchOverlay) {
 let recipients = [];
 try { recipients = JSON.parse(localStorage.getItem("dh-recipients") || "[]"); } catch(e) { recipients = []; }
 if (!recipients.length) recipients = [{id:"r1", name:"", company:"", address1:"", address2:"", city:"", postcode:"", phone:"", email:"", giftMessage:"", option:"next-working-day", date:""}];
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-add]"); if(!b) return; const h=HAMPERS.find(x=>x.id===b.dataset.add); if(!h) return; basket.push({id:h.id,name:h.name,price:h.price,addons:[],recipient:recipients[0].id}); saveBasket(); openBasket(); });
 /* Migrate legacy per-item gift messages / delivery date to recipient 1 */
 const legacyGift = (basket.find(i => i.giftMessage) || {}).giftMessage;
 if (legacyGift && !recipients[0].giftMessage) recipients[0].giftMessage = legacyGift;

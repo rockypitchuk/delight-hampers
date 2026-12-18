@@ -12,7 +12,7 @@ python3 -m http.server 8000
 ## Pages
 - `index.html` — home: 3-slide hero carousel, USP strip, collection tiles,
   bestsellers (8), occasion tiles, how it works, story, corporate, FAQ
-  accordion, SEO copy. Shop-led nav: Shop Hampers / Occasions / Corporate /
+  accordion, SEO copy. Shop-led nav: All Hampers / Chocolate / Gourmet / Teddy Bear / Non-Alcoholic / Occasions / Corporate /
   Our Story / Delivery (FAQ + Contact in topbar/footer only).
 - `shop.html` — all 10 hampers by tier with occasion filters (static cards).
 - `products/<id>.html` — pre-rendered product pages (10): unique
@@ -49,7 +49,7 @@ python3 -m http.server 8000
 ## Cache-busting
 Every page references `styles.css`, `app.js`, `assets-data.js`,
 `packshots-data.js` and `config.js` with a version query
-(currently `?v=20261217a`) so browsers/GitHub Pages caches cannot serve
+(currently `?v=20261218c`) so browsers/GitHub Pages caches cannot serve
 stale CSS/JS after a push (a page-URL query does not bust subresources).
 Whenever any of those files changes, bump the version on all pages
 (incl. `products/` and `collections/`) and `ASSET_V` in
