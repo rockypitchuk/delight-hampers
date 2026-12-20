@@ -172,7 +172,7 @@ if ($("#productDetail")) {
   $("#productDetail").innerHTML = `
    <div class="p-grid">
     <div>
-      <img class="p-hero" src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="900" height="600">
+      <img class="p-hero${h.id==="afternoon-tea"?" is-portrait":""}" src="${(window.__IMGS&&window.__IMGS[h.id])||(BASE+"assets/"+h.id+".jpg")}" alt="${h.name} hamper in a sage box on a beige background" width="${h.id==="afternoon-tea"?800:900}" height="${h.id==="afternoon-tea"?1000:600}">
       ${h.id==="afternoon-tea"?`<div class="p-gallery" role="group" aria-label="Hamper photos"><button type="button" class="p-thumb is-active" data-gallery="afternoon-tea" aria-label="View hamper photo"><img src="${window.__IMGS["afternoon-tea"]}" alt=""></button><button type="button" class="p-thumb" data-gallery="afternoon-tea-lifestyle" aria-label="View lifestyle photo"><img src="${window.__IMGS["afternoon-tea-lifestyle"]}" alt=""></button></div>`:""}
       
     </div>
@@ -243,7 +243,7 @@ if ($("#productDetail")) {
           <figcaption>${p.name}</figcaption></figure>`).join("")}
       </div>`;
   }
-  document.querySelectorAll("[data-gallery] img").forEach(img=>{const k=img.closest("[data-gallery]").dataset.gallery; if(window.__IMGS&&window.__IMGS[k])img.src=window.__IMGS[k];}); document.querySelectorAll("[data-gallery]").forEach(btn=>{btn.onclick=()=>{const hero=$(".p-hero"); if(hero&&window.__IMGS&&window.__IMGS[btn.dataset.gallery])hero.src=window.__IMGS[btn.dataset.gallery]; document.querySelectorAll("[data-gallery]").forEach(b=>b.classList.toggle("is-active",b===btn));};});
+  document.querySelectorAll("[data-gallery] img").forEach(img=>{const k=img.closest("[data-gallery]").dataset.gallery; if(window.__IMGS&&window.__IMGS[k])img.src=window.__IMGS[k];}); document.querySelectorAll("[data-gallery]").forEach(btn=>{btn.onclick=()=>{const hero=$(".p-hero"); if(hero&&window.__IMGS&&window.__IMGS[btn.dataset.gallery])hero.src=window.__IMGS[btn.dataset.gallery]; hero.classList.toggle("is-portrait",btn.dataset.gallery==="afternoon-tea"); document.querySelectorAll("[data-gallery]").forEach(b=>b.classList.toggle("is-active",b===btn));};});
   $("#addBtn").onclick = () => {
     const addons = [...document.querySelectorAll("[data-addon]:checked")].map(i=>i.dataset.addon);
     basket.push({ id:h.id, name:h.name, price:h.price, addons, recipient: recipients[0].id });

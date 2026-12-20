@@ -820,3 +820,7 @@ details.drop>summary::after{content:"▾";margin-left:.35em;font-size:.62em;line
   .slide-text{padding:.95rem 1.1rem 1.05rem}
 }
 @media(min-width:700px){.slide-text h1,.slide-text h2{max-width:26em}}
+
+/* Cosy Afternoon portrait hero (2026-12-20): full image, no crop */
+#productDetail[data-product-id="afternoon-tea"] .p-hero.is-portrait{aspect-ratio:4/5;object-fit:cover;width:min(100%,544px);margin-inline:auto;border-radius:var(--radius)}
+#productDetail[data-product-id="afternoon-tea"] .p-gallery{justify-content:center}
