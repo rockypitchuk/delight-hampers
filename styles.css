@@ -248,7 +248,7 @@ main section{scroll-margin-top:130px}
   display:inline-flex;align-items:center;justify-content:center}
 .btn:hover{border-color:var(--sage-dark);color:var(--sage-dark);background:var(--sage-pale)}
 .btn.primary:hover{background:var(--sage-dark);color:#fff}
-.chip,.occ-tile{min-height:42px;display:inline-flex;align-items:center}
+.chip,.occ-tile{min-height:44px;display:inline-flex;align-items:center}
 .card{transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(47,64,54,.14)}
 .card .price,.price{color:var(--sage-dark);font-weight:bold}
@@ -263,13 +263,13 @@ main section{scroll-margin-top:130px}
 .close{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
 .close:hover{background:var(--sage-pale)}
 .remove{min-height:36px;padding:.3rem .2rem}
-.cal-day{min-height:40px}
+.cal-day{min-height:44px}
 input,textarea{transition:border-color .15s,box-shadow .15s}
 input:focus,textarea:focus{outline:none;border-color:var(--sage);
   box-shadow:0 0 0 3px var(--sage-pale)}
 .addon:hover{border-color:var(--sage)}
 .addon:has(input:checked){border-color:var(--sage);background:var(--sage-pale)}
-.faq summary{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.faq summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .faq summary::marker{color:var(--gold)}
 .faq p{margin:.5rem 0 .2rem;line-height:1.6}
 .site-footer a{display:inline-block;padding:.18rem 0}
@@ -485,7 +485,7 @@ details.drop>ul a small{color:var(--gold);font-size:.85em;margin-left:.35rem}
 .dot::after{content:"";position:absolute;inset:12px 4px;border-radius:999px;background:#cbbfa3;transition:background .2s}
 .dot.is-active::after{background:var(--sage-dark)}
 .carousel-pause{font:inherit;font-size:.85rem;background:none;border:1px solid var(--sage);
-  border-radius:999px;padding:.3rem .9rem;cursor:pointer;color:var(--sage-dark);min-height:34px}
+  border-radius:999px;padding:.3rem .9rem;cursor:pointer;color:var(--sage-dark);min-height:44px}
 .carousel-note{text-align:center;margin:.3rem 0 0}
 @media(prefers-reduced-motion:reduce){.carousel-track{transition:none}}
 

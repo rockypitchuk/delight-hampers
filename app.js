@@ -41,26 +41,26 @@ const HAMPERS = [
 ];
 HAMPERS.forEach(h=>{ if(["signature-delight","corporate-signature","savoury-table","afternoon-tea","new-home","chocolate-lover"].includes(h.id)) h.cats.push("gourmet"); if(h.addons.includes("teddy")) h.cats.push("teddy-bear"); h.cats.push("non-alcoholic"); });
 const TIERS = [
- ["entry","Entry","Small gestures, beautifully done."],
- ["core","Core","The heart of the collection."],
- ["signature","Signature","High-end, never discounted."]
+ ["entry","Little Luxuries","Small gestures, beautifully done."],
+ ["core","Luxury Collection","The heart of the collection."],
+ ["signature","Signature","High-end."]
 ];
 const OCCASIONS = ["All","Birthday","Thank You","Valentine's","Mother's Day","Corporate","Get Well","New Home"];
 const OCC_SLUGS = {"birthday":"Birthday","thank-you":"Thank You","valentines":"Valentine's","mothers-day":"Mother's Day","get-well":"Get Well","new-home":"New Home","corporate":"Corporate"};
 const COLLECTIONS = {
- entry:{title:"Entry Hampers",blurb:"Small gestures, beautifully done — the same sage box and gift card, at our most accessible tier."},
- core:{title:"Core Hampers",blurb:"The heart of the collection: cosy afternoon, savoury, get well, new home and chocolate."},
- signature:{title:"Signature Hampers",blurb:"Our high-end core. The fullest boxes, the finest contents, never discounted."},
+ entry:{title:"Little Luxuries Hampers",blurb:"Small gestures, beautifully done — the same sage box and gift card, at our most accessible tier."},
+ core:{title:"Luxury Collection Hampers",blurb:"The heart of the collection: cosy afternoon, savoury, get well, new home and chocolate."},
+ signature:{title:"Signature Hampers",blurb:"Our high-end collection. The fullest boxes, the finest contents."},
  chocolate:{title:"Chocolate Hampers",blurb:"Bars, truffles, fudge and chocolate biscuits — for the devoted."},
  savoury:{title:"Savoury Hampers",blurb:"Crackers, chutney, olives, sun-dried tomatoes and truffle nuts for the foodie."},
  gourmet:{title:"Gourmet Hampers",blurb:"Quality food and chocolate, beautifully boxed."},
- "teddy-bear":{title:"Teddy Bear Hampers",blurb:"Add a cream teddy bear for £15 on these hampers."},
+ "teddy-bear":{title:"Teddy Bear Hampers",blurb:"Hampers for birthdays and little celebrations."},
  "non-alcoholic":{title:"Non-Alcoholic Hampers",blurb:"Every hamper is non-alcoholic — food, chocolate, lemonade, tea and hot chocolate."}
 };
 const OCC_BLURBS = {
- "Birthday":"Hampers that make their day — add a cream teddy on selected boxes.",
+ "Birthday":"Hampers that make their day.",
  "Thank You":"Say it properly, with a box worth opening.",
- "Valentine's":"Romance without the wine: chocolate, candlelight and a teddy if you wish.",
+ "Valentine's":"Romance without the wine: chocolate and candlelight.",
  "Mother's Day":"A cosy afternoon and our signature box, with your words on the card.",
  "Get Well":"Comfort in a box — tea, truffles and candlelight.",
  "New Home":"A warm welcome for new keys and new beginnings.",
@@ -73,6 +73,8 @@ const params = new URLSearchParams(location.search);
    (incl. legacy product.html/collection.html) use no prefix. */
 const BASE = /\/(products|collections)\//.test(location.pathname) ? "../" : "";
 let activeOccasion = "All";
+const BUDGETS=[["all","All budgets",()=>true],["under-50","Under £50",p=>p<50],["50-80","£50–£80",p=>p>=50&&p<=80],["80-100","£80–£100",p=>p>80&&p<=100],["100-plus","£100+",p=>p>100]];
+let activeBudget = BUDGETS.some(b=>b[0]===params.get("budget")) ? params.get("budget") : "all";
 let basket = [];
 try { basket = JSON.parse(localStorage.getItem("dh-basket") || "[]"); } catch(e) { basket = []; }
 /* Delivery date lives at checkout (basket), not per product. Migrate any
@@ -116,10 +118,18 @@ function renderFilters(){
   document.querySelectorAll("[data-occ]").forEach(b => b.onclick = () => {
     activeOccasion = b.dataset.occ; renderFilters(); renderHampers();
   });
+  if ($("#budgetFilters")) {
+    $("#budgetFilters").innerHTML = BUDGETS.map(([k,label]) =>
+      `<button class="chip" data-budget="${k}" aria-pressed="${k===activeBudget}">${label}</button>`).join("");
+    document.querySelectorAll("[data-budget]").forEach(b => b.onclick = () => {
+      activeBudget = b.dataset.budget; renderFilters(); renderHampers();
+    });
+  }
 }
 function renderHampers(){
   if (!$("#tierSections")) return;
-  const visible = HAMPERS.filter(h => activeOccasion==="All" || h.occasions.includes(activeOccasion));
+  const budgetFn = (BUDGETS.find(b=>b[0]===activeBudget)||BUDGETS[0])[2];
+  const visible = HAMPERS.filter(h => (activeOccasion==="All" || h.occasions.includes(activeOccasion)) && budgetFn(h.price));
   $("#tierSections").innerHTML = TIERS.map(([key,title,sub]) => {
     const items = visible.filter(h => h.tier===key);
     if(!items.length) return "";
@@ -177,13 +187,11 @@ if ($("#productDetail")) {
       
     </div>
     <div>
-      <p class="eyebrow">${h.tier} · ${h.occasions.join(" · ")}</p>
+      <p class="eyebrow">${({entry:"Little Luxuries",core:"Luxury Collection",signature:"Signature"})[h.tier]} · ${h.occasions.join(" · ")}</p>
       <h1 id="pTitle">${h.name} Hamper</h1>
       <p class="p-lede">${h.blurb}</p>
       <p class="price">${money(h.price)}</p>
-      ${h.addons.map(a=>`<label class="addon"><input type="checkbox" data-addon="${a}" disabled>
-        <span>${ADDONS[a].label} — ${money(ADDONS[a].price)} — coming soon</span></label>`).join("")}
-      <p class="note">Gift message and delivery date are chosen in your basket.</p>
+            <p class="note">You'll add your gift message and choose your delivery date in your basket.</p>
       <p class="form-actions"><button class="btn primary wide" id="addBtn">Add to basket</button></p>
       <div class="p-accordion">
         <details class="p-acc" open>
@@ -208,7 +216,7 @@ if ($("#productDetail")) {
         <details class="p-acc">
           <summary><h2>Delivery information</h2></summary>
           <div class="p-acc-body">
-            <p>UK delivery only, on the date you choose at checkout — delivery charges are shown before you pay, and there is no Sunday delivery. Each hamper arrives in our sage presentation box with cream tissue, protected inside a transit carton, with no invoice or pricing in the box.</p>
+            <p>UK delivery only, on the date you choose in your basket — delivery charges are shown before you pay, and there is weekday delivery only — no Saturday or Sunday delivery. Each hamper arrives in our sage presentation box with cream tissue, protected inside a transit carton, with no invoice or pricing in the box.</p>
             <p class="note"><a href="${BASE}delivery-returns.html">Hamper delivery &amp; returns</a> · <a href="${BASE}faq.html">FAQ</a></p>
           </div>
         </details>
