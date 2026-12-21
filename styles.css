@@ -824,3 +824,14 @@ details.drop>summary::after{content:"▾";margin-left:.35em;font-size:.62em;line
 /* Cosy Afternoon portrait hero (2026-12-20): full image, no crop */
 #productDetail[data-product-id="afternoon-tea"] .p-hero.is-portrait{aspect-ratio:4/5;object-fit:cover;width:min(100%,544px);margin-inline:auto;border-radius:var(--radius)}
 #productDetail[data-product-id="afternoon-tea"] .p-gallery{justify-content:center}
+
+/* Payment badges (2026-12-20) */
+.pay-badges{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:1rem auto .25rem}
+.pay-label{font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.2rem}
+.pay-badge{display:inline-flex;align-items:center;gap:.28rem;background:#fff;color:#1a1f71;border:1px solid #d8d2c4;border-radius:6px;padding:.32rem .55rem;font:700 .78rem/1 Inter,system-ui,sans-serif;min-height:28px}
+.pay-visa{font-style:italic;letter-spacing:.06em}
+.pay-mc{color:#222}.pay-mc i{width:14px;height:14px;border-radius:50%;background:#eb001b;display:inline-block}.pay-mc i+i{background:#f79e1b;margin-left:-8px;opacity:.9}
+.pay-amex{background:#2e77bc;color:#fff;border-color:#2e77bc}
+.pay-apple{background:#000;color:#fff;border-color:#000}
+.pay-gpay{color:#3c4043}.pay-gpay b{color:#4285f4}
+.site-footer .pay-badges{margin-top:1.2rem}
