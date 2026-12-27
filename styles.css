@@ -25,7 +25,7 @@ a{color:var(--sage-dark)}
 .brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--sage-dark);margin:0 auto}
 .brand-mark{width:42px;height:46px;flex:none;background:var(--leaf) center/contain no-repeat}
 .brand-text{display:flex;flex-direction:column;align-items:center;line-height:1}
-.brand-name{font-family:var(--serif);font-weight:700;font-size:1.9rem;letter-spacing:.22em;
+.brand-name{font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:.22em;
   text-transform:uppercase;padding-left:.22em}
 .brand-sub{font-family:var(--serif);font-weight:500;font-size:.82rem;letter-spacing:.62em;
   text-transform:uppercase;color:var(--gold);padding-left:.62em;margin-top:.12rem}
@@ -836,6 +836,6 @@ details.drop>summary::after{content:"▾";margin-left:.35em;font-size:.62em;line
 .pay-gpay{color:#3c4043}.pay-gpay b{color:#4285f4}
 .site-footer .pay-badges{margin-top:1.2rem}
 
-/* Final logo 2026-12-27: D-leaf icon replaces bow */
-.footer-brand{font-weight:700}
+/* Final logo 2026-12-27: D-leaf icon replaces bow; text size/weight matched to production */
+.footer-brand{font-weight:400}
 .bow-divider span{width:34px;height:38px}
